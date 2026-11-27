@@ -149,6 +149,17 @@ button:focus-visible{outline:2px solid var(--deep);outline-offset:2px}
 .tabs svg{width:24px;height:24px}
 .tabs button.on{color:var(--deep)}
 
+.tabs button[data-go="v-week"]{position:relative}
+.tabs button[data-go="v-week"]::after{content:"";position:absolute;top:0;right:calc(50% - 16px);width:9px;height:9px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 2px #fff}
+.banner{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#fff3c9,#ffe1ec);border:1px solid #f6cfa0;border-radius:18px;padding:13px 14px;text-align:left;width:100%}
+.banner svg{width:30px;height:30px;color:var(--deep);flex:none}
+.banner b{display:block;font-size:14px}
+.banner span{font-size:12px;color:#8a5a6c;font-weight:600}
+.wk-intro{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;font-size:13.5px;line-height:1.5;font-weight:600;color:#6d4757}
+.wk-day{display:flex;justify-content:space-between;align-items:center;margin:8px 2px -2px}
+.wk-day h3{margin:0;font-family:var(--display);font-size:17px}
+.wk-day button{font-size:12px;font-weight:800;color:var(--deep);padding:5px 9px;border-radius:10px;background:var(--soft)}
+.validate{position:sticky;bottom:calc(env(safe-area-inset-bottom,0px) + 82px);margin-top:6px;padding:15px;border-radius:16px;background:var(--deep);color:#fff;font-weight:800;font-size:15px;box-shadow:0 12px 26px -12px rgba(181,42,99,.7)}
 .pop{position:fixed;border-radius:50%;pointer-events:none;z-index:50;animation:fly .9s cubic-bezier(.2,.8,.3,1) forwards}
 @keyframes fly{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
 @media (prefers-reduced-motion:reduce){.pop{display:none}*{transition:none!important}}
@@ -158,10 +169,12 @@ button:focus-visible{outline:2px solid var(--deep);outline-offset:2px}
 <main class="wrap" id="v-today"></main>
 <main class="wrap" id="v-prog" hidden></main>
 <main class="wrap" id="v-flash" hidden></main>
+<main class="wrap" id="v-week" hidden></main>
 
 <nav class="tabs">
   <button data-go="v-today" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Aujourd'hui</button>
   <button data-go="v-prog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5A8.5 8.5 0 0 1 20.5 12H12z" fill="currentColor" stroke="none"/></svg>Progression</button>
+  <button data-go="v-week" id="tabWeek" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M4 7l2-4h12l2 4M9 12l2 2 4-4"/></svg><span class="nt">Ma semaine</span></button>
   <button data-go="v-flash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="14" height="14" rx="3"/><path d="M7 3h11a3 3 0 0 1 3 3v11"/></svg>Flashcards</button>
 </nav>
 
@@ -192,6 +205,10 @@ let sel=clampDay(todayKey());
 const TASKS=[];
 Object.keys(PLAN).sort().forEach(d=>PLAN[d].forEach((t,i)=>TASKS.push({id:`${d}|${i}`,d,c:t[0],tour:t[1],x:t[2],m:t[3],s:CHAP[t[0]].s})));
 const isDone=t=>!!st.tasks[t.id];
+const WEEK_START='2026-11-23';
+if(!st.init){TASKS.forEach(t=>{if(t.d<WEEK_START)st.tasks[t.id]=true});st.init=1;save()}
+const weekTasks=()=>TASKS.filter(t=>t.d>=WEEK_START&&t.d<todayKey());
+const weekPending=()=>!st.weekOk&&weekTasks().length>0;
 const fmtMin=m=>m>=60?`${Math.floor(m/60)}h${m%60?pad(m%60):''}`:`${m} min`;
 const tasksOf=d=>TASKS.filter(t=>t.d===d);
 
@@ -218,7 +235,9 @@ function renderToday(){
    <div class="days" id="days">${ALLDAYS.map(k=>{const t=tasksOf(k),n=t.filter(isDone).length;
      const cls=['dy',k===sel?'on':'',k===tk?'today':'',!t.length?'off':'',t.length&&n===t.length?'done':n?'part':''].join(' ');
      const d=parse(k);return `<button class="${cls}" data-day="${k}">${fWd.format(d).replace('.','')}<b>${d.getDate()}</b><i></i></button>`}).join('')}</div>`;
-  if(isToday&&late.length){
+  if(isToday&&weekPending()){
+    h+=`<button class="banner" data-go2="v-week"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M4 7l2-4h12l2 4M9 12l2 2 4-4"/></svg><div><b>Qu'en était-il de cette semaine ?</b><span>Coche ce que tu as fait depuis lundi, puis valide.</span></div></button>`;
+  }else if(isToday&&late.length){
     h+=`<div class="late"><button class="lh" data-latetoggle>À rattraper : ${late.length} tâche${late.length>1?'s':''}<span>${st.lateOpen?'Masquer':'Voir'}</span></button>
       ${st.lateOpen?`<div class="lst">${late.map(t=>taskHTML(t,true)).join('')}</div><button class="all" data-lateall>Tout marquer comme fait</button>`:''}</div>`;
   }
@@ -260,6 +279,19 @@ function renderProg(){
   });
   h+=`<p class="hint">Un rond se remplit quand toutes les séances de ce tour sont cochées.<br>Touche un rond pour cocher ou décocher tout le tour.</p>`;
   $('v-prog').innerHTML=h;
+}
+
+/* ---------- Vue Ma semaine (temporaire) ---------- */
+function renderWeek(){
+  const ws=weekTasks(), days=[...new Set(ws.map(t=>t.d))];
+  const n=ws.filter(isDone).length;
+  let h=`<header class="hd"><div><small>À faire une seule fois</small><h1>Ma semaine</h1></div><span class="pill">${n} / ${ws.length}</span></header>
+   <div class="wk-intro">Qu'en était-il de cette semaine ? Coche ce que tu as vraiment fait depuis lundi et laisse vide ce que tu n'as pas fait. Tout ce qui était prévu avant lundi est déjà compté comme fait.</div>`;
+  days.forEach(d=>{const g=ws.filter(t=>t.d===d),all=g.every(isDone);
+    h+=`<div class="wk-day"><h3>${(x=>x[0].toUpperCase()+x.slice(1))(fDay.format(parse(d)))}</h3><button data-wkall="${d}">${all?'Tout décocher':'Tout cocher'}</button></div>`+g.map(t=>taskHTML(t)).join('')});
+  h+=`<button class="validate" data-wkok>Valider ma semaine</button>
+   <p class="hint">Ce qui reste décoché apparaîtra dans « À rattraper » sur l'écran du jour.</p>`;
+  $('v-week').innerHTML=h;
 }
 
 /* ---------- Vue Flashcards ---------- */
@@ -313,10 +345,12 @@ const buzz=()=>{if(navigator.vibrate)navigator.vibrate(12)};
 /* ---------- Navigation ---------- */
 let view='v-today';
 try{view=localStorage.getItem('selma.view')||view}catch(e){}
+if(view==='v-week'&&!weekPending())view='v-today';
 function show(v){view=v;document.querySelectorAll('main.wrap').forEach(m=>m.hidden=m.id!==v);
   document.querySelectorAll('[data-go]').forEach(b=>b.classList.toggle('on',b.dataset.go===v));
   try{localStorage.setItem('selma.view',v)}catch(e){}
-  ({'v-today':renderToday,'v-prog':renderProg,'v-flash':renderFlash})[v]();window.scrollTo(0,0)}
+  $('tabWeek').hidden=!weekPending();
+  ({'v-today':renderToday,'v-prog':renderProg,'v-flash':renderFlash,'v-week':renderWeek})[v]();window.scrollTo(0,0)}
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));
 
 function toggleTask(id,el){
@@ -329,7 +363,11 @@ document.addEventListener('click',e=>{
   const tf=e.target.closest('[data-toflash]');
   if(tf){e.stopPropagation();fChap=tf.dataset.toflash;fSubj=CHAP[fChap].s;buildDeck(true);show('v-flash');return}
   const tk=e.target.closest('[data-task]');
-  if(tk){toggleTask(tk.dataset.task,tk);renderToday();return}
+  if(tk){toggleTask(tk.dataset.task,tk);(view==='v-week'?renderWeek:renderToday)();return}
+  const g2=e.target.closest('[data-go2]'); if(g2){show(g2.dataset.go2);return}
+  const wa=e.target.closest('[data-wkall]');
+  if(wa){const g=weekTasks().filter(t=>t.d===wa.dataset.wkall),v=!g.every(isDone);g.forEach(t=>{if(v)st.tasks[t.id]=true;else delete st.tasks[t.id]});save();if(v)buzz();renderWeek();return}
+  if(e.target.closest('[data-wkok]')){st.weekOk=1;st.lateOpen=false;save();buzz();burst(e.target.closest('[data-wkok]'),'#f4bf3f');show('v-today');return}
   const dy=e.target.closest('[data-day]'); if(dy){sel=dy.dataset.day;renderToday();return}
   if(e.target.closest('[data-latetoggle]')){st.lateOpen=!st.lateOpen;save();renderToday();return}
   if(e.target.closest('[data-lateall]')){TASKS.filter(t=>t.d<todayKey()&&!isDone(t)).forEach(t=>st.tasks[t.id]=true);st.lateOpen=false;save();buzz();renderToday();return}
