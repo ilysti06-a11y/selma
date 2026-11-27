@@ -80,6 +80,18 @@ button:focus-visible{outline:2px solid var(--deep);outline-offset:2px}
 .late .task .t small{color:#b08a4a}
 
 /* Progression */
+.items{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.ith0 span{font-size:12.5px;color:var(--mu);font-weight:700}
+.ith0 .big{margin-bottom:2px}
+.it{display:flex;flex-direction:column;gap:6px}
+.ith{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;font-weight:800}
+.ith b{font-family:var(--display);font-size:18px;color:var(--c)}
+.ith b small{font-family:var(--body);font-size:11.5px;color:var(--mu);font-weight:700}
+.itb{display:flex;flex-wrap:wrap;gap:5px}
+.itb i{width:15px;height:15px;border-radius:50%;border:2px solid color-mix(in srgb,var(--c) 40%,transparent)}
+.itb i.on{background:var(--c);border-color:var(--c)}
+.itb i.half{background:linear-gradient(90deg,color-mix(in srgb,var(--c) 50%,#fff) 50%,transparent 50%)}
+.sub2{font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--mu);margin:6px 2px -4px}
 .rings{display:flex;align-items:center;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px}
 .rings svg{width:104px;height:104px;transform:rotate(-90deg);flex:none}
 .rings circle{fill:none;stroke-width:10;stroke-linecap:round;transition:stroke-dashoffset .8s cubic-bezier(.22,1,.36,1)}
@@ -255,6 +267,19 @@ function renderToday(){
 }
 
 /* ---------- Vue Progression ---------- */
+// Un item est « vu » quand son tour 1 (lecture + fiche) est entièrement coché.
+function itemsCard(){
+  let tot=0,seen=0;
+  const rows=['uro','neph','derm'].map(s=>{
+    const chs=Object.keys(CHAP).filter(c=>CHAP[c].s===s&&!CHAP[c].fin);
+    const st1=chs.map(c=>{const x=chapTour(c,1);return x.n&&x.d===x.n?2:x.d?1:0});
+    const v=st1.filter(x=>x===2).length; tot+=chs.length; seen+=v;
+    return `<div class="it" style="--c:var(--${s})"><div class="ith"><span>${SUBJ[s].n}</span><b>${v}<small> / ${chs.length} ${s==='derm'?'cours':'items'}</small></b></div>
+      <div class="itb">${st1.map((x,i)=>`<i class="${x===2?'on':x===1?'half':''}" title="${chs[i]}"></i>`).join('')}</div></div>`;
+  }).join('');
+  return `<section class="items"><div class="ith0"><div><div class="big">${seen}<small style="display:inline;font-size:16px;color:var(--mu)"> / ${tot}</small></div><span>items et cours déjà vus au moins une fois</span></div></div>${rows}</section>`;
+}
+
 function chapTour(c,tour){const ts=TASKS.filter(t=>t.c===c&&t.tour===tour);return {n:ts.length,d:ts.filter(isDone).length,ts}}
 function subjStats(s){let tot=0,d=0;Object.keys(CHAP).forEach(c=>{if(CHAP[c].s!==s||CHAP[c].fin)return;for(let k=1;k<=SUBJ[s].tours;k++){const x=chapTour(c,k);if(!x.n)continue;tot++;if(x.d===x.n)d++}});return {tot,d}}
 function renderProg(){
@@ -266,6 +291,8 @@ function renderProg(){
   const minsDone=TASKS.filter(isDone).reduce((a,t)=>a+t.m,0), minsAll=TASKS.reduce((a,t)=>a+t.m,0);
   const ring=(s,r,p)=>{const L=2*Math.PI*r;return `<circle cx="52" cy="52" r="${r}" stroke="#fbe3ec"/><circle cx="52" cy="52" r="${r}" stroke="var(--${s})" stroke-dasharray="${L}" stroke-dashoffset="${L*(1-p)}"/>`};
   let h=`<header class="hd"><div><small>Partiels le 4 janvier</small><h1>Progression</h1></div><span class="pill">${jUro>0?'J-'+jUro:jUro===0?'Jour J':'Terminé'}</span></header>
+   ${itemsCard()}
+   <div class="sub2">Les tours de révision</div>
    <div class="rings"><svg viewBox="0 0 104 104">${ring('uro',46,st3[0].d/st3[0].tot)}${ring('neph',33,st3[1].d/st3[1].tot)}${ring('derm',20,st3[2].d/st3[2].tot)}</svg>
     <div><div class="big">${Math.round(dn/all*100)} %<small>des tours terminés</small></div><div class="lg">
      ${st3.map(x=>`<span><i style="background:var(--${x.s})"></i>${SUBJ[x.s].n.replace('Revêtement cutané','Dermato')} · ${x.d}/${x.tot}</span>`).join('')}</div></div></div>
