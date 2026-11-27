@@ -73,7 +73,11 @@ button:focus-visible{outline:2px solid var(--deep);outline-offset:2px}
 
 .late{background:#fff4d6;border:1px solid #f6dc95;border-radius:18px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
 .late .lh{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:13px;color:#6b4600;width:100%;text-align:left}
-.late .lh span{font-size:12px;color:#a07a2a}
+.late .lh>span:last-child{font-size:12px;color:#a07a2a;flex:none}
+.late .lt{font-size:14px;color:#6b4600}
+.late .lt small{display:block;font-size:11.5px;font-weight:700;color:#a07a2a;margin-top:2px}
+.tabs button[data-go="v-today"]{position:relative}
+.tabs .badge{position:absolute;top:-3px;left:calc(50% + 6px);min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:#e8a41f;color:#fff;font-size:10px;font-weight:800;line-height:17px;text-align:center}
 .late .lst{display:flex;flex-direction:column;gap:7px}
 .late .all{align-self:flex-start;font-size:12px;font-weight:800;color:#6b4600;padding:7px 11px;border-radius:12px;background:#fde7a6}
 .late .task{background:#fffdf6}
@@ -172,6 +176,15 @@ button:focus-visible{outline:2px solid var(--deep);outline-offset:2px}
 .wk-day h3{margin:0;font-family:var(--display);font-size:17px}
 .wk-day button{font-size:12px;font-weight:800;color:var(--deep);padding:5px 9px;border-radius:10px;background:var(--soft)}
 .validate{position:sticky;bottom:calc(env(safe-area-inset-bottom,0px) + 82px);margin-top:6px;padding:15px;border-radius:16px;background:var(--deep);color:#fff;font-weight:800;font-size:15px;box-shadow:0 12px 26px -12px rgba(181,42,99,.7)}
+.addrow{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px;font-weight:700;color:var(--mu)}
+.addbtn{flex:none;font-size:12.5px;font-weight:800;color:var(--deep);padding:8px 12px;border-radius:12px;background:var(--soft)}
+.addf{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.addf small{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--deep);margin-bottom:4px}
+.addf label{font-size:12px;font-weight:800;color:var(--mu)}
+.addf textarea{font:inherit;font-size:15px;color:var(--tx);border:1.5px solid var(--line);border-radius:12px;padding:10px;resize:vertical;background:#fffdf9;user-select:text;-webkit-user-select:text}
+.addf textarea:focus{outline:none;border-color:var(--deep)}
+.addf .btn{margin-top:6px;padding:13px}
+.del{align-self:center;font-size:12px;font-weight:800;color:var(--mu);padding:6px 10px;text-decoration:underline}
 .pop{position:fixed;border-radius:50%;pointer-events:none;z-index:50;animation:fly .9s cubic-bezier(.2,.8,.3,1) forwards}
 @keyframes fly{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
 @media (prefers-reduced-motion:reduce){.pop{display:none}*{transition:none!important}}
@@ -196,7 +209,7 @@ button:focus-visible{outline:2px solid var(--deep);outline-offset:2px}
 const KEY='selma.v1';
 let st={tasks:{},cards:{}};
 try{st=Object.assign(st,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}if(window.__ready)badge()};
 const $=id=>document.getElementById(id);
 const CHECK='<svg viewBox="0 0 16 16" fill="none" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 8.5 3 3 6-7"/></svg>';
 const CARDICO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="14" height="14" rx="3"/><path d="M7 3h11a3 3 0 0 1 3 3v11"/></svg>';
@@ -250,8 +263,9 @@ function renderToday(){
   if(isToday&&weekPending()){
     h+=`<button class="banner" data-go2="v-week"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M4 7l2-4h12l2 4M9 12l2 2 4-4"/></svg><div><b>Qu'en était-il de cette semaine ?</b><span>Coche ce que tu as fait depuis lundi, puis valide.</span></div></button>`;
   }else if(isToday&&late.length){
-    h+=`<div class="late"><button class="lh" data-latetoggle>À rattraper : ${late.length} tâche${late.length>1?'s':''}<span>${st.lateOpen?'Masquer':'Voir'}</span></button>
-      ${st.lateOpen?`<div class="lst">${late.map(t=>taskHTML(t,true)).join('')}</div><button class="all" data-lateall>Tout marquer comme fait</button>`:''}</div>`;
+    const open=st.lateOpen!==false, lm=late.reduce((a,t)=>a+t.m,0);
+    h+=`<div class="late"><button class="lh" data-latetoggle><span class="lt">Tâches à rattraper<small>${late.length} tâche${late.length>1?'s':''} · ${fmtMin(lm)} à caser dans tes prochains jours</small></span><span>${open?'Masquer':'Voir'}</span></button>
+      ${open?`<div class="lst">${late.map(t=>taskHTML(t,true)).join('')}</div><button class="all" data-lateall>Tout marquer comme fait</button>`:''}</div>`;
   }
   if(EVENTS[sel]&&!ts.length){
     h+=`<div class="empty"><b>${EVENTS[sel]}</b>${sel==='2027-01-04'?'Tout le planning est fini une semaine avant. Courage !':'Rien de prévu ce jour-là.'}</div>`;
@@ -322,42 +336,58 @@ function renderWeek(){
 }
 
 /* ---------- Vue Flashcards ---------- */
-let fSubj='uro', fChap=null, deck=[], di=0;
-const cardId=(c,i)=>`${c}#${i}`;
-const cstate=(c,i)=>st.cards[cardId(c,i)]||0; // 0 nouvelle, 1 à revoir, 2 sue
+let fSubj='uro', fChap=null, deck=[], di=0, adding=false;
+st.mine=st.mine||{};
+const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// Toutes les cartes d'un chapitre : celles de l'appli puis celles de Selma
+function allCards(c){
+  return [...(CARDS[c]||[]).map((x,i)=>({id:`${c}#${i}`,q:esc(x[0]),a:esc(x[1])})),
+          ...(st.mine[c]||[]).map(x=>({id:`${c}#u${x.k}`,q:esc(x.q),a:esc(x.a),mine:true}))];
+}
+const cstate=id=>st.cards[id]||0; // 0 nouvelle, 1 à revoir, 2 sue
 function chapsWithCards(s){return Object.keys(CHAP).filter(c=>CHAP[c].s===s&&!CHAP[c].fin)}
 function buildDeck(onlyReview){
-  const cs=CARDS[fChap]||[];
-  let idx=cs.map((_,i)=>i);
-  if(onlyReview) idx=idx.filter(i=>cstate(fChap,i)!==2);
-  // à revoir d'abord, puis nouvelles, puis sues
-  idx.sort((a,b)=>({1:0,0:1,2:2}[cstate(fChap,a)])-({1:0,0:1,2:2}[cstate(fChap,b)]));
-  deck=idx;di=0;
+  let ids=allCards(fChap).map(x=>x.id);
+  if(onlyReview) ids=ids.filter(id=>cstate(id)!==2);
+  ids.sort((a,b)=>({1:0,0:1,2:2}[cstate(a)])-({1:0,0:1,2:2}[cstate(b)]));
+  deck=ids;di=0;
 }
 function renderFlash(){
   const chs=chapsWithCards(fSubj);
-  if(!fChap||CHAP[fChap].s!==fSubj||!(CARDS[fChap]||[]).length){fChap=chs.find(c=>(CARDS[c]||[]).length)||null;buildDeck(true)}
-  const cs=CARDS[fChap]||[];
-  const known=cs.filter((_,i)=>cstate(fChap,i)===2).length, rev=cs.filter((_,i)=>cstate(fChap,i)===1).length;
+  if(!fChap||CHAP[fChap].s!==fSubj){fChap=chs[0];buildDeck(true)}
+  const cs=allCards(fChap);
+  const known=cs.filter(x=>cstate(x.id)===2).length, rev=cs.filter(x=>cstate(x.id)===1).length, mine=cs.filter(x=>x.mine).length;
   let h=`<header class="hd"><div><small>${SUBJ[fSubj].n}</small><h1>Flashcards</h1></div><span class="pill">${known} / ${cs.length} sues</span></header>
    <div class="seg"><button class="${fSubj==='uro'?'on':''}" data-fs="uro">Urologie</button><button class="${fSubj==='neph'?'on':''}" data-fs="neph">Néphrologie</button></div>
-   <div class="chips" id="chips">${chs.map(c=>{const n=(CARDS[c]||[]).length,k=(CARDS[c]||[]).filter((_,i)=>cstate(c,i)===2).length;
-     return `<button class="chip${c===fChap?' on':''}${n?'':' dis'}" data-fc="${c}">${CHAP[c].n.replace(/ \(\d+\)$/,'')}<em>${n?k+'/'+n:'bientôt'}</em></button>`}).join('')}</div>`;
-  if(!fChap){h+=`<div class="empty"><b>Bientôt</b>Les flashcards de cette matière arrivent.</div>`}
+   <div class="chips" id="chips">${chs.map(c=>{const a=allCards(c),k=a.filter(x=>cstate(x.id)===2).length;
+     return `<button class="chip${c===fChap?' on':''}" data-fc="${c}">${CHAP[c].n.replace(/ \(\d+\)$/,'')}<em>${k}/${a.length}</em></button>`}).join('')}</div>
+   <div class="addrow"><span>${mine?`${mine} carte${mine>1?'s':''} à toi dans ce chapitre`:'Tu peux ajouter tes propres cartes'}</span><button class="addbtn" data-addtoggle>${adding?'Annuler':'+ Ajouter une carte'}</button></div>`;
+  if(adding){
+    h+=`<form class="addf" id="addf"><small>Nouvelle carte · ${CHAP[fChap].n}</small>
+      <label for="nq">Question</label><textarea id="nq" rows="3" placeholder="Ex : Quel est le traitement de 1re intention de… ?" required></textarea>
+      <label for="na">Réponse</label><textarea id="na" rows="4" placeholder="La réponse à retenir" required></textarea>
+      <button class="btn" type="submit">Enregistrer la carte</button></form>`;
+  }
+  if(!cs.length){h+=`<div class="empty"><b>Aucune carte</b>Ajoute ta première carte pour ce chapitre.</div>`}
   else if(di>=deck.length){
     h+=`<div class="fin"><b>${rev?'Série terminée':'Bravo !'}</b><p>${known} carte${known>1?'s':''} sue${known>1?'s':''} sur ${cs.length}${rev?`, ${rev} à revoir`:''}.</p>
       <div class="btns">${rev?'<button class="btn" data-restart="rev">Revoir les cartes à revoir</button>':''}<button class="btn alt" data-restart="all">Tout recommencer</button></div></div>`;
   }else{
-    const i=deck[di],c=cs[i];
-    h+=`<div class="deck"><span>Carte ${di+1} / ${deck.length}</span><span class="mini">${cs.map((_,j)=>`<i class="${cstate(fChap,j)===2?'k':cstate(fChap,j)===1?'r':''}"></i>`).join('')}</span></div>
+    const c=cs.find(x=>x.id===deck[di]);
+    h+=`<div class="deck"><span>Carte ${di+1} / ${deck.length}</span><span class="mini">${cs.map(x=>`<i class="${cstate(x.id)===2?'k':cstate(x.id)===1?'r':''}"></i>`).join('')}</span></div>
      <button class="card" data-card><div class="in">
-      <div class="face"><small>${CHAP[fChap].n}</small><p>${c[0]}</p><em>Touche pour voir la réponse</em></div>
-      <div class="face back"><small>Réponse</small><p>${c[1]}</p><em>${CHAP[fChap].p?'Pour revoir : '+CHAP[fChap].p:''}</em></div></div></button>
-     <div class="ans"><button class="no" data-rate="1">À revoir</button><button class="ok" data-rate="2">Je savais</button></div>`;
+      <div class="face"><small>${CHAP[fChap].n}${c.mine?' · ma carte':''}</small><p>${c.q}</p><em>Touche pour voir la réponse</em></div>
+      <div class="face back"><small>Réponse</small><p>${c.a}</p><em>${c.mine?'Ma carte':CHAP[fChap].p?'Pour revoir : '+CHAP[fChap].p:''}</em></div></div></button>
+     <div class="ans"><button class="no" data-rate="1">À revoir</button><button class="ok" data-rate="2">Je savais</button></div>
+     ${c.mine?`<button class="del" data-del="${c.id}">Supprimer cette carte</button>`:''}`;
   }
   h+=`<p class="hint">Les cartes « à revoir » reviennent en premier la prochaine fois.</p>`;
   $('v-flash').innerHTML=h;
   const on=$('chips')&&$('chips').querySelector('.on'); if(on) on.scrollIntoView({inline:'center',block:'nearest'});
+  const f=$('addf'); if(f){f.onsubmit=ev=>{ev.preventDefault();const q=$('nq').value.trim(),a=$('na').value.trim();if(!q||!a)return;
+    (st.mine[fChap]=st.mine[fChap]||[]).push({k:Date.now().toString(36),q,a});save();adding=false;buzz();
+    const id=`${fChap}#u${st.mine[fChap][st.mine[fChap].length-1].k}`;deck=[id,...deck.slice(di).filter(x=>x!==id)];di=0;renderFlash();
+    burst(document.querySelector('[data-card]'),'#f4bf3f')}}
 }
 
 /* ---------- Effets ---------- */
@@ -373,7 +403,9 @@ const buzz=()=>{if(navigator.vibrate)navigator.vibrate(12)};
 let view='v-today';
 try{view=localStorage.getItem('selma.view')||view}catch(e){}
 if(view==='v-week'&&!weekPending())view='v-today';
-function show(v){view=v;document.querySelectorAll('main.wrap').forEach(m=>m.hidden=m.id!==v);
+function badge(){const b=document.querySelector('[data-go="v-today"]');let x=b.querySelector('.badge');const n=weekPending()?0:TASKS.filter(t=>t.d<todayKey()&&!isDone(t)).length;
+  if(!n){if(x)x.remove();return}if(!x){x=document.createElement('span');x.className='badge';b.appendChild(x)}x.textContent=n>99?'99+':n}
+function show(v){view=v;badge();document.querySelectorAll('main.wrap').forEach(m=>m.hidden=m.id!==v);
   document.querySelectorAll('[data-go]').forEach(b=>b.classList.toggle('on',b.dataset.go===v));
   try{localStorage.setItem('selma.view',v)}catch(e){}
   $('tabWeek').hidden=!weekPending();
@@ -394,18 +426,21 @@ document.addEventListener('click',e=>{
   const g2=e.target.closest('[data-go2]'); if(g2){show(g2.dataset.go2);return}
   const wa=e.target.closest('[data-wkall]');
   if(wa){const g=weekTasks().filter(t=>t.d===wa.dataset.wkall),v=!g.every(isDone);g.forEach(t=>{if(v)st.tasks[t.id]=true;else delete st.tasks[t.id]});save();if(v)buzz();renderWeek();return}
-  if(e.target.closest('[data-wkok]')){st.weekOk=1;st.lateOpen=false;save();buzz();burst(e.target.closest('[data-wkok]'),'#f4bf3f');show('v-today');return}
+  if(e.target.closest('[data-wkok]')){st.weekOk=1;st.lateOpen=true;save();buzz();burst(e.target.closest('[data-wkok]'),'#f4bf3f');show('v-today');return}
   const dy=e.target.closest('[data-day]'); if(dy){sel=dy.dataset.day;renderToday();return}
-  if(e.target.closest('[data-latetoggle]')){st.lateOpen=!st.lateOpen;save();renderToday();return}
-  if(e.target.closest('[data-lateall]')){TASKS.filter(t=>t.d<todayKey()&&!isDone(t)).forEach(t=>st.tasks[t.id]=true);st.lateOpen=false;save();buzz();renderToday();return}
+  if(e.target.closest('[data-latetoggle]')){st.lateOpen=st.lateOpen===false;save();renderToday();return}
+  if(e.target.closest('[data-lateall]')){TASKS.filter(t=>t.d<todayKey()&&!isDone(t)).forEach(t=>st.tasks[t.id]=true);save();buzz();renderToday();return}
   const ct=e.target.closest('[data-ct]');
   if(ct){const [c,k]=ct.dataset.ct.split('|');const x=chapTour(c,+k);const v=x.d!==x.n;x.ts.forEach(t=>{if(v)st.tasks[t.id]=true;else delete st.tasks[t.id]});save();renderProg();
     if(v){buzz();burst(document.querySelector(`[data-ct="${c}|${k}"]`),COL[CHAP[c].s])}return}
-  const fs=e.target.closest('[data-fs]'); if(fs){fSubj=fs.dataset.fs;fChap=null;renderFlash();return}
-  const fc=e.target.closest('[data-fc]'); if(fc){if(!(CARDS[fc.dataset.fc]||[]).length)return;fChap=fc.dataset.fc;buildDeck(true);if(!deck.length)buildDeck(false);renderFlash();return}
+  const fs=e.target.closest('[data-fs]'); if(fs){fSubj=fs.dataset.fs;fChap=null;adding=false;renderFlash();return}
+  const fc=e.target.closest('[data-fc]'); if(fc){fChap=fc.dataset.fc;adding=false;buildDeck(true);if(!deck.length)buildDeck(false);renderFlash();return}
+  if(e.target.closest('[data-addtoggle]')){adding=!adding;renderFlash();if(adding)$('nq').focus();return}
+  const dl=e.target.closest('[data-del]');
+  if(dl){const id=dl.dataset.del,k=id.split('#u')[1];st.mine[fChap]=(st.mine[fChap]||[]).filter(x=>x.k!==k);delete st.cards[id];save();deck=deck.filter(x=>x!==id);renderFlash();return}
   const cd=e.target.closest('[data-card]'); if(cd){cd.classList.toggle('flip');return}
   const rt=e.target.closest('[data-rate]');
-  if(rt){const v=+rt.dataset.rate;st.cards[cardId(fChap,deck[di])]=v;save();if(v===2){buzz();burst(rt,'#f4bf3f')}di++;renderFlash();return}
+  if(rt){const v=+rt.dataset.rate;st.cards[deck[di]]=v;save();if(v===2){buzz();burst(rt,'#f4bf3f')}di++;renderFlash();return}
   const rs=e.target.closest('[data-restart]'); if(rs){buildDeck(rs.dataset.restart==='rev');renderFlash();return}
 });
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-task]')){e.preventDefault();e.target.click()}});
@@ -414,6 +449,7 @@ document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.tar
 let lastDay=todayKey();
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&todayKey()!==lastDay){lastDay=todayKey();sel=clampDay(lastDay);show(view)}});
 
+window.__ready=true;
 buildDeck(true);
 show(view);
 if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});

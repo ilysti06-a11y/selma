@@ -1,6 +1,6 @@
 // Cache simple pour que l'appli s'ouvre même sans réseau.
 // Change le numéro de version à chaque mise à jour.
-const CACHE = 'selma-v4';
+const CACHE = 'selma-v5';
 const FILES = ['./', './index.html', './data.js', './manifest.json', './icons/icon-180.png', './icons/icon-192.png', './icons/icon-512.png'];
 
 self.addEventListener('install', e => {
