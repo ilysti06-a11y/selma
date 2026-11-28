@@ -210,6 +210,11 @@ button.back:only-child{align-self:flex-start}
   .wk-intro,.validate{width:100%}
   .tabs button{max-width:180px;font-size:12px}
 }
+.late .cgt{align-self:flex-start;text-align:left;font-size:12px;font-weight:800;color:#8a6a1e;padding:4px 2px}
+.late .lst.done .task{opacity:.85}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 84px);transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:40;display:flex;align-items:center;gap:14px;background:#40182b;color:#fff;padding:11px 12px 11px 16px;border-radius:16px;font-size:13.5px;font-weight:700;box-shadow:0 12px 28px -10px rgba(64,24,43,.6);transition:opacity .25s,transform .25s;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.toast button{font-weight:800;color:#ffd36b;padding:6px 10px;border-radius:10px;background:rgba(255,255,255,.1)}
 .pop{position:fixed;border-radius:50%;pointer-events:none;z-index:50;animation:fly .9s cubic-bezier(.2,.8,.3,1) forwards}
 @keyframes fly{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
 @media (prefers-reduced-motion:reduce){.pop{display:none}*{transition:none!important}}
@@ -287,10 +292,14 @@ function renderToday(){
      const d=parse(k);return `<button class="${cls}" data-day="${k}">${fWd.format(d).replace('.','')}<b>${d.getDate()}</b><i></i></button>`}).join('')}</div>`;
   if(isToday&&weekPending()){
     h+=`<button class="banner" data-go2="v-week"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M4 7l2-4h12l2 4M9 12l2 2 4-4"/></svg><div><b>Qu'en était-il de cette semaine ?</b><span>Coche ce que tu as fait depuis lundi, puis valide.</span></div></button>`;
-  }else if(isToday&&late.length){
+  }else if(isToday&&(late.length||(st.caught||[]).length||TASKS.some(t=>t.d>=WEEK_START&&t.d<tk&&isDone(t)))){
     const open=st.lateOpen!==false, lm=late.reduce((a,t)=>a+t.m,0);
-    h+=`<div class="late"><button class="lh" data-latetoggle><span class="lt">Tâches à rattraper<small>${late.length} tâche${late.length>1?'s':''} · ${fmtMin(lm)} à caser dans tes prochains jours</small></span><span>${open?'Masquer':'Voir'}</span></button>
-      ${open?`<div class="lst">${late.map(t=>taskHTML(t,true)).join('')}</div><button class="all" data-lateall>Tout marquer comme fait</button>`:''}</div>`;
+    const cIds=[...(st.caught||[]),...TASKS.filter(t=>t.d>=WEEK_START&&t.d<tk).map(t=>t.id).reverse()];
+    const caught=[...new Set(cIds)].map(id=>TASKS.find(t=>t.id===id)).filter(t=>t&&isDone(t));
+    h+=`<div class="late"><button class="lh" data-latetoggle><span class="lt">Tâches à rattraper<small>${late.length?`${late.length} tâche${late.length>1?'s':''} · ${fmtMin(lm)} à caser dans tes prochains jours`:'Tout est rattrapé !'}</small></span><span>${open?'Masquer':'Voir'}</span></button>
+      ${open?`${late.length?`<div class="lst">${late.map(t=>taskHTML(t,true)).join('')}</div><button class="all" data-lateall>Tout marquer comme fait</button>`:''}
+      ${caught.length?`<button class="cgt" data-caughttoggle>${st.caughtOpen?'▾':'▸'} Déjà faites depuis lundi 23 (${caught.length}) · touche une tâche pour la décocher</button>
+        ${st.caughtOpen?`<div class="lst done">${caught.map(t=>taskHTML(t,true)).join('')}</div>`:''}`:''}`:''}</div>`;
   }
   if(EVENTS[sel]&&!ts.length){
     h+=`<div class="empty"><b>${EVENTS[sel]}</b>${sel==='2027-01-04'?'Tout le planning est fini une semaine avant. Courage !':'Rien de prévu ce jour-là.'}</div>`;
@@ -437,9 +446,19 @@ function show(v){view=v;badge();document.querySelectorAll('main.wrap').forEach(m
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));
 
 function toggleTask(id,el){
-  st.tasks[id]=!st.tasks[id]; if(!st.tasks[id]) delete st.tasks[id]; save();
+  st.tasks[id]=!st.tasks[id]; if(!st.tasks[id]) delete st.tasks[id];
   const t=TASKS.find(x=>x.id===id);
+  st.caught=(st.caught||[]).filter(x=>x!==id);
+  if(st.tasks[id]&&t.d<todayKey()){st.caught.unshift(id);st.caught=st.caught.slice(0,60);toast('Tâche rattrapée',[id])}
+  save();
   if(st.tasks[id]){buzz();burst(el&&el.querySelector('.ck'),COL[t.s])}
+}
+// Petit message en bas avec un bouton « Annuler »
+let toastT=null;
+function toast(msg,ids){
+  let el=$('toast');if(!el){el=document.createElement('div');el.id='toast';el.className='toast';document.body.appendChild(el)}
+  el.innerHTML=`<span>${msg}</span><button data-undo="${ids.join(',')}">Annuler</button>`;el.classList.add('show');
+  clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('show'),7000);
 }
 
 document.addEventListener('click',e=>{
@@ -453,7 +472,11 @@ document.addEventListener('click',e=>{
   if(e.target.closest('[data-wkok]')){st.weekOk=1;st.lateOpen=true;save();buzz();burst(e.target.closest('[data-wkok]'),'#f4bf3f');show('v-today');return}
   const dy=e.target.closest('[data-day]'); if(dy){sel=dy.dataset.day;renderToday();return}
   if(e.target.closest('[data-latetoggle]')){st.lateOpen=st.lateOpen===false;save();renderToday();return}
-  if(e.target.closest('[data-lateall]')){TASKS.filter(t=>t.d<todayKey()&&!isDone(t)).forEach(t=>st.tasks[t.id]=true);save();buzz();renderToday();return}
+  if(e.target.closest('[data-lateall]')){const ids=TASKS.filter(t=>t.d<todayKey()&&!isDone(t)).map(t=>t.id);ids.forEach(id=>st.tasks[id]=true);
+    st.caught=[...ids,...(st.caught||[]).filter(x=>!ids.includes(x))].slice(0,60);save();buzz();renderToday();toast(`${ids.length} tâches cochées`,ids);return}
+  const ud=e.target.closest('[data-undo]');
+  if(ud){ud.dataset.undo.split(',').forEach(id=>{delete st.tasks[id]});st.caught=(st.caught||[]).filter(x=>!ud.dataset.undo.split(',').includes(x));save();$('toast').classList.remove('show');show(view);return}
+  if(e.target.closest('[data-caughttoggle]')){st.caughtOpen=!st.caughtOpen;save();renderToday();return}
   const ct=e.target.closest('[data-ct]');
   if(ct){const [c,k]=ct.dataset.ct.split('|');const x=chapTour(c,+k);const v=x.d!==x.n;x.ts.forEach(t=>{if(v)st.tasks[t.id]=true;else delete st.tasks[t.id]});save();renderProg();
     if(v){buzz();burst(document.querySelector(`[data-ct="${c}|${k}"]`),COL[CHAP[c].s])}return}
