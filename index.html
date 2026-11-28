@@ -184,6 +184,9 @@ button:focus-visible{outline:2px solid var(--deep);outline-offset:2px}
 .addf textarea{font:inherit;font-size:15px;color:var(--tx);border:1.5px solid var(--line);border-radius:12px;padding:10px;resize:vertical;background:#fffdf9;user-select:text;-webkit-user-select:text}
 .addf textarea:focus{outline:none;border-color:var(--deep)}
 .addf .btn{margin-top:6px;padding:13px}
+.back{font-size:12.5px;font-weight:800;color:var(--deep);padding:6px 10px;border-radius:10px;background:var(--soft);margin-right:8px}
+.fin+.hint,.back+.fin{margin-top:0}
+button.back:only-child{align-self:flex-start}
 .del{align-self:center;font-size:12px;font-weight:800;color:var(--mu);padding:6px 10px;text-decoration:underline}
 .pop{position:fixed;border-radius:50%;pointer-events:none;z-index:50;animation:fly .9s cubic-bezier(.2,.8,.3,1) forwards}
 @keyframes fly{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
@@ -336,7 +339,7 @@ function renderWeek(){
 }
 
 /* ---------- Vue Flashcards ---------- */
-let fSubj='uro', fChap=null, deck=[], di=0, adding=false;
+let fSubj='uro', fChap=null, deck=[], di=0, adding=false, hist=[];
 st.mine=st.mine||{};
 const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 // Toutes les cartes d'un chapitre : celles de l'appli puis celles de Selma
@@ -350,7 +353,7 @@ function buildDeck(onlyReview){
   let ids=allCards(fChap).map(x=>x.id);
   if(onlyReview) ids=ids.filter(id=>cstate(id)!==2);
   ids.sort((a,b)=>({1:0,0:1,2:2}[cstate(a)])-({1:0,0:1,2:2}[cstate(b)]));
-  deck=ids;di=0;
+  deck=ids;di=0;hist=[];
 }
 function renderFlash(){
   const chs=chapsWithCards(fSubj);
@@ -370,11 +373,11 @@ function renderFlash(){
   }
   if(!cs.length){h+=`<div class="empty"><b>Aucune carte</b>Ajoute ta première carte pour ce chapitre.</div>`}
   else if(di>=deck.length){
-    h+=`<div class="fin"><b>${rev?'Série terminée':'Bravo !'}</b><p>${known} carte${known>1?'s':''} sue${known>1?'s':''} sur ${cs.length}${rev?`, ${rev} à revoir`:''}.</p>
+    h+=(hist.length?`<button class="back" data-back>← Carte précédente</button>`:'')+`<div class="fin"><b>${rev?'Série terminée':'Bravo !'}</b><p>${known} carte${known>1?'s':''} sue${known>1?'s':''} sur ${cs.length}${rev?`, ${rev} à revoir`:''}.</p>
       <div class="btns">${rev?'<button class="btn" data-restart="rev">Revoir les cartes à revoir</button>':''}<button class="btn alt" data-restart="all">Tout recommencer</button></div></div>`;
   }else{
     const c=cs.find(x=>x.id===deck[di]);
-    h+=`<div class="deck"><span>Carte ${di+1} / ${deck.length}</span><span class="mini">${cs.map(x=>`<i class="${cstate(x.id)===2?'k':cstate(x.id)===1?'r':''}"></i>`).join('')}</span></div>
+    h+=`<div class="deck"><span>${hist.length&&di>0?`<button class="back" data-back>← Précédente</button>`:''}Carte ${di+1} / ${deck.length}</span><span class="mini">${cs.map(x=>`<i class="${cstate(x.id)===2?'k':cstate(x.id)===1?'r':''}"></i>`).join('')}</span></div>
      <button class="card" data-card><div class="in">
       <div class="face"><small>${CHAP[fChap].n}${c.mine?' · ma carte':''}</small><p>${c.q}</p><em>Touche pour voir la réponse</em></div>
       <div class="face back"><small>Réponse</small><p>${c.a}</p><em>${c.mine?'Ma carte':CHAP[fChap].p?'Pour revoir : '+CHAP[fChap].p:''}</em></div></div></button>
@@ -440,7 +443,8 @@ document.addEventListener('click',e=>{
   if(dl){const id=dl.dataset.del,k=id.split('#u')[1];st.mine[fChap]=(st.mine[fChap]||[]).filter(x=>x.k!==k);delete st.cards[id];save();deck=deck.filter(x=>x!==id);renderFlash();return}
   const cd=e.target.closest('[data-card]'); if(cd){cd.classList.toggle('flip');return}
   const rt=e.target.closest('[data-rate]');
-  if(rt){const v=+rt.dataset.rate;st.cards[deck[di]]=v;save();if(v===2){buzz();burst(rt,'#f4bf3f')}di++;renderFlash();return}
+  if(rt){const v=+rt.dataset.rate;const had=deck[di] in st.cards;hist.push({id:deck[di],had,prev:st.cards[deck[di]]});st.cards[deck[di]]=v;save();if(v===2){buzz();burst(rt,'#f4bf3f')}di++;renderFlash();return}
+  if(e.target.closest('[data-back]')){const h=hist.pop();if(h){if(h.had)st.cards[h.id]=h.prev;else delete st.cards[h.id];save();di=Math.max(0,di-1);deck[di]=h.id;renderFlash()}return}
   const rs=e.target.closest('[data-restart]'); if(rs){buildDeck(rs.dataset.restart==='rev');renderFlash();return}
 });
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-task]')){e.preventDefault();e.target.click()}});
