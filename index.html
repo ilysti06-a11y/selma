@@ -188,6 +188,28 @@ button:focus-visible{outline:2px solid var(--deep);outline-offset:2px}
 .fin+.hint,.back+.fin{margin-top:0}
 button.back:only-child{align-self:flex-start}
 .del{align-self:center;font-size:12px;font-weight:800;color:var(--mu);padding:6px 10px;text-decoration:underline}
+.grp,.top2,.col,.mats{display:flex;flex-direction:column;gap:12px}
+.grp .sec{margin-bottom:0}
+/* ---- iPad et grands écrans ---- */
+@media (min-width:760px){
+  .wrap{max-width:1080px;padding-left:max(28px,env(safe-area-inset-left,0px));padding-right:max(28px,env(safe-area-inset-right,0px));gap:14px}
+  .hd{margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);padding-left:calc(50vw - 50% + 6px);padding-right:calc(50vw - 50% + 6px);padding-bottom:26px;border-radius:0 0 34px 34px}
+  .hd h1{font-size:34px}
+  .days,.chips{margin-left:0;margin-right:0;padding-left:0;padding-right:0}
+  .dy{width:60px}
+  .grp{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:stretch}
+  .grp .sec,.grp .wk-day{grid-column:1 / -1}
+  .late .lst{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .top2{display:grid;grid-template-columns:1.1fr 1fr;gap:14px;align-items:start}
+  .mats{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+  .mats .mat:last-child:nth-child(odd){grid-column:1 / -1}
+  #v-flash>:not(.hd){width:100%;max-width:700px;align-self:center}
+  .card{height:380px}
+  .face p{font-size:20px}
+  .face.back p{font-size:16.5px}
+  .wk-intro,.validate{width:100%}
+  .tabs button{max-width:180px;font-size:12px}
+}
 .pop{position:fixed;border-radius:50%;pointer-events:none;z-index:50;animation:fly .9s cubic-bezier(.2,.8,.3,1) forwards}
 @keyframes fly{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
 @media (prefers-reduced-motion:reduce){.pop{display:none}*{transition:none!important}}
@@ -277,7 +299,7 @@ function renderToday(){
   }else{
     h+=`<div class="dayprog"><div class="bar"><i style="width:${done/ts.length*100}%"></i></div><span>${done} / ${ts.length}</span></div>`;
     ['uro','neph','derm'].forEach(s=>{const g=ts.filter(t=>t.s===s);if(!g.length)return;
-      h+=`<div class="sec"><i style="background:var(--${s})"></i>${SUBJ[s].n} · ${fmtMin(g.reduce((a,t)=>a+t.m,0))}</div>`+g.map(t=>taskHTML(t)).join('')});
+      h+=`<div class="grp"><div class="sec"><i style="background:var(--${s})"></i>${SUBJ[s].n} · ${fmtMin(g.reduce((a,t)=>a+t.m,0))}</div>`+g.map(t=>taskHTML(t)).join('')+'</div>'});
   }
   $('v-today').innerHTML=h;
   const on=$('days').querySelector('.on'); if(on) on.scrollIntoView({inline:'center',block:'nearest'});
@@ -308,12 +330,11 @@ function renderProg(){
   const minsDone=TASKS.filter(isDone).reduce((a,t)=>a+t.m,0), minsAll=TASKS.reduce((a,t)=>a+t.m,0);
   const ring=(s,r,p)=>{const L=2*Math.PI*r;return `<circle cx="52" cy="52" r="${r}" stroke="#fbe3ec"/><circle cx="52" cy="52" r="${r}" stroke="var(--${s})" stroke-dasharray="${L}" stroke-dashoffset="${L*(1-p)}"/>`};
   let h=`<header class="hd"><div><small>Partiels le 4 janvier</small><h1>Progression</h1></div><span class="pill">${jUro>0?'J-'+jUro:jUro===0?'Jour J':'Terminé'}</span></header>
-   ${itemsCard()}
-   <div class="sub2">Les tours de révision</div>
+   <div class="top2">${itemsCard()}<div class="col"><div class="sub2">Les tours de révision</div>
    <div class="rings"><svg viewBox="0 0 104 104">${ring('uro',46,st3[0].d/st3[0].tot)}${ring('neph',33,st3[1].d/st3[1].tot)}${ring('derm',20,st3[2].d/st3[2].tot)}</svg>
     <div><div class="big">${Math.round(dn/all*100)} %<small>des tours terminés</small></div><div class="lg">
      ${st3.map(x=>`<span><i style="background:var(--${x.s})"></i>${SUBJ[x.s].n.replace('Revêtement cutané','Dermato')} · ${x.d}/${x.tot}</span>`).join('')}</div></div></div>
-   <div class="cnt"><div><b>${fmtMin(minsDone)}</b><span>révisées sur ${fmtMin(minsAll)}</span></div><div><b>${jDerm>0?'J-'+jDerm:'Fait'}</b><span>partiel de dermato (17 déc)</span></div></div>`;
+   <div class="cnt"><div><b>${fmtMin(minsDone)}</b><span>révisées sur ${fmtMin(minsAll)}</span></div><div><b>${jDerm>0?'J-'+jDerm:'Fait'}</b><span>partiel de dermato (17 déc)</span></div></div></div></div><div class="mats">`;
   ['uro','neph','derm'].forEach(s=>{
     const n=SUBJ[s].tours, chs=Object.keys(CHAP).filter(c=>CHAP[c].s===s&&!CHAP[c].fin);
     h+=`<section class="mat" style="--c:var(--${s})"><h3>${SUBJ[s].n}<span>Tours 1 → ${n}</span></h3>
@@ -321,7 +342,7 @@ function renderProg(){
       ${chs.map(c=>`<div class="mrow"><span class="nm">${CHAP[c].n}</span>${[1,2,3,4,5].map(k=>{if(k>n)return '<span class="dt na"></span>';const x=chapTour(c,k);if(!x.n)return '<span class="dt na"></span>';
         return `<button class="dt${x.d===x.n?' on':x.d?' part':''}" data-ct="${c}|${k}" aria-label="${CHAP[c].n} tour ${k}"></button>`}).join('')}</div>`).join('')}</section>`;
   });
-  h+=`<p class="hint">Un rond se remplit quand toutes les séances de ce tour sont cochées.<br>Touche un rond pour cocher ou décocher tout le tour.</p>`;
+  h+=`</div><p class="hint">Un rond se remplit quand toutes les séances de ce tour sont cochées.<br>Touche un rond pour cocher ou décocher tout le tour.</p>`;
   $('v-prog').innerHTML=h;
 }
 
@@ -332,7 +353,7 @@ function renderWeek(){
   let h=`<header class="hd"><div><small>À faire une seule fois</small><h1>Ma semaine</h1></div><span class="pill">${n} / ${ws.length}</span></header>
    <div class="wk-intro">Qu'en était-il de cette semaine ? Coche ce que tu as vraiment fait depuis lundi et laisse vide ce que tu n'as pas fait. Tout ce qui était prévu avant lundi est déjà compté comme fait.</div>`;
   days.forEach(d=>{const g=ws.filter(t=>t.d===d),all=g.every(isDone);
-    h+=`<div class="wk-day"><h3>${(x=>x[0].toUpperCase()+x.slice(1))(fDay.format(parse(d)))}</h3><button data-wkall="${d}">${all?'Tout décocher':'Tout cocher'}</button></div>`+g.map(t=>taskHTML(t)).join('')});
+    h+=`<div class="grp"><div class="wk-day"><h3>${(x=>x[0].toUpperCase()+x.slice(1))(fDay.format(parse(d)))}</h3><button data-wkall="${d}">${all?'Tout décocher':'Tout cocher'}</button></div>`+g.map(t=>taskHTML(t)).join('')+'</div>'});
   h+=`<button class="validate" data-wkok>Valider ma semaine</button>
    <p class="hint">Ce qui reste décoché apparaîtra dans « À rattraper » sur l'écran du jour.</p>`;
   $('v-week').innerHTML=h;
