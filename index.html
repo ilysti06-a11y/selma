@@ -210,6 +210,8 @@ button.back:only-child{align-self:flex-start}
   .wk-intro,.validate{width:100%}
   .tabs button{max-width:180px;font-size:12px}
 }
+.late .reset{background:#fff;border:1.5px solid #e9c46a}
+.late .reset.armed{background:#b52a63;border-color:#b52a63;color:#fff}
 .late .cgt{align-self:flex-start;text-align:left;font-size:12px;font-weight:800;color:#8a6a1e;padding:4px 2px}
 .late .lst.done .task{opacity:.85}
 .toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 84px);transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:40;display:flex;align-items:center;gap:14px;background:#40182b;color:#fff;padding:11px 12px 11px 16px;border-radius:16px;font-size:13.5px;font-weight:700;box-shadow:0 12px 28px -10px rgba(64,24,43,.6);transition:opacity .25s,transform .25s;white-space:nowrap}
@@ -299,7 +301,8 @@ function renderToday(){
     h+=`<div class="late"><button class="lh" data-latetoggle><span class="lt">Tâches à rattraper<small>${late.length?`${late.length} tâche${late.length>1?'s':''} · ${fmtMin(lm)} à caser dans tes prochains jours`:'Tout est rattrapé !'}</small></span><span>${open?'Masquer':'Voir'}</span></button>
       ${open?`${late.length?`<div class="lst">${late.map(t=>taskHTML(t,true)).join('')}</div><button class="all" data-lateall>Tout marquer comme fait</button>`:''}
       ${caught.length?`<button class="cgt" data-caughttoggle>${st.caughtOpen?'▾':'▸'} Déjà faites depuis lundi 23 (${caught.length}) · touche une tâche pour la décocher</button>
-        ${st.caughtOpen?`<div class="lst done">${caught.map(t=>taskHTML(t,true)).join('')}</div>`:''}`:''}`:''}</div>`;
+        ${st.caughtOpen?`<div class="lst done">${caught.map(t=>taskHTML(t,true)).join('')}</div>
+          <button class="all reset${resetArm?' armed':''}" data-resetall>${resetArm?`Confirmer : remettre les ${caught.length} tâches à rattraper`:'Tout remettre à rattraper'}</button>`:''}`:''}`:''}</div>`;
   }
   if(EVENTS[sel]&&!ts.length){
     h+=`<div class="empty"><b>${EVENTS[sel]}</b>${sel==='2027-01-04'?'Tout le planning est fini une semaine avant. Courage !':'Rien de prévu ce jour-là.'}</div>`;
@@ -453,6 +456,12 @@ function toggleTask(id,el){
   save();
   if(st.tasks[id]){buzz();burst(el&&el.querySelector('.ck'),COL[t.s])}
 }
+let resetArm=false,resetT=null;
+function toastRestore(ids){
+  let el=$('toast');if(!el){el=document.createElement('div');el.id='toast';el.className='toast';document.body.appendChild(el)}
+  el.innerHTML=`<span>${ids.length} tâches remises à rattraper</span><button data-restore>Annuler</button>`;el.classList.add('show');
+  clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('show'),8000);
+}
 // Petit message en bas avec un bouton « Annuler »
 let toastT=null;
 function toast(msg,ids){
@@ -476,6 +485,12 @@ document.addEventListener('click',e=>{
     st.caught=[...ids,...(st.caught||[]).filter(x=>!ids.includes(x))].slice(0,60);save();buzz();renderToday();toast(`${ids.length} tâches cochées`,ids);return}
   const ud=e.target.closest('[data-undo]');
   if(ud){ud.dataset.undo.split(',').forEach(id=>{delete st.tasks[id]});st.caught=(st.caught||[]).filter(x=>!ud.dataset.undo.split(',').includes(x));save();$('toast').classList.remove('show');show(view);return}
+  const ra=e.target.closest('[data-resetall]');
+  if(ra){if(!resetArm){resetArm=true;renderToday();clearTimeout(resetT);resetT=setTimeout(()=>{resetArm=false;if(view==='v-today')renderToday()},5000);return}
+    resetArm=false;const tk=todayKey();const ids=TASKS.filter(t=>t.d>=WEEK_START&&t.d<tk&&isDone(t)).map(t=>t.id);
+    ids.forEach(id=>delete st.tasks[id]);st.caught=[];st.lastReset=ids;save();renderToday();toastRestore(ids);return}
+  const rs2=e.target.closest('[data-restore]');
+  if(rs2){(st.lastReset||[]).forEach(id=>st.tasks[id]=true);st.lastReset=null;save();$('toast').classList.remove('show');show(view);return}
   if(e.target.closest('[data-caughttoggle]')){st.caughtOpen=!st.caughtOpen;save();renderToday();return}
   const ct=e.target.closest('[data-ct]');
   if(ct){const [c,k]=ct.dataset.ct.split('|');const x=chapTour(c,+k);const v=x.d!==x.n;x.ts.forEach(t=>{if(v)st.tasks[t.id]=true;else delete st.tasks[t.id]});save();renderProg();
