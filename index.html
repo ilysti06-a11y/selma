@@ -249,6 +249,16 @@ button.back:only-child{align-self:flex-start}
 #v-clock.clockfull .cx{display:grid}
 #v-clock.clockfull .cbar{right:calc(env(safe-area-inset-right,0px) + 18px);bottom:calc(env(safe-area-inset-bottom,0px) + 14px)}
 @media (orientation:portrait){#v-clock.clockfull .cstage{--s:min(70vw,34vh,380px)}#v-clock.clockfull .cclock{flex-direction:column}}
+.cpanel{position:absolute;right:12px;bottom:62px;z-index:10;background:rgba(255,255,255,.97);border-radius:18px;padding:12px 14px;box-shadow:0 14px 34px -12px rgba(60,20,40,.5);display:flex;flex-direction:column;gap:8px;min-width:220px;color:#40182b;font-weight:800;font-size:13px}
+.cpanel[hidden]{display:none}
+.cph{font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:#a1808c}
+.csw{display:flex;gap:9px;flex-wrap:wrap}
+.sw{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--a) 50%,var(--b) 50%);border:2px solid #fff;box-shadow:0 0 0 1.5px #e8cdd8}
+.sw.on{box-shadow:0 0 0 3px #b52a63}
+.cpick{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.cpick input{width:60px;height:36px;border:0;padding:0;background:none;border-radius:10px;cursor:pointer}
+#v-clock.clockfull .cpanel{bottom:calc(env(safe-area-inset-bottom,0px) + 66px);right:calc(env(safe-area-inset-right,0px) + 16px)}
+@media (min-width:760px){.cstage{--s:min(30vw,300px);min-height:min(58vh,560px)}.cbar button{font-size:19px}.cbar button svg{width:30px;height:30px}}
 .pop{position:fixed;border-radius:50%;pointer-events:none;z-index:50;animation:fly .9s cubic-bezier(.2,.8,.3,1) forwards}
 @keyframes fly{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
 @media (prefers-reduced-motion:reduce){.pop{display:none}*{transition:none!important}}
@@ -477,7 +487,15 @@ const CPAL=[
   {n:'Pêche',bg:'#ffe8dc',tile:'#f0987a',dig:'#fff6f0',ln:'#d97c5c',txt:'#c0603f'},
   {n:'Rose nuit',bg:'#2a1420',tile:'#4b2338',dig:'#f8d6e2',ln:'#2a1420',txt:'#e9a8c0'},
 ];
-st.clock=st.clock||{h24:true,pal:0};
+st.clock=Object.assign({h24:true,pal:0,tile:'#e9a8ad',bg:'#ecd9e0'},st.clock||{});
+const hex2=h=>{h=h.replace('#','');return [0,2,4].map(i=>parseInt(h.slice(i,i+2),16))};
+const rgb2=a=>'#'+a.map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,'0')).join('');
+const mixc=(a,b,t)=>{const A=hex2(a),B=hex2(b);return rgb2(A.map((v,i)=>v+(B[i]-v)*t))};
+const lumi=h=>{const [r,g,b]=hex2(h).map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*r+.7152*g+.0722*b};
+// Palette choisie : une des palettes, ou « ma couleur » (volets + fond au choix, le reste est calculé)
+function clockColors(){const c=st.clock;if(c.pal!=='c')return CPAL[c.pal%CPAL.length];
+  return {n:'Ma couleur',bg:c.bg,tile:c.tile,dig:lumi(c.tile)>.45?'#2e2229':'#fff8f6',ln:mixc(c.tile,'#000',.25),txt:lumi(c.bg)>.4?mixc(c.tile,'#000',.28):mixc(c.bg,'#fff',.6)}}
+let cpanelOpen=false;
 const clockTime=()=>{const d=new Date();let h=d.getHours(),ap='';const m=pad(d.getMinutes());
   if(!st.clock.h24){ap=h>=12?'PM':'AM';h=h%12||12}
   return {h:st.clock.h24?pad(h):String(h),m,ap}};
@@ -497,9 +515,9 @@ const CLOCK_ICO={
   fs:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>'};
 let wl=null;
 async function wake(on){try{if(on&&'wakeLock' in navigator&&!wl){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null})}else if(!on&&wl){await wl.release();wl=null}}catch(e){}}
-function clockPaint(){const P=CPAL[st.clock.pal%CPAL.length],el=$('cstage');if(!el)return;
+function clockPaint(){const P=clockColors(),el=$('cstage');if(!el)return;
   Object.entries({'--bg':P.bg,'--tile':P.tile,'--dig':P.dig,'--ln':P.ln,'--txt':P.txt}).forEach(([k,v])=>el.style.setProperty(k,v));
-  const meta=document.querySelector('meta[name="theme-color"]');
+  document.querySelectorAll('#cpanel .sw').forEach(b=>b.classList.toggle('on',String(st.clock.pal)===b.dataset.cp));
   const pill=document.querySelector('#v-clock .pill');if(pill)pill.textContent=P.n}
 function clockTick(anim){const el=$('cstage');if(!el)return;const T=clockTime();
   flipSet(el.querySelector('[data-f="h"]'),T.h,anim);flipSet(el.querySelector('[data-f="m"]'),T.m,anim);
@@ -510,8 +528,13 @@ function renderClock(){
   $('v-clock').innerHTML=`<header class="hd"><div><small>${fDay.format(new Date())}</small><h1>Horloge</h1></div><span class="pill"></span></header>
    <div class="cstage" id="cstage"><button class="cx" data-cclose aria-label="Fermer le plein écran">${CLOCK_ICO.x}</button>
     <div class="cclock">${flipHTML('h')}${flipHTML('m')}</div><div class="cdate" id="cdate"></div>
+    <div class="cpanel" id="cpanel"${cpanelOpen?'':' hidden'}><div class="cph">Couleurs</div>
+      <div class="csw">${CPAL.map((p,i)=>`<button class="sw${st.clock.pal===i?' on':''}" style="--a:${p.tile};--b:${p.bg}" data-cp="${i}" aria-label="${p.n}"></button>`).join('')}</div>
+      <div class="cph">Ma couleur</div>
+      <label class="cpick">Volets<input type="color" id="ctile" value="${st.clock.tile}"></label>
+      <label class="cpick">Fond<input type="color" id="cbg" value="${st.clock.bg}"></label></div>
     <div class="cbar"><button id="c24" data-c24 aria-label="Format 12 ou 24 heures"></button><button data-cpal aria-label="Changer les couleurs">${CLOCK_ICO.pal}</button><button data-cfs aria-label="Plein écran">${CLOCK_ICO.fs}</button></div></div>
-   <p class="hint">Touche l'icône de droite pour passer en plein écran et réviser avec l'horloge. L'écran reste allumé tant que l'horloge est ouverte.<br>La palette change les couleurs, « 24h » passe en format 12 heures.</p>`;
+   <p class="hint">Touche l'icône de droite pour passer en plein écran et réviser avec l'horloge. L'écran reste allumé tant que l'horloge est ouverte.<br>La palette te laisse choisir une palette ou n'importe quelle couleur pour les volets et le fond. « 24h » passe en format 12 heures.</p>`;
   clockPaint();clockTick(false);wake(true);
 }
 setInterval(()=>{if(view==='v-clock')clockTick(true)},1000);
@@ -557,10 +580,14 @@ function toast(msg,ids){
   clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('show'),7000);
 }
 
+document.addEventListener('input',e=>{if(e.target.id==='ctile'||e.target.id==='cbg'){st.clock.tile=$('ctile').value;st.clock.bg=$('cbg').value;st.clock.pal='c';save();clockPaint()}});
 document.addEventListener('click',e=>{
   if(e.target.closest('[data-c24]')){st.clock.h24=!st.clock.h24;save();$('cstage').querySelectorAll('.flip').forEach(f=>delete f.dataset.v);clockTick(false);return}
-  if(e.target.closest('[data-cpal]')){st.clock.pal=(st.clock.pal+1)%CPAL.length;save();clockPaint();return}
-  if(e.target.closest('[data-cfs]')){clockFull(true);return}
+  if(cpanelOpen&&!e.target.closest('#cpanel')&&!e.target.closest('[data-cpal]')){cpanelOpen=false;const pn=$('cpanel');if(pn)pn.hidden=true}
+  if(e.target.closest('[data-cpal]')){cpanelOpen=!cpanelOpen;$('cpanel').hidden=!cpanelOpen;return}
+  const cp=e.target.closest('[data-cp]');
+  if(cp){const P=CPAL[+cp.dataset.cp];st.clock.pal=+cp.dataset.cp;st.clock.tile=P.tile;st.clock.bg=P.bg;$('ctile').value=P.tile;$('cbg').value=P.bg;save();clockPaint();return}
+  if(e.target.closest('[data-cfs]')){cpanelOpen=false;$('cpanel').hidden=true;clockFull(true);return}
   if(e.target.closest('[data-cclose]')){clockFull(false);return}
   const tf=e.target.closest('[data-toflash]');
   if(tf){e.stopPropagation();fChap=tf.dataset.toflash;fSubj=CHAP[fChap].s;buildDeck(true);show('v-flash');return}
