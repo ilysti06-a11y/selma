@@ -123,7 +123,7 @@ button:focus-visible{outline:2px solid var(--deep);outline-offset:2px}
 .hint{font-size:11.5px;color:var(--mu);text-align:center;line-height:1.5;margin:2px 0 0}
 
 /* Flashcards */
-.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:3px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:3px}
 .seg button{padding:9px;border-radius:11px;font-weight:800;font-size:13px;color:var(--mu)}
 .seg button.on{background:var(--deep);color:#fff}
 .chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding:2px max(16px,env(safe-area-inset-left,0px))}
@@ -281,12 +281,66 @@ button.back:only-child{align-self:flex-start}
 .pop{position:fixed;border-radius:50%;pointer-events:none;z-index:50;animation:fly .9s cubic-bezier(.2,.8,.3,1) forwards}
 @keyframes fly{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
 @media (prefers-reduced-motion:reduce){.pop{display:none}*{transition:none!important}}
+
+.deck>span:first-child{white-space:nowrap}
+.tabs button{min-width:0;font-size:10.5px;letter-spacing:-.01em;white-space:nowrap}
+.tabs svg{width:23px;height:23px}
+/* ---- Dermato : cartes à images, QCM, ancrages ---- */
+.card.dm{height:min(500px,66vh)}
+.card.dm.im{height:min(640px,82vh)}
+.card.dm .face{justify-content:flex-start;overflow-y:auto;padding:18px}
+.card.dm .face p{font-size:15.5px;line-height:1.45}
+.card.dm .face.back p{font-size:14px;line-height:1.5}
+.card.dm .face em{margin-top:auto;padding-top:6px}
+.cimg{width:100%;max-height:300px;object-fit:contain;border-radius:14px;background:#fff7f0;border:1px solid var(--line);flex:none}
+.card.dm.im .face:not(.back) .cimg{max-height:360px}
+.face b{color:var(--deep)}
+.qhome{display:flex;flex-direction:column;gap:10px}
+.qc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:13px 14px;display:flex;align-items:center;gap:12px}
+.qc .tt{flex:1;min-width:0}
+.qc .tt b{display:block;font-size:14px;line-height:1.3}
+.qc .tt small{display:block;font-size:11.5px;font-weight:700;color:var(--mu);margin-top:3px}
+.qc .bar{margin-top:6px;height:7px}
+.qc .go{flex:none;display:flex;flex-direction:column;gap:6px}
+.qc .go button{font-size:12px;font-weight:800;padding:7px 11px;border-radius:12px;background:var(--deep);color:#fff}
+.qc .go button.alt{background:var(--soft);color:var(--deep)}
+.qc.na{opacity:.55}
+.ancbig{background:linear-gradient(135deg,#fff3c9,#ffe1ec);border:1px solid #f6cfa0;border-radius:22px;padding:20px 16px;text-align:center;display:flex;flex-direction:column;gap:6px;align-items:center}
+.ancbig .n{font-family:var(--display);font-size:54px;line-height:1;color:var(--deep)}
+.ancbig p{margin:0;font-weight:700;color:#8a5a6c;font-size:13.5px;line-height:1.45}
+.ancbig .btn{margin-top:8px;padding:13px 22px;font-size:14.5px}
+.qq{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:11px}
+.qq .qt{font-size:15.5px;font-weight:800;line-height:1.4}
+.qq .qm{font-size:11.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--deep)}
+.qq .qhint{font-size:12px;font-weight:700;color:var(--mu)}
+.qp{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;padding:11px 12px;border-radius:14px;border:1.5px solid var(--line);background:#fffdf9;font-size:14px;font-weight:600;line-height:1.4}
+.qp .bx{flex:none;width:22px;height:22px;border-radius:7px;border:2px solid #d9bfc8;display:grid;place-items:center;font-size:13px;font-weight:900;color:transparent;margin-top:1px;transition:all .2s}
+.qp.sel{border-color:var(--deep);background:#fff0f5}
+.qp.sel .bx{background:var(--deep);border-color:var(--deep);color:#fff}
+.qp.ok{border-color:#3d9b6a;background:#eefaf3}
+.qp.bad{border-color:#d4545a;background:#fff1f1}
+.qp .tx{flex:1;min-width:0}
+.qp .vf{display:block;margin-top:6px;font-size:12.5px;line-height:1.45;font-weight:600;color:#5c4350}
+.qp .vf b{font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.qp.ok .vf b{color:#2c7a50}.qp.bad .vf b{color:#b83a40}
+.qp .yo{display:inline-block;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:8px;margin-left:6px;vertical-align:1px}
+.qp .yo.v{background:#d7f0e2;color:#2c7a50}.qp .yo.f{background:#fbdcdc;color:#b83a40}
+.qscore{border-radius:16px;padding:12px 14px;font-weight:800;font-size:14px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.qscore.s1{background:#e3f6ec;color:#23704a}.qscore.s5{background:#fff3d4;color:#8a5a00}.qscore.s2{background:#ffe9d6;color:#9a4a10}.qscore.s0{background:#ffe4e4;color:#a32f35}
+.qscore span:last-child{font-family:var(--display);font-size:20px}
+.qtop{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;font-weight:700;color:var(--mu);gap:8px}
+.qlist{display:flex;flex-direction:column;gap:6px;text-align:left;width:100%;margin-top:6px}
+.qlist div{font-size:12.5px;font-weight:700;display:flex;gap:8px;justify-content:space-between;background:#fff7f0;border-radius:10px;padding:7px 10px}
+.tabs .badge2{position:absolute;top:-3px;left:calc(50% + 6px);min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:var(--deep);color:#fff;font-size:10px;font-weight:800;line-height:17px;text-align:center}
+.tabs button[data-go="v-qcm"]{position:relative}
+@media (min-width:760px){#v-qcm>:not(.hd){width:100%;max-width:760px;align-self:center}}
 </style>
 </head>
 <body>
 <main class="wrap" id="v-today"></main>
 <main class="wrap" id="v-prog" hidden></main>
 <main class="wrap" id="v-flash" hidden></main>
+<main class="wrap" id="v-qcm" hidden></main>
 <main class="wrap" id="v-week" hidden></main>
 <main class="wrap" id="v-clock" hidden></main>
 
@@ -295,10 +349,22 @@ button.back:only-child{align-self:flex-start}
   <button data-go="v-prog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5A8.5 8.5 0 0 1 20.5 12H12z" fill="currentColor" stroke="none"/></svg>Progression</button>
   <button data-go="v-week" id="tabWeek" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M4 7l2-4h12l2 4M9 12l2 2 4-4"/></svg><span class="nt">Ma semaine</span></button>
   <button data-go="v-flash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="14" height="14" rx="3"/><path d="M7 3h11a3 3 0 0 1 3 3v11"/></svg>Flashcards</button>
+  <button data-go="v-qcm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3.5" width="16" height="17" rx="3"/><path d="M8 9l1.6 1.6L12.5 7.5M8 15l1.6 1.6 2.9-3.1M15 9h2M15 15h2"/></svg>QCM</button>
   <button data-go="v-clock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg>Horloge</button>
 </nav>
 
 <script src="data.js"></script>
+<script>var DERM={}</script>
+<script src="derm/dpeau.js"></script>
+<script src="derm/dhtum.js"></script>
+<script src="derm/dimm.js"></script>
+<script src="derm/dexan.js"></script>
+<script src="derm/dther.js"></script>
+<script src="derm/dlesi.js"></script>
+<script src="derm/dbull.js"></script>
+<script src="derm/dinfl.js"></script>
+<script src="derm/dcica.js"></script>
+<script src="derm/dbrul.js"></script>
 <script>
 /* ---------- État ---------- */
 const KEY='selma.v1';
@@ -439,8 +505,13 @@ let fSubj='uro', fChap=null, deck=[], di=0, adding=false, hist=[];
 st.mine=st.mine||{};
 const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 // Toutes les cartes d'un chapitre : celles de l'appli puis celles de Selma
+// Texte enrichi : **gras** et retours à la ligne
+const fmt=x=>esc(x).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>');
+function dermImg(x){const i=x[2]||'';return i.startsWith('imgBack:')?{back:i.slice(8)}:i?{front:i}:{}}
 function allCards(c){
+  const dc=(window.DERM&&DERM[c]&&DERM[c].cards)||[];
   return [...(CARDS[c]||[]).map((x,i)=>({id:`${c}#${i}`,q:esc(x[0]),a:esc(x[1])})),
+          ...dc.map((x,i)=>({id:`${c}#${i}`,q:fmt(x[0]),a:fmt(x[1]),...dermImg(x),dm:1})),
           ...(st.mine[c]||[]).map(x=>({id:`${c}#u${x.k}`,q:esc(x.q),a:esc(x.a),mine:true}))];
 }
 const cstate=id=>st.cards[id]||0; // 0 nouvelle, 1 à revoir, 2 sue
@@ -451,13 +522,18 @@ function buildDeck(onlyReview){
   ids.sort((a,b)=>({1:0,0:1,2:2}[cstate(a)])-({1:0,0:1,2:2}[cstate(b)]));
   deck=ids;di=0;hist=[];
 }
+function cardHTML(c,chap){
+  const im=c.front?`<img class="cimg" src="${c.front}" alt="" loading="lazy">`:'',ib=c.back?`<img class="cimg" src="${c.back}" alt="" loading="lazy">`:'';
+  return `<button class="card${c.dm?' dm':''}${c.front||c.back?' im':''}" data-card><div class="in">
+      <div class="face"><small>${CHAP[chap].n}${c.mine?' · ma carte':''}</small>${im}<p>${c.q}</p><em>Touche pour voir la réponse</em></div>
+      <div class="face back"><small>Réponse</small>${ib}<p>${c.a}</p><em>${c.mine?'Ma carte':CHAP[chap].p?'Pour revoir : '+CHAP[chap].p:''}</em></div></div></button>`}
 function renderFlash(){
   const chs=chapsWithCards(fSubj);
   if(!fChap||CHAP[fChap].s!==fSubj){fChap=chs[0];buildDeck(true)}
   const cs=allCards(fChap);
   const known=cs.filter(x=>cstate(x.id)===2).length, rev=cs.filter(x=>cstate(x.id)===1).length, mine=cs.filter(x=>x.mine).length;
   let h=`<header class="hd"><div><small>${SUBJ[fSubj].n}</small><h1>Flashcards</h1></div><span class="pill">${known} / ${cs.length} sues</span></header>
-   <div class="seg"><button class="${fSubj==='uro'?'on':''}" data-fs="uro">Urologie</button><button class="${fSubj==='neph'?'on':''}" data-fs="neph">Néphrologie</button></div>
+   <div class="seg"><button class="${fSubj==='uro'?'on':''}" data-fs="uro">Urologie</button><button class="${fSubj==='neph'?'on':''}" data-fs="neph">Néphrologie</button><button class="${fSubj==='derm'?'on':''}" data-fs="derm">Dermato</button></div>
    <div class="chips" id="chips">${chs.map(c=>{const a=allCards(c),k=a.filter(x=>cstate(x.id)===2).length;
      return `<button class="chip${c===fChap?' on':''}" data-fc="${c}">${CHAP[c].n.replace(/ \(\d+\)$/,'')}<em>${k}/${a.length}</em></button>`}).join('')}</div>
    <div class="addrow"><span>${mine?`${mine} carte${mine>1?'s':''} à toi dans ce chapitre`:'Tu peux ajouter tes propres cartes'}</span><button class="addbtn" data-addtoggle>${adding?'Annuler':'+ Ajouter une carte'}</button></div>`;
@@ -474,9 +550,7 @@ function renderFlash(){
   }else{
     const c=cs.find(x=>x.id===deck[di]);
     h+=`<div class="deck"><span>${hist.length&&di>0?`<button class="back" data-back>← Précédente</button>`:''}Carte ${di+1} / ${deck.length}</span><span class="mini">${cs.map(x=>`<i class="${cstate(x.id)===2?'k':cstate(x.id)===1?'r':''}"></i>`).join('')}</span></div>
-     <button class="card" data-card><div class="in">
-      <div class="face"><small>${CHAP[fChap].n}${c.mine?' · ma carte':''}</small><p>${c.q}</p><em>Touche pour voir la réponse</em></div>
-      <div class="face back"><small>Réponse</small><p>${c.a}</p><em>${c.mine?'Ma carte':CHAP[fChap].p?'Pour revoir : '+CHAP[fChap].p:''}</em></div></div></button>
+     ${cardHTML(c,fChap)}
      <div class="ans"><button class="no" data-rate="1">À revoir</button><button class="ok" data-rate="2">Je savais</button></div>
      ${c.mine?`<button class="del" data-del="${c.id}">Supprimer cette carte</button>`:''}`;
   }
@@ -488,6 +562,90 @@ function renderFlash(){
     const id=`${fChap}#u${st.mine[fChap][st.mine[fChap].length-1].k}`;deck=[id,...deck.slice(di).filter(x=>x!==id)];di=0;renderFlash();
     burst(document.querySelector('[data-card]'),'#f4bf3f')}}
 }
+
+/* ---------- Dermato : QCM + ancrages ---------- */
+st.qcm=st.qcm||{}; st.srs=st.srs||{};
+const DCH=()=>Object.keys(CHAP).filter(c=>CHAP[c].s==='derm'&&!CHAP[c].fin);
+const dqs=c=>(window.DERM&&DERM[c]&&DERM[c].qcm)||[];
+const qid=(c,i)=>`q:${c}:${i}`;
+const qScore=e=>e===0?1:e===1?.5:e===2?.2:0;
+const fmtPts=n=>String(n).replace('.',',');
+const SRS_INT=[1,2,4,7,14,30];
+function addDays(k,n){const d=new Date(k+'T12:00:00');d.setDate(d.getDate()+n);return keyOf(d)}
+function srsSet(id,ok){const p=st.srs[id],b=ok?Math.min((p?p.b:0)+1,5):0;st.srs[id]={b,due:addDays(todayKey(),SRS_INT[b])}}
+function srsItem(id){ // résout un identifiant d'ancrage en question ou carte
+  if(id.startsWith('q:')){const [,c,i]=id.split(':');const q=dqs(c)[+i];return q?{t:'q',c,i:+i,q}:null}
+  const c=id.split('#')[0];const card=allCards(c).find(x=>x.id===id);return card?{t:'c',c,card}:null}
+const srsDue=()=>Object.keys(st.srs).filter(id=>st.srs[id].due<=todayKey()&&srsItem(id));
+let qTab='qcm', qs=null;
+function qOrder(c,wrongOnly){
+  const n=dqs(c).length,ids=[...Array(n).keys()].map(i=>qid(c,i));
+  const sc=id=>{const r=st.qcm[id];return r?r.s:-1};
+  const l=wrongOnly?ids.filter(id=>st.qcm[id]&&st.qcm[id].s<1):ids;
+  return l.map(id=>[id,sc(id)]).sort((a,b)=>a[1]-b[1]).map(x=>x[0]);
+}
+function renderQcm(){
+  const due=srsDue().length;
+  let h=`<header class="hd"><div><small>Revêtement cutané</small><h1>${qTab==='anc'?'Ancrages':'QCM'}</h1></div><span class="pill">${qTab==='anc'?due+' à revoir':DCH().reduce((a,c)=>a+dqs(c).length,0)+' questions'}</span></header>`;
+  if(qs){$('v-qcm').innerHTML=h+qSession();return}
+  h+=`<div class="seg"><button class="${qTab==='qcm'?'on':''}" data-qtab="qcm">QCM par chapitre</button><button class="${qTab==='anc'?'on':''}" data-qtab="anc">Ancrages${due?` (${due})`:''}</button></div>`;
+  if(qTab==='qcm'){
+    h+=`<p class="hint" style="margin:0">Coche les propositions <b>vraies</b>. Barème : 0 erreur = 1 pt · 1 erreur = 0,5 · 2 erreurs = 0,2 · plus = 0. La correction cite ton cours.</p><div class="qhome">`;
+    h+=DCH().map(c=>{const n=dqs(c).length,ids=[...Array(n).keys()].map(i=>qid(c,i)),done=ids.filter(id=>st.qcm[id]).length,pts=ids.reduce((a,id)=>a+(st.qcm[id]?st.qcm[id].s:0),0),wr=ids.filter(id=>st.qcm[id]&&st.qcm[id].s<1).length;
+      return `<div class="qc${n?'':' na'}"><div class="tt"><b>${CHAP[c].n}</b><small>${n?`${done}/${n} faites${done?` · moyenne ${fmtPts(Math.round(pts/done*100)/100)} / 1`:''}`:'Cours pas encore dans le dossier'}</small>${n?`<div class="bar"><i style="width:${Math.round(done/n*100)}%"></i></div>`:''}</div>
+      ${n?`<div class="go"><button data-qstart="${c}">${done?'Continuer':'Commencer'}</button>${wr?`<button class="alt" data-qstart="${c}|w">Ratées (${wr})</button>`:''}</div>`:''}</div>`}).join('')+`</div>`;
+  }else{
+    const tot=Object.keys(st.srs).filter(srsItem).length,tm=Object.keys(st.srs).filter(id=>st.srs[id].due===addDays(todayKey(),1)&&srsItem(id)).length;
+    h+=`<div class="ancbig"><div class="n">${due}</div><p>${due?`élément${due>1?'s':''} à ancrer aujourd'hui<br>(flashcards et QCM mélangés)`:tot?'Rien à revoir aujourd\'hui, bravo !':'Fais des flashcards ou des QCM de dermato : ils reviendront ici au bon moment.'}</p>${due?'<button class="btn" data-anc>Lancer les ancrages</button>':''}</div>
+    <p class="hint" style="margin:0">${tot} élément${tot>1?'s':''} suivi${tot>1?'s':''} · ${tm} demain. Réussi : revient dans 2, 4, 7, 14 puis 30 jours. Raté : revient demain.</p>`;
+  }
+  $('v-qcm').innerHTML=h;
+}
+function qSession(){
+  const id=qs.list[qs.i];
+  if(!id)return qEnd();
+  const it=srsItem(id),top=`<div class="qtop"><button class="back" data-qquit>← Quitter</button><span>${qs.i+1} / ${qs.list.length}</span></div>`;
+  if(it.t==='c'){
+    const c=it.card;
+    return top+`${cardHTML(c,it.c)}<div class="ans"><button class="no" data-arate="1">À revoir</button><button class="ok" data-arate="2">Je savais</button></div>`;
+  }
+  const q=it.q,corr=qs.phase==='corr';
+  const errs=q.p.reduce((a,p,k)=>a+((!!qs.sel[k])!==p[1]?1:0),0),sc=qScore(errs);
+  let h=top+`<div class="qq"><div class="qm">${CHAP[it.c].n}</div><div class="qt">${fmt(q.q)}</div><div class="qhint">${corr?'Correction':'Coche les propositions vraies'}</div>`;
+  h+=q.p.map((p,k)=>{
+    const sel=!!qs.sel[k];
+    if(!corr)return `<button class="qp${sel?' sel':''}" data-qp="${k}"><span class="bx">✓</span><span class="tx">${fmt(p[0])}</span></button>`;
+    const right=sel===p[1];
+    return `<div class="qp ${right?'ok':'bad'}"><span class="bx" style="${sel?'background:'+(right?'#3d9b6a':'#d4545a')+';border-color:transparent;color:#fff':''}">${sel?'✓':''}</span><span class="tx">${fmt(p[0])}<span class="yo ${p[1]?'v':'f'}">${p[1]?'VRAI':'FAUX'}</span><span class="vf"><b>${right?'Bien vu':'Erreur'}</b> · ${fmt(p[2])}</span></span></div>`}).join('');
+  if(corr){
+    const cls=sc===1?'s1':sc===.5?'s5':sc===.2?'s2':'s0';
+    h+=`<div class="qscore ${cls}"><span>${errs===0?'Aucune erreur':errs+' erreur'+(errs>1?'s':'')}</span><span>${fmtPts(sc)} pt</span></div><button class="btn" data-qnext>${qs.i+1>=qs.list.length?'Voir le bilan':'Question suivante'}</button>`;
+  }else h+=`<button class="btn" data-qval>Valider</button>`;
+  return h+`</div>`;
+}
+function qEnd(){
+  const r=qs.res,n=r.length,tot=r.reduce((a,x)=>a+x.s,0),wr=r.filter(x=>x.s<1);
+  return `<div class="fin"><b>Bilan</b><p>${fmtPts(Math.round(tot*100)/100)} / ${n} point${n>1?'s':''}${n?` · ${Math.round(tot/n*100)} %`:''}</p>
+   ${wr.length?`<div class="qlist">${wr.slice(0,12).map(x=>{const it=srsItem(x.id);return it&&it.t==='q'?`<div><span>${esc(it.q.q.slice(0,70))}${it.q.q.length>70?'…':''}</span><b>${fmtPts(x.s)}</b></div>`:''}).join('')}</div>`:'<p>Sans faute !</p>'}
+   <div class="btns">${wr.length&&qs.mode==='chap'?'<button class="btn" data-qredo>Refaire les ratées</button>':''}${qs.mode==='anc'&&srsDue().length?'<button class="btn" data-anc>Continuer les ancrages</button>':''}<button class="btn alt" data-qquit>Terminer</button></div></div>`;
+}
+document.addEventListener('click',e=>{
+  const t=e.target.closest.bind(e.target);
+  const qt=t('[data-qtab]');if(qt){qTab=qt.dataset.qtab;renderQcm();return}
+  const st0=t('[data-qstart]');
+  if(st0){const [c,w]=st0.dataset.qstart.split('|');const l=qOrder(c,!!w);if(!l.length)return;qs={mode:'chap',list:l,i:0,sel:[],phase:'ask',res:[]};renderQcm();window.scrollTo(0,0);return}
+  if(t('[data-anc]')){const l=srsDue().sort(()=>Math.random()-.5).slice(0,25);if(!l.length)return;qTab='anc';qs={mode:'anc',list:l,i:0,sel:[],phase:'ask',res:[]};renderQcm();window.scrollTo(0,0);return}
+  if(t('[data-qquit]')){qs=null;renderQcm();badge();return}
+  const qp=t('[data-qp]');if(qp&&qs){const k=+qp.dataset.qp;qs.sel[k]=!qs.sel[k];renderQcm();return}
+  if(t('[data-qval]')&&qs){
+    const id=qs.list[qs.i],q=srsItem(id).q;const errs=q.p.reduce((a,p,k)=>a+((!!qs.sel[k])!==p[1]?1:0),0),s=qScore(errs);
+    const old=st.qcm[id];st.qcm[id]={e:errs,s,n:(old?old.n:0)+1,t:todayKey()};srsSet(id,errs<=1);save();
+    qs.res.push({id,s,errs});qs.phase='corr';buzz();renderQcm();if(s===1)burst(document.querySelector('.qscore'),'#f4bf3f');return}
+  if(t('[data-qnext]')&&qs){qs.i++;qs.sel=[];qs.phase='ask';renderQcm();window.scrollTo(0,0);return}
+  const ar=t('[data-arate]');
+  if(ar&&qs){const id=qs.list[qs.i],v=+ar.dataset.arate;srsSet(id,v===2);save();qs.res.push({id,s:v===2?1:0,errs:v===2?0:1});if(v===2){buzz();burst(ar,'#f4bf3f')}qs.i++;qs.sel=[];qs.phase='ask';renderQcm();window.scrollTo(0,0);return}
+  if(t('[data-qredo]')&&qs){const l=qs.res.filter(x=>x.s<1).map(x=>x.id);qs={mode:'chap',list:l,i:0,sel:[],phase:'ask',res:[]};renderQcm();window.scrollTo(0,0);return}
+});
 
 /* ---------- Effets ---------- */
 function burst(el,color){
@@ -604,14 +762,15 @@ document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement
 let view='v-today';
 try{view=localStorage.getItem('selma.view')||view}catch(e){}
 if(view==='v-week'&&!weekPending())view='v-today';
-function badge(){const b=document.querySelector('[data-go="v-today"]');let x=b.querySelector('.badge');const n=weekPending()?0:TASKS.filter(t=>t.d<todayKey()&&!isDone(t)).length;
+function badge(){try{const q=document.querySelector('[data-go="v-qcm"]');if(q){let y=q.querySelector('.badge2');const d=srsDue().length;if(!d){if(y)y.remove()}else{if(!y){y=document.createElement('span');y.className='badge2';q.appendChild(y)}y.textContent=d>99?'99+':d}}}catch(e){}
+  const b=document.querySelector('[data-go="v-today"]');let x=b.querySelector('.badge');const n=weekPending()?0:TASKS.filter(t=>t.d<todayKey()&&!isDone(t)).length;
   if(!n){if(x)x.remove();return}if(!x){x=document.createElement('span');x.className='badge';b.appendChild(x)}x.textContent=n>99?'99+':n}
-function show(v){view=v;badge();document.querySelectorAll('main.wrap').forEach(m=>m.hidden=m.id!==v);
+function show(v){if(v!=='v-qcm')qs=null;view=v;badge();document.querySelectorAll('main.wrap').forEach(m=>m.hidden=m.id!==v);
   document.querySelectorAll('[data-go]').forEach(b=>b.classList.toggle('on',b.dataset.go===v));
   try{localStorage.setItem('selma.view',v)}catch(e){}
   $('tabWeek').hidden=!weekPending();
   if(v!=='v-clock'){wake(false);$('v-clock').classList.remove('clockfull')}
-  ({'v-today':renderToday,'v-prog':renderProg,'v-flash':renderFlash,'v-week':renderWeek,'v-clock':renderClock})[v]();window.scrollTo(0,0)}
+  ({'v-today':renderToday,'v-prog':renderProg,'v-flash':renderFlash,'v-qcm':renderQcm,'v-week':renderWeek,'v-clock':renderClock})[v]();window.scrollTo(0,0)}
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));
 
 function toggleTask(id,el){
@@ -682,7 +841,7 @@ document.addEventListener('click',e=>{
   if(dl){const id=dl.dataset.del,k=id.split('#u')[1];st.mine[fChap]=(st.mine[fChap]||[]).filter(x=>x.k!==k);delete st.cards[id];save();deck=deck.filter(x=>x!==id);renderFlash();return}
   const cd=e.target.closest('[data-card]'); if(cd){cd.classList.toggle('flip');return}
   const rt=e.target.closest('[data-rate]');
-  if(rt){const v=+rt.dataset.rate;const had=deck[di] in st.cards;hist.push({id:deck[di],had,prev:st.cards[deck[di]]});st.cards[deck[di]]=v;save();if(v===2){buzz();burst(rt,'#f4bf3f')}di++;renderFlash();return}
+  if(rt){const v=+rt.dataset.rate;const had=deck[di] in st.cards;hist.push({id:deck[di],had,prev:st.cards[deck[di]]});st.cards[deck[di]]=v;if(CHAP[fChap].s==='derm')srsSet(deck[di],v===2);save();if(v===2){buzz();burst(rt,'#f4bf3f')}di++;renderFlash();return}
   if(e.target.closest('[data-back]')){const h=hist.pop();if(h){if(h.had)st.cards[h.id]=h.prev;else delete st.cards[h.id];save();di=Math.max(0,di-1);deck[di]=h.id;renderFlash()}return}
   const rs=e.target.closest('[data-restart]'); if(rs){buildDeck(rs.dataset.restart==='rev');renderFlash();return}
 });
