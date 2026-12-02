@@ -519,14 +519,10 @@ let cpanelOpen=false;
 const clockTime=()=>{const d=new Date();let h=d.getHours(),ap='';const m=pad(d.getMinutes());
   if(!st.clock.h24){ap=h>=12?'PM':'AM';h=h%12||12}
   return {h:st.clock.h24?pad(h):String(h),m,ap}};
-function flipSet(el,val,anim){
-  const q=x=>el.querySelector(x).querySelector('span');
-  const t=q('.half.top:not(.fl)'),b=q('.half.bot:not(.fl)'),ft=q('.half.fl.top'),fb=q('.half.fl.bot'),old=el.dataset.v;
-  if(old===val)return;el.dataset.v=val;
-  if(old===undefined||!anim||matchMedia('(prefers-reduced-motion: reduce)').matches){[t,b,ft,fb].forEach(x=>x.textContent=val);return}
-  t.textContent=val;ft.textContent=old;fb.textContent=val;
-  el.classList.remove('go');void el.offsetWidth;el.classList.add('go');
-  clearTimeout(el._t);el._t=setTimeout(()=>{b.textContent=val;el.classList.remove('go')},640);
+// Pas d'animation : le chiffre change simplement, pour ne pas distraire pendant les révisions
+function flipSet(el,val){
+  if(el.dataset.v===val)return;el.dataset.v=val;
+  el.querySelectorAll('span').forEach(x=>{x.textContent=val});
 }
 const flipHTML=k=>`<div class="flip" data-f="${k}"><div class="half top"><span></span></div><div class="half bot"><span></span></div><div class="half fl top"><span></span></div><div class="half fl bot"><span></span></div></div>`;
 const CLOCK_ICO={
