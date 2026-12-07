@@ -1,6 +1,6 @@
 // Cache simple pour que l'appli s'ouvre même sans réseau.
 // Change le numéro de version à chaque mise à jour.
-const CACHE = 'selma-v19';
+const CACHE = 'selma-v20';
 const FILES = ['./', './index.html', './data.js', './manifest.json', './icons/icon-180.png', './icons/icon-192.png', './icons/icon-512.png', './derm/dhinf.js', './derm/dtumc.js', './derm/dbrul.js', './derm/dbull.js', './derm/dcica.js', './derm/dexan.js', './derm/dhtum.js', './derm/dimm.js', './derm/dinfl.js', './derm/dlesi.js', './derm/dpeau.js', './derm/dther.js'];
 
 self.addEventListener('install', e => {
