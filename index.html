@@ -418,7 +418,9 @@ function taskHTML(t,showDate){
 function renderToday(){
   const tk=todayKey(), ts=tasksOf(sel), done=ts.filter(isDone).length;
   const total=ts.reduce((a,t)=>a+t.m,0);
-  const late=TASKS.filter(t=>t.d<tk&&!isDone(t));
+  // on n'affiche que la semaine en cours : tâches non faites et tâches faites depuis lundi
+  const late=TASKS.filter(t=>t.d>=WEEK_START&&t.d<tk&&!isDone(t));
+  const weekDone=TASKS.filter(t=>t.d>=WEEK_START&&t.d<tk&&isDone(t));
   const isToday=sel===tk;
   let h=`<header class="hd"><div><small>${fDay.format(parse(sel))}</small><h1>${isToday?'Ma journée':sel<tk?'Journée passée':'À venir'}</h1></div>
     <span class="pill">${EVENTS[sel]?'Repos':ts.length?fmtMin(total):'Libre'}</span></header>
@@ -427,10 +429,9 @@ function renderToday(){
      const d=parse(k);return `<button class="${cls}" data-day="${k}">${fWd.format(d).replace('.','')}<b>${d.getDate()}</b><i></i></button>`}).join('')}</div>`;
   if(isToday&&weekPending()){
     h+=`<button class="banner" data-go2="v-week"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M4 7l2-4h12l2 4M9 12l2 2 4-4"/></svg><div><b>Qu'en était-il de cette semaine ?</b><span>Coche ce que tu as fait depuis lundi, puis valide.</span></div></button>`;
-  }else if(isToday&&(late.length||(st.caught||[]).length||TASKS.some(t=>t.d>=WEEK_START&&t.d<tk&&isDone(t)))){
+  }else if(isToday&&(late.length||weekDone.length)){
     const open=st.lateOpen!==false, lm=late.reduce((a,t)=>a+t.m,0);
-    const cIds=[...(st.caught||[]),...TASKS.filter(t=>t.d>=WEEK_START&&t.d<tk).map(t=>t.id).reverse()];
-    const caught=[...new Set(cIds)].map(id=>TASKS.find(t=>t.id===id)).filter(t=>t&&isDone(t));
+    const caught=weekDone.slice().reverse();
     h+=`<div class="late"><button class="lh" data-latetoggle><span class="lt">Tâches à rattraper<small>${late.length?`${late.length} tâche${late.length>1?'s':''} · ${fmtMin(lm)} à caser dans tes prochains jours`:'Tout est rattrapé !'}</small></span><span>${open?'Masquer':'Voir'}</span></button>
       ${open?`${late.length?`<div class="lst">${late.map(t=>taskHTML(t,true)).join('')}</div><button class="all" data-lateall>Tout marquer comme fait</button>`:''}
       ${caught.length?`<button class="cgt" data-caughttoggle>${st.caughtOpen?'▾':'▸'} Déjà faites depuis lundi 23 (${caught.length}) · touche une tâche pour la décocher</button>
@@ -767,7 +768,7 @@ let view='v-today';
 try{view=localStorage.getItem('selma.view')||view}catch(e){}
 if(view==='v-week'&&!weekPending())view='v-today';
 function badge(){try{const q=document.querySelector('[data-go="v-qcm"]');if(q){let y=q.querySelector('.badge2');const d=srsDue().length;if(!d){if(y)y.remove()}else{if(!y){y=document.createElement('span');y.className='badge2';q.appendChild(y)}y.textContent=d>99?'99+':d}}}catch(e){}
-  const b=document.querySelector('[data-go="v-today"]');let x=b.querySelector('.badge');const n=weekPending()?0:TASKS.filter(t=>t.d<todayKey()&&!isDone(t)).length;
+  const b=document.querySelector('[data-go="v-today"]');let x=b.querySelector('.badge');const n=weekPending()?0:TASKS.filter(t=>t.d>=WEEK_START&&t.d<todayKey()&&!isDone(t)).length;
   if(!n){if(x)x.remove();return}if(!x){x=document.createElement('span');x.className='badge';b.appendChild(x)}x.textContent=n>99?'99+':n}
 function show(v){if(v!=='v-qcm')qs=null;view=v;badge();document.querySelectorAll('main.wrap').forEach(m=>m.hidden=m.id!==v);
   document.querySelectorAll('[data-go]').forEach(b=>b.classList.toggle('on',b.dataset.go===v));
@@ -824,7 +825,7 @@ document.addEventListener('click',e=>{
   if(e.target.closest('[data-wkok]')){st.weekOk=1;st.lateOpen=true;save();buzz();burst(e.target.closest('[data-wkok]'),'#f4bf3f');show('v-today');return}
   const dy=e.target.closest('[data-day]'); if(dy){sel=dy.dataset.day;renderToday();return}
   if(e.target.closest('[data-latetoggle]')){st.lateOpen=st.lateOpen===false;save();renderToday();return}
-  if(e.target.closest('[data-lateall]')){const ids=TASKS.filter(t=>t.d<todayKey()&&!isDone(t)).map(t=>t.id);ids.forEach(id=>st.tasks[id]=true);
+  if(e.target.closest('[data-lateall]')){const ids=TASKS.filter(t=>t.d>=WEEK_START&&t.d<todayKey()&&!isDone(t)).map(t=>t.id);ids.forEach(id=>st.tasks[id]=true);
     st.caught=[...ids,...(st.caught||[]).filter(x=>!ids.includes(x))].slice(0,60);save();buzz();renderToday();toast(`${ids.length} tâches cochées`,ids);return}
   const ud=e.target.closest('[data-undo]');
   if(ud){ud.dataset.undo.split(',').forEach(id=>{delete st.tasks[id]});st.caught=(st.caught||[]).filter(x=>!ud.dataset.undo.split(',').includes(x));save();$('toast').classList.remove('show');show(view);return}
