@@ -660,6 +660,7 @@ document.addEventListener('click',e=>{
 
 /* ---------- Annales (QROC, sans ancrage) ---------- */
 st.annal=st.annal||{};
+st.annans=st.annans||{};
 let annSel=null, annQ=null, annRev=false;
 let annMode='ses', annChapSel=null, annFrom=null;
 function annItemsOf(c){const out=[];let flat=0;ANNALES.forEach(se=>{let k=0;se.parts.forEach((p,pi)=>p.items.forEach((it,ii)=>{const tags=(ANN_TAGS[se.id+'|'+pi+'|'+ii]||[]);if(tags.includes(c))out.push({sid:se.id,flat:k,lbl:it.t,sn:se.n,part:p.n,q:it});k++}))});return out}
@@ -702,12 +703,13 @@ function renderAnnales(){
       h+=`<button class="qc" data-annsess="${se.id}" style="text-align:left;width:100%"><div class="tt"><b>${se.n}</b><small>${se.date} · ${c.n} QROC${c.d?` · ${c.d} fait${c.d>1?'s':''}`:''}</small>${c.n?`<div class="bar"><i style="width:${Math.round(c.d/c.n*100)}%"></i></div>`:''}</div></button>`})});
   return h+'</div>';
 }
+document.addEventListener('input',e=>{const ta=e.target.closest&&e.target.closest('[data-annans]');if(ta){st.annans[ta.dataset.annans]=ta.value;save()}});
 function annQView(se){
   const it=se.parts.flatMap(p=>p.items)[annQ], id=se.id+'|'+annQ, idx=annQ;
   const total=se.parts.flatMap(p=>p.items).length;
   let h=`<div class="qtop"><button class="back" data-anback2>← ${annFrom==='chap'?'Chapitre':se.n}</button><span>${idx+1} / ${total}</span></div>
    <div class="qq"><div class="qm">${it.t}</div><div class="qt" style="font-size:14px;font-weight:600">${fmt(it.e)}</div>
-   <ol style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;font-weight:700;font-size:14px;line-height:1.45">${it.q.map(x=>`<li>${fmt(x)}</li>`).join('')}</ol>`;
+   <ol style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:10px;font-weight:700;font-size:14px;line-height:1.45">${it.q.map((x,qi)=>`<li>${fmt(x)}<textarea data-annans="${id}|${qi}" placeholder="Ta réponse…" style="display:block;width:100%;box-sizing:border-box;margin-top:6px;min-height:56px;padding:8px 10px;border:1px solid #e6cfd6;border-radius:10px;font:inherit;font-size:13.5px;font-weight:400;background:#fff;color:inherit;resize:vertical">${esc(st.annans[id+'|'+qi]||'')}</textarea></li>`).join('')}</ol>`;
   if(!annRev){h+=`<button class="btn" data-annrev>Voir la correction</button>`}
   else{h+=`<div class="sec" style="margin:4px 0 0"><i style="background:#3d9b6a"></i>Correction du cours</div>
     <ol style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;font-size:13.5px;line-height:1.5;color:#3f4a3e">${it.c.map(x=>`<li>${fmt(x)}</li>`).join('')}</ol>
