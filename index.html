@@ -696,7 +696,7 @@ function renderAnnales(){
       h+=`<button class="qc" data-annchap="${c}" style="text-align:left;width:100%"><div class="tt"><b>${CHAP[c].n}</b><small>${n} question${n>1?'s':''} d'annales</small></div></button>`});
     return h+'</div>';
   }
-  let h=`<div class="seg" style="margin:0 0 4px"><button class="on" data-annmode="ses">Par session</button><button data-annmode="chap">Par chapitre</button></div><p class="hint" style="margin:0">Les annales de revêtement cutané, triées par année et par session. Chaque QROC : tu réponds de tête (ou sur une feuille), puis tu affiches la correction du cours.</p><div class="qhome">`;
+  let h=`<div class="seg" style="margin:0 0 4px"><button class="on" data-annmode="ses">Par session</button><button data-annmode="chap">Par chapitre</button></div><p class="hint" style="margin:0">Les annales de revêtement cutané, triées par année et par session.</p><div class="qhome">`;
   const years=[...new Set(ANNALES.map(x=>x.an))].sort().reverse();
   years.forEach(y=>{h+=`<div class="sec"><i style="background:var(--derm)"></i>Année ${y}</div>`;
     ANNALES.filter(x=>x.an===y).forEach(se=>{const c=annSessionCount(se);
