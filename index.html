@@ -358,6 +358,8 @@ button.back:only-child{align-self:flex-start}
 <script src="data.js"></script>
 <script>var DERM={}</script>
 <script src="annales/annales.js"></script>
+<script src="annales/2025.js"></script>
+<script>ANNALES.push(ANNALES_2025);</script>
 <script src="derm/dpeau.js"></script>
 <script src="derm/dhinf.js"></script>
 <script src="derm/dtumc.js"></script>
@@ -678,7 +680,6 @@ function renderAnnales(){
   years.forEach(y=>{h+=`<div class="sec"><i style="background:var(--derm)"></i>Année ${y}</div>`;
     ANNALES.filter(x=>x.an===y).forEach(se=>{const c=annSessionCount(se);
       h+=`<button class="qc" data-annsess="${se.id}" style="text-align:left;width:100%"><div class="tt"><b>${se.n}</b><small>${se.date} · ${c.n} QROC${c.d?` · ${c.d} fait${c.d>1?'s':''}`:''}</small>${c.n?`<div class="bar"><i style="width:${Math.round(c.d/c.n*100)}%"></i></div>`:''}</div></button>`})});
-  h+=`<div class="sec"><i style="background:#c9b9a6"></i>Année 2025-2026</div><div class="qc na"><div class="tt"><b>Session 1 · DP1, DP2, SQI</b><small>Bientôt disponible : les captures du sujet sont en cours de transcription.</small></div></div>`;
   return h+'</div>';
 }
 function annQView(se){
