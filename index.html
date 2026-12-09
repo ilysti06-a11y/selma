@@ -357,6 +357,7 @@ button.back:only-child{align-self:flex-start}
 
 <script src="data.js"></script>
 <script>var DERM={}</script>
+<script src="annales/annales.js"></script>
 <script src="derm/dpeau.js"></script>
 <script src="derm/dhinf.js"></script>
 <script src="derm/dtumc.js"></script>
@@ -591,9 +592,10 @@ function qOrder(c,wrongOnly){
 }
 function renderQcm(){
   const due=srsDue().length;
-  let h=`<header class="hd"><div><small>Revêtement cutané</small><h1>${qTab==='anc'?'Ancrages':'QCM'}</h1></div><span class="pill">${qTab==='anc'?due+' à revoir':DCH().reduce((a,c)=>a+dqs(c).length,0)+' questions'}</span></header>`;
+  let h=`<header class="hd"><div><small>Revêtement cutané</small><h1>${qTab==='anc'?'Ancrages':qTab==='ann'?'Annales':'QCM'}</h1></div><span class="pill">${qTab==='anc'?due+' à revoir':DCH().reduce((a,c)=>a+dqs(c).length,0)+' questions'}</span></header>`;
   if(qs){$('v-qcm').innerHTML=h+qSession();return}
-  h+=`<div class="seg"><button class="${qTab==='qcm'?'on':''}" data-qtab="qcm">QCM par chapitre</button><button class="${qTab==='anc'?'on':''}" data-qtab="anc">Ancrages${due?` (${due})`:''}</button></div>`;
+  h+=`<div class="seg"><button class="${qTab==='qcm'?'on':''}" data-qtab="qcm">QCM par chapitre</button><button class="${qTab==='anc'?'on':''}" data-qtab="anc">Ancrages${due?` (${due})`:''}</button><button class="${qTab==='ann'?'on':''}" data-qtab="ann">Annales</button></div>`;
+  if(qTab==='ann'){$('v-qcm').innerHTML=h+renderAnnales();return}
   if(qTab==='qcm'){
     h+=`<p class="hint" style="margin:0">Coche les propositions <b>vraies</b>. Barème : 0 erreur = 1 pt · 1 erreur = 0,5 · 2 erreurs = 0,2 · plus = 0. La correction cite ton cours.</p><div class="qhome">`;
     h+=DCH().map(c=>{const n=dqs(c).length,ids=[...Array(n).keys()].map(i=>qid(c,i)),done=ids.filter(id=>st.qcm[id]).length,pts=ids.reduce((a,id)=>a+(st.qcm[id]?st.qcm[id].s:0),0),wr=ids.filter(id=>st.qcm[id]&&st.qcm[id].s<1).length;
@@ -650,6 +652,59 @@ document.addEventListener('click',e=>{
   const ar=t('[data-arate]');
   if(ar&&qs){const id=qs.list[qs.i],v=+ar.dataset.arate;srsSet(id,v===2);save();qs.res.push({id,s:v===2?1:0,errs:v===2?0:1});if(v===2){buzz();burst(ar,'#f4bf3f')}qs.i++;qs.sel=[];qs.phase='ask';renderQcm();window.scrollTo(0,0);return}
   if(t('[data-qredo]')&&qs){const l=qs.res.filter(x=>x.s<1).map(x=>x.id);qs={mode:'chap',list:l,i:0,sel:[],phase:'ask',res:[]};renderQcm();window.scrollTo(0,0);return}
+});
+
+
+/* ---------- Annales (QROC, sans ancrage) ---------- */
+st.annal=st.annal||{};
+let annSel=null, annQ=null, annRev=false;
+function annDone(id){return !!st.annal[id]}
+function annSessionCount(se){const ids=se.parts.flatMap(p=>p.items.map((_,i)=>se.id+'|'+i));return {d:ids.filter(annDone).length,n:ids.length}}
+function renderAnnales(){
+  if(annSel){
+    const se=ANNALES.find(x=>x.id===annSel);
+    if(annQ!==null){return annQView(se)}
+    const c=annSessionCount(se);
+    let h=`<button class="back" data-anback>← Annales</button>
+     <div class="ancbig" style="margin-top:8px"><div class="n" style="font-size:30px">${c.d}/${c.n}</div><p>${se.n} · ${se.date}<br>${c.d===c.n?'Session terminée, bravo !':'QROC faits'}</p>
+     <button class="btn" data-annstart="0">Faire la session dans l'ordre</button></div>
+     <div class="qhome">`;
+    se.parts.forEach(p=>{h+=`<div class="sec"><i style="background:var(--derm)"></i>${p.n}</div>`;
+      p.items.forEach((it,i)=>{const id=se.id+'|'+i;h+=`<button class="qc" data-annq="${i}" style="text-align:left;width:100%"><div class="tt"><b>${it.t}</b><small>${annDone(id)?'✓ fait':'à faire'}</small></div></button>`})});
+    return h+'</div>';
+  }
+  let h=`<p class="hint" style="margin:0">Les annales de revêtement cutané, triées par année et par session. Chaque QROC : tu réponds de tête (ou sur une feuille), puis tu affiches la correction du cours.</p><div class="qhome">`;
+  const years=[...new Set(ANNALES.map(x=>x.an))].sort().reverse();
+  years.forEach(y=>{h+=`<div class="sec"><i style="background:var(--derm)"></i>Année ${y}</div>`;
+    ANNALES.filter(x=>x.an===y).forEach(se=>{const c=annSessionCount(se);
+      h+=`<button class="qc" data-annsess="${se.id}" style="text-align:left;width:100%"><div class="tt"><b>${se.n}</b><small>${se.date} · ${c.n} QROC${c.d?` · ${c.d} fait${c.d>1?'s':''}`:''}</small>${c.n?`<div class="bar"><i style="width:${Math.round(c.d/c.n*100)}%"></i></div>`:''}</div></button>`})});
+  h+=`<div class="sec"><i style="background:#c9b9a6"></i>Année 2025-2026</div><div class="qc na"><div class="tt"><b>Session 1 · DP1, DP2, SQI</b><small>Bientôt disponible : les captures du sujet sont en cours de transcription.</small></div></div>`;
+  return h+'</div>';
+}
+function annQView(se){
+  const it=se.parts.flatMap(p=>p.items)[annQ], id=se.id+'|'+annQ, idx=annQ;
+  const total=se.parts.flatMap(p=>p.items).length;
+  let h=`<div class="qtop"><button class="back" data-anback2>← ${se.n}</button><span>${idx+1} / ${total}</span></div>
+   <div class="qq"><div class="qm">${it.t}</div><div class="qt" style="font-size:14px;font-weight:600">${fmt(it.e)}</div>
+   <ol style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;font-weight:700;font-size:14px;line-height:1.45">${it.q.map(x=>`<li>${fmt(x)}</li>`).join('')}</ol>`;
+  if(!annRev){h+=`<button class="btn" data-annrev>Voir la correction</button>`}
+  else{h+=`<div class="sec" style="margin:4px 0 0"><i style="background:#3d9b6a"></i>Correction du cours</div>
+    <ol style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;font-size:13.5px;line-height:1.5;color:#3f4a3e">${it.c.map(x=>`<li>${fmt(x)}</li>`).join('')}</ol>
+    <div class="ans"><button class="no" data-anprev="${idx}" ${idx===0?'disabled':''}>← Précédent</button><button class="ok" data-anok>${annDone(id)?'✓ Fait':'J\'ai fait ce QROC'}</button></div>
+    <button class="btn alt" data-anext="${idx}">${idx+1<total?'QROC suivant →':'Retour à la session'}</button>`}
+  return h+'</div>';
+}
+document.addEventListener('click',e=>{
+  const t=e.target;
+  const ss=t.closest('[data-annsess]');if(ss){annSel=ss.dataset.annsess;annQ=null;annRev=false;renderQcm();window.scrollTo(0,0);return}
+  if(t.closest('[data-anback]')){annSel=null;annQ=null;renderQcm();return}
+  if(t.closest('[data-anback2]')){annQ=null;annRev=false;renderQcm();return}
+  const aq=t.closest('[data-annq]');if(aq){annQ=+aq.dataset.annq;annRev=false;renderQcm();window.scrollTo(0,0);return}
+  const as=t.closest('[data-annstart]');if(as){annQ=+as.dataset.annstart;annRev=false;renderQcm();window.scrollTo(0,0);return}
+  if(t.closest('[data-annrev]')){annRev=true;renderQcm();return}
+  const an=t.closest('[data-anext]');if(an){const se=ANNALES.find(x=>x.id===annSel);const n=se.parts.flatMap(p=>p.items).length;if(+an.dataset.anext+1<n){annQ=+an.dataset.anext+1;annRev=false}else{annQ=null;annRev=false}renderQcm();window.scrollTo(0,0);return}
+  const ap=t.closest('[data-anprev]');if(ap){annQ=Math.max(0,+ap.dataset.anprev-1);annRev=false;renderQcm();return}
+  if(t.closest('[data-anok]')){const se=ANNALES.find(x=>x.id===annSel);const id=se.id+'|'+annQ;st.annal[id]=!st.annal[id];save();buzz();renderQcm();return}
 });
 
 /* ---------- Effets ---------- */
