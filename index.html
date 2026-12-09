@@ -723,13 +723,13 @@ document.addEventListener('click',e=>{
   const ac=t.closest('[data-annchap]');if(ac){annChapSel=ac.dataset.annchap;renderQcm();window.scrollTo(0,0);return}
   if(t.closest('[data-annchapback]')){annChapSel=null;renderQcm();return}
   const acq=t.closest('[data-annchapq]');if(acq){const [sid,fl]=acq.dataset.annchapq.split('|');annSel=sid;annQ=+fl;annRev=false;annFrom='chap';renderQcm();window.scrollTo(0,0);return}
-  const ss=t.closest('[data-annsess]');if(ss){annSel=ss.dataset.annsess;annQ=null;annRev=false;renderQcm();window.scrollTo(0,0);return}
-  if(t.closest('[data-anback]')){annSel=null;annQ=null;renderQcm();return}
+  const ss=t.closest('[data-annsess]');if(ss){annSel=ss.dataset.annsess;annQ=null;annRev=false;annFrom=null;renderQcm();window.scrollTo(0,0);return}
+  if(t.closest('[data-anback]')){annSel=null;annQ=null;annChapSel=null;annFrom=null;renderQcm();return}
   if(t.closest('[data-anback2]')){annQ=null;annRev=false;if(annFrom==='chap'){annFrom=null;annSel=null}renderQcm();return}
   const aq=t.closest('[data-annq]');if(aq){annQ=+aq.dataset.annq;annRev=false;renderQcm();window.scrollTo(0,0);return}
   const as=t.closest('[data-annstart]');if(as){annQ=+as.dataset.annstart;annRev=false;renderQcm();window.scrollTo(0,0);return}
   if(t.closest('[data-annrev]')){annRev=true;renderQcm();return}
-  const an=t.closest('[data-anext]');if(an){const se=ANNALES.find(x=>x.id===annSel);const n=se.parts.flatMap(p=>p.items).length;if(+an.dataset.anext+1<n){annQ=+an.dataset.anext+1;annRev=false}else{annQ=null;annRev=false}renderQcm();window.scrollTo(0,0);return}
+  const an=t.closest('[data-anext]');if(an){const se=ANNALES.find(x=>x.id===annSel);const n=se.parts.flatMap(p=>p.items).length;if(+an.dataset.anext+1<n){annQ=+an.dataset.anext+1;annRev=false}else{annQ=null;annRev=false;if(annFrom==='chap'){annSel=null;annFrom=null}}renderQcm();window.scrollTo(0,0);return}
   const ap=t.closest('[data-anprev]');if(ap){annQ=Math.max(0,+ap.dataset.anprev-1);annRev=false;renderQcm();return}
   if(t.closest('[data-anok]')){const se=ANNALES.find(x=>x.id===annSel);const id=se.id+'|'+annQ;st.annal[id]=!st.annal[id];save();buzz();renderQcm();return}
 });
