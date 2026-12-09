@@ -359,6 +359,7 @@ button.back:only-child{align-self:flex-start}
 <script>var DERM={}</script>
 <script src="annales/annales.js"></script>
 <script src="annales/2025.js"></script>
+<script src="annales/tags.js"></script>
 <script>ANNALES.push(ANNALES_2025);</script>
 <script src="derm/dpeau.js"></script>
 <script src="derm/dhinf.js"></script>
@@ -660,6 +661,8 @@ document.addEventListener('click',e=>{
 /* ---------- Annales (QROC, sans ancrage) ---------- */
 st.annal=st.annal||{};
 let annSel=null, annQ=null, annRev=false;
+let annMode='ses', annChapSel=null, annFrom=null;
+function annItemsOf(c){const out=[];let flat=0;ANNALES.forEach(se=>{let k=0;se.parts.forEach((p,pi)=>p.items.forEach((it,ii)=>{const tags=(ANN_TAGS[se.id+'|'+pi+'|'+ii]||[]);if(tags.includes(c))out.push({sid:se.id,flat:k,lbl:it.t,sn:se.n,part:p.n,q:it});k++}))});return out}
 function annDone(id){return !!st.annal[id]}
 function annSessionCount(se){const ids=se.parts.flatMap(p=>p.items.map((_,i)=>se.id+'|'+i));return {d:ids.filter(annDone).length,n:ids.length}}
 function renderAnnales(){
@@ -675,7 +678,24 @@ function renderAnnales(){
       p.items.forEach((it,i)=>{const id=se.id+'|'+i;h+=`<button class="qc" data-annq="${i}" style="text-align:left;width:100%"><div class="tt"><b>${it.t}</b><small>${annDone(id)?'✓ fait':'à faire'}</small></div></button>`})});
     return h+'</div>';
   }
-  let h=`<p class="hint" style="margin:0">Les annales de revêtement cutané, triées par année et par session. Chaque QROC : tu réponds de tête (ou sur une feuille), puis tu affiches la correction du cours.</p><div class="qhome">`;
+  if(annMode==='chap'){
+    if(annChapSel){
+      const ch=CHAP[annChapSel];
+      const items=annItemsOf(annChapSel);
+      const dn=items.filter(x=>annDone(x.sid+'|'+x.flat)).length;
+      let h=`<button class="back" data-annchapback>← Chapitres</button>
+        <div class="ancbig" style="margin-top:8px"><div class="n" style="font-size:30px">${dn}/${items.length}</div><p>${ch.n}<br>${items.length?'questions d\'annales sur ce chapitre':'Aucune question d\'annale pour ce chapitre'}</p></div>
+        <div class="qhome">`;
+      items.forEach(x=>{h+=`<button class="qc" data-annchapq="${x.sid}|${x.flat}" style="text-align:left;width:100%"><div class="tt"><b>${x.lbl}</b><small>${x.sn} · ${x.part} · ${annDone(x.sid+'|'+x.flat)?'✓ fait':'à faire'}</small></div></button>`});
+      return h+'</div>';
+    }
+    let h=`<div class="seg" style="margin:0 0 4px"><button data-annmode="ses">Par session</button><button class="on" data-annmode="chap">Par chapitre</button></div>
+      <p class="hint" style="margin:0">Toutes les questions d'annales, rangées par chapitre du cours. Une question peut apparaître dans deux chapitres.</p><div class="qhome">`;
+    Object.keys(CHAP).filter(c=>CHAP[c].s==='derm'&&annItemsOf(c).length>0).forEach(c=>{const n=annItemsOf(c).length;
+      h+=`<button class="qc" data-annchap="${c}" style="text-align:left;width:100%"><div class="tt"><b>${CHAP[c].n}</b><small>${n} question${n>1?'s':''} d'annales</small></div></button>`});
+    return h+'</div>';
+  }
+  let h=`<div class="seg" style="margin:0 0 4px"><button class="on" data-annmode="ses">Par session</button><button data-annmode="chap">Par chapitre</button></div><p class="hint" style="margin:0">Les annales de revêtement cutané, triées par année et par session. Chaque QROC : tu réponds de tête (ou sur une feuille), puis tu affiches la correction du cours.</p><div class="qhome">`;
   const years=[...new Set(ANNALES.map(x=>x.an))].sort().reverse();
   years.forEach(y=>{h+=`<div class="sec"><i style="background:var(--derm)"></i>Année ${y}</div>`;
     ANNALES.filter(x=>x.an===y).forEach(se=>{const c=annSessionCount(se);
@@ -685,7 +705,7 @@ function renderAnnales(){
 function annQView(se){
   const it=se.parts.flatMap(p=>p.items)[annQ], id=se.id+'|'+annQ, idx=annQ;
   const total=se.parts.flatMap(p=>p.items).length;
-  let h=`<div class="qtop"><button class="back" data-anback2>← ${se.n}</button><span>${idx+1} / ${total}</span></div>
+  let h=`<div class="qtop"><button class="back" data-anback2>← ${annFrom==='chap'?'Chapitre':se.n}</button><span>${idx+1} / ${total}</span></div>
    <div class="qq"><div class="qm">${it.t}</div><div class="qt" style="font-size:14px;font-weight:600">${fmt(it.e)}</div>
    <ol style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;font-weight:700;font-size:14px;line-height:1.45">${it.q.map(x=>`<li>${fmt(x)}</li>`).join('')}</ol>`;
   if(!annRev){h+=`<button class="btn" data-annrev>Voir la correction</button>`}
@@ -697,9 +717,13 @@ function annQView(se){
 }
 document.addEventListener('click',e=>{
   const t=e.target;
+  const am=t.closest('[data-annmode]');if(am){annMode=am.dataset.annmode;annSel=null;annQ=null;annChapSel=null;renderQcm();return}
+  const ac=t.closest('[data-annchap]');if(ac){annChapSel=ac.dataset.annchap;renderQcm();window.scrollTo(0,0);return}
+  if(t.closest('[data-annchapback]')){annChapSel=null;renderQcm();return}
+  const acq=t.closest('[data-annchapq]');if(acq){const [sid,fl]=acq.dataset.annchapq.split('|');annSel=sid;annQ=+fl;annRev=false;annFrom='chap';renderQcm();window.scrollTo(0,0);return}
   const ss=t.closest('[data-annsess]');if(ss){annSel=ss.dataset.annsess;annQ=null;annRev=false;renderQcm();window.scrollTo(0,0);return}
   if(t.closest('[data-anback]')){annSel=null;annQ=null;renderQcm();return}
-  if(t.closest('[data-anback2]')){annQ=null;annRev=false;renderQcm();return}
+  if(t.closest('[data-anback2]')){annQ=null;annRev=false;if(annFrom==='chap'){annFrom=null;annSel=null}renderQcm();return}
   const aq=t.closest('[data-annq]');if(aq){annQ=+aq.dataset.annq;annRev=false;renderQcm();window.scrollTo(0,0);return}
   const as=t.closest('[data-annstart]');if(as){annQ=+as.dataset.annstart;annRev=false;renderQcm();window.scrollTo(0,0);return}
   if(t.closest('[data-annrev]')){annRev=true;renderQcm();return}
