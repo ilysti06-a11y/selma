@@ -369,7 +369,6 @@ button.back:only-child{align-self:flex-start}
 .fx-sum b{display:block;font-family:var(--display);font-size:26px;color:var(--deep);line-height:1.1}
 .fx-sum span{font-size:12px;font-weight:700;color:var(--mu)}
 .fx-leg{margin:0;font-size:12px;font-weight:700;color:var(--mu);display:flex;align-items:center;gap:6px}
-.fx-sw{display:inline-block;width:24px;height:12px;border-radius:5px;background:#fff1f1;border:1.5px solid #e9a3a6}
 .fx-ch{display:flex;align-items:center;gap:8px;font-family:var(--display);font-size:19px;font-weight:700;margin-top:4px}
 .fx-ch i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--derm)}
 .fx-ch em{font-style:normal;font-family:var(--body);font-size:13px;color:var(--mu);font-weight:700}
@@ -754,6 +753,7 @@ function fxCardHTML(x,n){
    <div class="fx-q">${fmt(x.q.q)}</div>`;
   h+=x.q.p.map((p,k)=>{
     const tick=known&&!!x.sel[k],bad=known&&tick!==p[1];
+    if(known&&!bad)return ''; // on ne remet pas les propositions réussies
     const why=!known?'Correction':tick?'Cochée à tort':'Oubliée : c\'était vrai';
     return `<div class="fx-p${bad?' bad':''}"><span class="fx-box${tick?' on':''}">${tick?'✓':''}</span><div class="fx-t">${fmt(p[0])}<span class="fx-yo ${p[1]?'v':'f'}">${p[1]?'VRAI':'FAUX'}</span>${bad||!known?`<div class="fx-j"><b>${why}</b> · ${fmt(p[2])}</div>`:''}</div></div>`}).join('');
   if(!known)h+=`<div class="fx-note">Question faite avant la mise à jour de l'appli : tes cases cochées n'ont pas été gardées, voici toute la correction.</div>`;
@@ -775,7 +775,7 @@ async function fiche(day){
     const pat=getComputedStyle(document.body).backgroundImage;
     const head=`<div class="fx-hd"><div><small>Revêtement cutané · QCM</small><h1>Fiche du jour</h1><p>${fxDate(day)}</p></div><span class="fx-pill">${plur(d.errs.length,'question')} à revoir</span></div>
       <div class="fx-in fx-intro"><div class="fx-sum"><div><b>${d.done}</b><span>question${d.done>1?'s':''} faite${d.done>1?'s':''}</span></div><div><b>${d.errs.length}</b><span>avec erreur${d.errs.length>1?'s':''}</span></div><div><b>${fmtPts(Math.round(d.avg*100)/100)}</b><span>moyenne sur 1</span></div></div>
-      <p class="fx-leg"><span class="fx-box on">✓</span> ce que tu as coché &nbsp;·&nbsp; <span class="fx-sw"></span> tes erreurs, avec la correction du cours</p></div>`;
+      <p class="fx-leg">Seulement tes erreurs, avec la correction du cours &nbsp;·&nbsp; <span class="fx-box on">✓</span> cochée à tort &nbsp;·&nbsp; <span class="fx-box"></span> oubliée</p></div>`;
     // blocs : titre de chapitre + cartes
     const blocks=[];let cur=null,n=0;
     d.errs.forEach(x=>{if(x.c!==cur){cur=x.c;blocks.push({t:'ch',c:x.c,h:`<div class="fx-ch"><i></i>${CHAP[x.c].n}</div>`})}blocks.push({t:'q',c:x.c,h:fxCardHTML(x,++n)})});
