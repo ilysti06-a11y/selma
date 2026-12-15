@@ -336,6 +336,62 @@ button.back:only-child{align-self:flex-start}
 .tabs .badge2{position:absolute;top:-3px;left:calc(50% + 6px);min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:var(--deep);color:#fff;font-size:10px;font-weight:800;line-height:17px;text-align:center}
 .tabs button[data-go="v-qcm"]{position:relative}
 @media (min-width:760px){#v-qcm>:not(.hd){width:100%;max-width:760px;align-self:center}}
+/* Fiche du jour (carte + fenêtre) */
+.fxc{background:linear-gradient(135deg,#fff3c9,#ffe1ec);border:1px solid #f6cfa0;border-radius:18px;padding:13px 14px;display:flex;align-items:center;gap:12px}
+.fxc .fxi{flex:none;width:40px;height:40px;border-radius:12px;background:var(--deep);color:#fff;display:grid;place-items:center}
+.fxc .fxi svg{width:22px;height:22px}
+.fxc .tt{flex:1;min-width:0}.fxc .tt b{display:block;font-size:14.5px}
+.fxc .tt small{display:block;font-size:11.5px;font-weight:700;color:#8a5a6c;margin-top:2px;line-height:1.35}
+.fxc .btn{flex:none;font-size:12.5px;padding:9px 12px}.fxc .btn:disabled{opacity:.45}
+.fxpast{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:11.5px;font-weight:800;color:var(--mu);margin-top:-4px}
+.fxpast button{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:5px 9px;font-size:11.5px;font-weight:800;color:var(--deep)}
+.fx-ov{position:fixed;inset:0;z-index:100;background:rgba(64,24,43,.45);display:grid;place-items:center;padding:20px}
+.fx-sheet{background:var(--bg);border-radius:24px;padding:20px 18px;width:min(360px,100%);display:flex;flex-direction:column;gap:10px;text-align:center;box-shadow:0 20px 50px -20px rgba(64,24,43,.5)}
+.fx-sheet b{font-family:var(--display);font-size:19px}
+.fx-sheet small{font-size:12.5px;font-weight:700;color:var(--mu);line-height:1.4}
+.fx-sheet .btn{padding:13px;font-size:14px}
+.fx-prev{width:62%;align-self:center;border-radius:10px;border:1px solid var(--line);box-shadow:0 8px 24px -12px rgba(64,24,43,.4)}
+.fx-spin{width:38px;height:38px;border-radius:50%;border:4px solid var(--soft);border-top-color:var(--deep);align-self:center;animation:fxs .9s linear infinite}
+@keyframes fxs{to{transform:rotate(360deg)}}
+/* Fiche A4 (794 x 1123 px), capturée en PDF */
+.fx-root{position:fixed;left:-10000px;top:0;width:794px;pointer-events:none}
+.fx-page{position:relative;width:794px;height:1123px;overflow:hidden;background:#fffaf1;color:var(--tx);font-family:var(--body);-webkit-font-smoothing:antialiased}
+.fx-pat{position:absolute;inset:0;opacity:.4}
+.fx-hd{position:relative;background:var(--hd);color:#fff;padding:34px 40px 30px;border-radius:0 0 34px 34px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+.fx-hd small{display:block;font-size:12px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;opacity:.85}
+.fx-hd h1{font-family:var(--display);font-size:38px;margin:4px 0 2px;line-height:1.1;letter-spacing:-.01em}
+.fx-hd p{margin:0;font-weight:700;font-size:15px;opacity:.95}
+.fx-pill{font-size:13px;font-weight:800;padding:8px 13px;border-radius:20px;background:#fff3c9;color:#5a3a00;white-space:nowrap}
+.fx-in{position:relative;padding:0 40px;display:flex;flex-direction:column;gap:12px}
+.fx-intro{padding-top:16px}
+.fx-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.fx-sum div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 14px}
+.fx-sum b{display:block;font-family:var(--display);font-size:26px;color:var(--deep);line-height:1.1}
+.fx-sum span{font-size:12px;font-weight:700;color:var(--mu)}
+.fx-leg{margin:0;font-size:12px;font-weight:700;color:var(--mu);display:flex;align-items:center;gap:6px}
+.fx-sw{display:inline-block;width:24px;height:12px;border-radius:5px;background:#fff1f1;border:1.5px solid #e9a3a6}
+.fx-ch{display:flex;align-items:center;gap:8px;font-family:var(--display);font-size:19px;font-weight:700;margin-top:4px}
+.fx-ch i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--derm)}
+.fx-ch em{font-style:normal;font-family:var(--body);font-size:13px;color:var(--mu);font-weight:700}
+.fx-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.fx-top{display:flex;justify-content:space-between;align-items:center}
+.fx-n{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--deep)}
+.fx-sc{font-size:11.5px;font-weight:800;padding:4px 10px;border-radius:10px}
+.fx-sc.s5{background:#fff3d4;color:#8a5a00}.fx-sc.s2{background:#ffe9d6;color:#9a4a10}.fx-sc.s0{background:#ffe4e4;color:#a32f35}
+.fx-q{font-size:15px;font-weight:800;line-height:1.4;margin-bottom:2px}
+.fx-p{display:flex;gap:9px;align-items:flex-start;padding:6px 10px;border-radius:12px;border:1.5px solid transparent;font-size:13px;font-weight:600;line-height:1.42;color:#4a2a38}
+.fx-p.bad{background:#fff1f1;border-color:#e9a3a6}
+.fx-box{flex:none;width:18px;height:18px;border-radius:6px;border:2px solid #d9bfc8;display:inline-grid;place-items:center;font-size:11px;font-weight:900;color:#fff;margin-top:1px;box-sizing:border-box}
+.fx-box.on{background:var(--deep);border-color:var(--deep)}
+.fx-t{flex:1;min-width:0}
+.fx-yo{display:inline-block;font-size:10px;font-weight:800;padding:1px 6px;border-radius:7px;margin-left:6px;vertical-align:1px}
+.fx-yo.v{background:#d7f0e2;color:#2c7a50}.fx-yo.f{background:#fbdcdc;color:#b83a40}
+.fx-j{margin-top:4px;font-size:12px;line-height:1.45;color:#5c4350}
+.fx-j b{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:#b83a40}
+.fx-note{font-size:11.5px;color:var(--mu);font-weight:700}
+.fx-redo{align-self:flex-start;font-size:11.5px;font-weight:800;padding:4px 10px;border-radius:10px;background:#fff3d4;color:#8a5a00}
+.fx-redo.ok{background:#e3f6ec;color:#23704a}
+.fx-foot{position:absolute;left:40px;right:40px;bottom:24px;display:flex;justify-content:space-between;font-size:11px;font-weight:800;color:var(--mu);letter-spacing:.04em}
 </style>
 </head>
 <body>
@@ -600,6 +656,7 @@ function renderQcm(){
   h+=`<div class="seg"><button class="${qTab==='qcm'?'on':''}" data-qtab="qcm">QCM par chapitre</button><button class="${qTab==='anc'?'on':''}" data-qtab="anc">Ancrages${due?` (${due})`:''}</button><button class="${qTab==='ann'?'on':''}" data-qtab="ann">Annales</button></div>`;
   if(qTab==='ann'){$('v-qcm').innerHTML=h+renderAnnales();return}
   if(qTab==='qcm'){
+    h+=ficheCard();
     h+=`<p class="hint" style="margin:0">Coche les propositions <b>vraies</b>. Barème : 0 erreur = 1 pt · 1 erreur = 0,5 · 2 erreurs = 0,2 · plus = 0. La correction cite ton cours.</p><div class="qhome">`;
     h+=DCH().map(c=>{const n=dqs(c).length,ids=[...Array(n).keys()].map(i=>qid(c,i)),done=ids.filter(id=>st.qcm[id]).length,pts=ids.reduce((a,id)=>a+(st.qcm[id]?st.qcm[id].s:0),0),wr=ids.filter(id=>st.qcm[id]&&st.qcm[id].s<1).length;
       return `<div class="qc${n?'':' na'}"><div class="tt"><b>${CHAP[c].n}</b><small>${n?`${done}/${n} faites${done?` · moyenne ${fmtPts(Math.round(pts/done*100)/100)} / 1`:''}`:'Cours pas encore dans le dossier'}</small>${n?`<div class="bar"><i style="width:${Math.round(done/n*100)}%"></i></div>`:''}</div>
@@ -637,7 +694,7 @@ function qEnd(){
   const r=qs.res,n=r.length,tot=r.reduce((a,x)=>a+x.s,0),wr=r.filter(x=>x.s<1);
   return `<div class="fin"><b>Bilan</b><p>${fmtPts(Math.round(tot*100)/100)} / ${n} point${n>1?'s':''}${n?` · ${Math.round(tot/n*100)} %`:''}</p>
    ${wr.length?`<div class="qlist">${wr.slice(0,12).map(x=>{const it=srsItem(x.id);return it&&it.t==='q'?`<div><span>${esc(it.q.q.slice(0,70))}${it.q.q.length>70?'…':''}</span><b>${fmtPts(x.s)}</b></div>`:''}).join('')}</div>`:'<p>Sans faute !</p>'}
-   <div class="btns">${wr.length&&qs.mode==='chap'?'<button class="btn" data-qredo>Refaire les ratées</button>':''}${qs.mode==='anc'&&srsDue().length?'<button class="btn" data-anc>Continuer les ancrages</button>':''}<button class="btn alt" data-qquit>Terminer</button></div></div>`;
+   <div class="btns">${wr.length&&qs.mode==='chap'?'<button class="btn" data-qredo>Refaire les ratées</button>':''}${ficheData(todayKey()).errs.length?`<button class="btn alt" data-fiche="${todayKey()}">Fiche du jour (PDF)</button>`:''}${qs.mode==='anc'&&srsDue().length?'<button class="btn" data-anc>Continuer les ancrages</button>':''}<button class="btn alt" data-qquit>Terminer</button></div></div>`;
 }
 document.addEventListener('click',e=>{
   const t=e.target.closest.bind(e.target);
@@ -649,7 +706,7 @@ document.addEventListener('click',e=>{
   const qp=t('[data-qp]');if(qp&&qs){const k=+qp.dataset.qp;qs.sel[k]=!qs.sel[k];renderQcm();return}
   if(t('[data-qval]')&&qs){
     const id=qs.list[qs.i],q=srsItem(id).q;const errs=q.p.reduce((a,p,k)=>a+((!!qs.sel[k])!==p[1]?1:0),0),s=qScore(errs);
-    const old=st.qcm[id];st.qcm[id]={e:errs,s,n:(old?old.n:0)+1,t:todayKey()};srsSet(id,errs<=1);save();
+    const old=st.qcm[id];st.qcm[id]={e:errs,s,n:(old?old.n:0)+1,t:todayKey()};qlogAdd(id,qs.sel,q.p.length,errs);srsSet(id,errs<=1);save();
     qs.res.push({id,s,errs});qs.phase='corr';buzz();renderQcm();if(s===1)burst(document.querySelector('.qscore'),'#f4bf3f');return}
   if(t('[data-qnext]')&&qs){qs.i++;qs.sel=[];qs.phase='ask';renderQcm();window.scrollTo(0,0);return}
   const ar=t('[data-arate]');
@@ -657,6 +714,107 @@ document.addEventListener('click',e=>{
   if(t('[data-qredo]')&&qs){const l=qs.res.filter(x=>x.s<1).map(x=>x.id);qs={mode:'chap',list:l,i:0,sel:[],phase:'ask',res:[]};renderQcm();window.scrollTo(0,0);return}
 });
 
+
+/* ---------- Fiche du jour : erreurs aux QCM, en PDF ---------- */
+st.qlog=st.qlog||{};
+{const lim=addDays(todayKey(),-30);Object.keys(st.qlog).forEach(k=>{if(k<lim)delete st.qlog[k]})}
+function qlogAdd(id,sel,n,e){const k=todayKey();(st.qlog[k]=st.qlog[k]||[]).push({id,sel:Array.from({length:n},(_,i)=>sel[i]?1:0),e,ts:Date.now()})}
+function ficheData(day){
+  const by={};
+  (st.qlog[day]||[]).forEach(x=>{const it=srsItem(x.id);if(it&&it.t==='q')(by[x.id]=by[x.id]||[]).push(x)});
+  // questions faites ce jour-là avant l'arrivée du journal : on connaît le score, pas les cases cochées
+  Object.keys(st.qcm).forEach(id=>{const r=st.qcm[id],it=srsItem(id);if(r&&r.t===day&&!by[id]&&it&&it.t==='q')by[id]=[{id,sel:null,e:r.e}]});
+  const ids=Object.keys(by),order=DCH();
+  const errs=ids.filter(id=>by[id].some(x=>x.e>0)).map(id=>{
+    const at=by[id],first=at.find(x=>x.e>0),after=at.slice(at.indexOf(first)+1),it=srsItem(id);
+    return {id,c:it.c,i:it.i,q:it.q,sel:first.sel,e:first.e,s:qScore(first.e),redo:after.length?after[after.length-1].e:null}});
+  errs.sort((a,b)=>order.indexOf(a.c)-order.indexOf(b.c)||a.i-b.i);
+  const sc=ids.map(id=>qScore(by[id][0].e));
+  return {day,done:ids.length,errs,avg:sc.length?sc.reduce((a,b)=>a+b,0)/sc.length:0};
+}
+function ficheDays(){
+  const s=new Set(Object.keys(st.qlog)),lim=addDays(todayKey(),-30);
+  Object.values(st.qcm).forEach(r=>{if(r&&r.t&&r.s<1)s.add(r.t)});
+  return [...s].filter(k=>k>=lim).sort().reverse().map(k=>({k,n:ficheData(k).errs.length})).filter(x=>x.n);
+}
+const fxDate=k=>{const s=fDay.format(new Date(k+'T12:00:00'));return s.charAt(0).toUpperCase()+s.slice(1)};
+const fxShort=k=>new Intl.DateTimeFormat('fr-FR',{day:'numeric',month:'short'}).format(new Date(k+'T12:00:00'));
+const plur=(n,w)=>`${n} ${w}${n>1?'s':''}`;
+const FX_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>';
+function ficheCard(){
+  const tk=todayKey(),d=ficheData(tk),past=ficheDays().filter(x=>x.k!==tk).slice(0,5);
+  const sub=d.errs.length?`${plur(d.errs.length,'question')} ratée${d.errs.length>1?'s':''} aujourd'hui sur ${d.done} · à télécharger ce soir`:d.done?`${plur(d.done,'question')} aujourd'hui, aucune erreur : bravo !`:`Fais des QCM : tes erreurs du jour seront rassemblées ici.`;
+  return `<div class="fxc"><div class="fxi">${FX_ICON}</div><div class="tt"><b>Fiche du jour</b><small>${sub}</small></div>
+    <button class="btn" data-fiche="${tk}" ${d.errs.length?'':'disabled'}>Télécharger</button></div>
+    ${past.length?`<div class="fxpast"><span>Jours précédents</span>${past.map(x=>`<button data-fiche="${x.k}">${fxShort(x.k)} · ${x.n}</button>`).join('')}</div>`:''}`;
+}
+function fxCardHTML(x,n){
+  const known=!!x.sel,cls=x.s===.5?'s5':x.s===.2?'s2':'s0';
+  let h=`<div class="fx-card"><div class="fx-top"><span class="fx-n">Question ${n}</span><span class="fx-sc ${cls}">${plur(x.e,'erreur')} · ${fmtPts(x.s)} pt</span></div>
+   <div class="fx-q">${fmt(x.q.q)}</div>`;
+  h+=x.q.p.map((p,k)=>{
+    const tick=known&&!!x.sel[k],bad=known&&tick!==p[1];
+    const why=!known?'Correction':tick?'Cochée à tort':'Oubliée : c\'était vrai';
+    return `<div class="fx-p${bad?' bad':''}"><span class="fx-box${tick?' on':''}">${tick?'✓':''}</span><div class="fx-t">${fmt(p[0])}<span class="fx-yo ${p[1]?'v':'f'}">${p[1]?'VRAI':'FAUX'}</span>${bad||!known?`<div class="fx-j"><b>${why}</b> · ${fmt(p[2])}</div>`:''}</div></div>`}).join('');
+  if(!known)h+=`<div class="fx-note">Question faite avant la mise à jour de l'appli : tes cases cochées n'ont pas été gardées, voici toute la correction.</div>`;
+  if(x.redo!==null)h+=`<div class="fx-redo ${x.redo===0?'ok':''}">${x.redo===0?'Refaite ensuite sans faute ✓':'Refaite ensuite : encore '+plur(x.redo,'erreur')}</div>`;
+  return h+`</div>`;
+}
+const loadJs=src=>new Promise((ok,ko)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>ko(new Error(src));document.head.appendChild(s)});
+async function fxLibs(){if(!window.html2canvas)await loadJs('vendor/html2canvas.min.js');if(!(window.jspdf&&window.jspdf.jsPDF))await loadJs('vendor/jspdf.umd.min.js')}
+function fxOverlay(html){let o=$('fx-ov');if(!o){o=document.createElement('div');o.id='fx-ov';o.className='fx-ov';document.body.appendChild(o)}o.innerHTML=`<div class="fx-sheet">${html}</div>`;return o}
+const fxClose=()=>{const o=$('fx-ov');if(o)o.remove()};
+let fxFile=null;
+async function fiche(day){
+  const d=ficheData(day);if(!d.errs.length)return;
+  fxOverlay(`<div class="fx-spin"></div><b>Préparation de ta fiche…</b><small id="fx-prog">Mise en page</small>`);
+  try{
+    await fxLibs();if(document.fonts&&document.fonts.ready)await document.fonts.ready;
+    const W=794,H=1123,GAP=12;
+    const root=document.createElement('div');root.className='fx-root';document.body.appendChild(root);
+    const pat=getComputedStyle(document.body).backgroundImage;
+    const head=`<div class="fx-hd"><div><small>Revêtement cutané · QCM</small><h1>Fiche du jour</h1><p>${fxDate(day)}</p></div><span class="fx-pill">${plur(d.errs.length,'question')} à revoir</span></div>
+      <div class="fx-in fx-intro"><div class="fx-sum"><div><b>${d.done}</b><span>question${d.done>1?'s':''} faite${d.done>1?'s':''}</span></div><div><b>${d.errs.length}</b><span>avec erreur${d.errs.length>1?'s':''}</span></div><div><b>${fmtPts(Math.round(d.avg*100)/100)}</b><span>moyenne sur 1</span></div></div>
+      <p class="fx-leg"><span class="fx-box on">✓</span> ce que tu as coché &nbsp;·&nbsp; <span class="fx-sw"></span> tes erreurs, avec la correction du cours</p></div>`;
+    // blocs : titre de chapitre + cartes
+    const blocks=[];let cur=null,n=0;
+    d.errs.forEach(x=>{if(x.c!==cur){cur=x.c;blocks.push({t:'ch',c:x.c,h:`<div class="fx-ch"><i></i>${CHAP[x.c].n}</div>`})}blocks.push({t:'q',c:x.c,h:fxCardHTML(x,++n)})});
+    // mesure
+    root.innerHTML=`<div class="fx-page" style="height:auto">${head}<div class="fx-in fx-flow">${blocks.map(b=>b.h).join('')}<div class="fx-ch"><i></i>X (suite)</div></div></div>`;
+    const kids=[...root.querySelector('.fx-flow').children],hs=kids.map(e=>e.offsetHeight),chH=hs.pop();
+    const headH=root.querySelector('.fx-hd').offsetHeight+root.querySelector('.fx-intro').offsetHeight;
+    const PADT=34,PADB=64,avail=p=>H-PADB-(p===0?headH+14:PADT);
+    const pages=[[]];let used=0;
+    blocks.forEach((b,i)=>{
+      const pg=pages[pages.length-1],need=(pg.length?GAP:0)+hs[i]+(b.t==='ch'&&i+1<blocks.length?GAP+hs[i+1]:0);
+      if(pg.length&&used+need>avail(pages.length-1)){pages.push(b.t==='q'?[{t:'ch',h:`<div class="fx-ch"><i></i>${CHAP[b.c].n} <em>(suite)</em></div>`}]:[]);used=pages[pages.length-1].length?chH:0}
+      const p2=pages[pages.length-1];used+=(p2.length?GAP:0)+hs[i];p2.push(b)});
+    const {jsPDF}=window.jspdf,doc=new jsPDF({unit:'pt',format:'a4',compress:true});let prev='';
+    for(let p=0;p<pages.length;p++){
+      $('fx-prog').textContent=`Page ${p+1} sur ${pages.length}`;
+      root.innerHTML=`<div class="fx-page"><div class="fx-pat" style="background-image:${pat.replace(/"/g,"'")}"></div>${p===0?head:''}<div class="fx-in" style="padding-top:${p===0?14:PADT}px">${pages[p].map(b=>b.h).join('')}</div>
+        <div class="fx-foot"><span>Selma · fiche du ${fxShort(day)}</span><span>${p+1} / ${pages.length}</span></div></div>`;
+      const cv=await html2canvas(root.firstElementChild,{scale:2,backgroundColor:'#fffaf1',logging:false,width:W,height:H,windowWidth:W});
+      const img=cv.toDataURL('image/jpeg',.9);if(p===0)prev=img;
+      if(p)doc.addPage();doc.addImage(img,'JPEG',0,0,595.28,841.89);
+    }
+    root.remove();
+    const name=`Fiche-erreurs-${day}.pdf`;fxFile=new File([doc.output('blob')],name,{type:'application/pdf'});
+    fxOverlay(`<img class="fx-prev" src="${prev}" alt="Aperçu de la fiche"><b>Ta fiche du ${fxShort(day)} est prête</b><small>${plur(d.errs.length,'question')} à revoir · ${plur(pages.length,'page')}</small>
+      <button class="btn" data-fxsave>Télécharger la fiche</button><button class="btn alt" data-fxclose>Fermer</button>`);
+  }catch(err){const r=document.querySelector('.fx-root');if(r)r.remove();
+    fxOverlay(`<b>La fiche n'a pas pu être créée</b><small>Vérifie ta connexion la première fois (l'appli doit charger l'outil PDF), puis réessaie.</small><button class="btn alt" data-fxclose>Fermer</button>`);console.error(err)}
+}
+function fxSave(){
+  if(!fxFile)return;
+  if(navigator.canShare&&navigator.canShare({files:[fxFile]})){navigator.share({files:[fxFile],title:'Fiche du jour'}).catch(()=>{});return}
+  const u=URL.createObjectURL(fxFile),a=document.createElement('a');a.href=u;a.download=fxFile.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);
+}
+document.addEventListener('click',e=>{
+  const f=e.target.closest('[data-fiche]');if(f&&!f.disabled){fiche(f.dataset.fiche);return}
+  if(e.target.closest('[data-fxsave]')){fxSave();return}
+  if(e.target.closest('[data-fxclose]')||e.target.id==='fx-ov'){fxClose();return}
+});
 
 /* ---------- Annales (QROC, sans ancrage) ---------- */
 st.annal=st.annal||{};
