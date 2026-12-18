@@ -1,5 +1,5 @@
 // Données de révision de Selma : chapitres, planning jour par jour, flashcards.
-// Planning repris de ses fiches (11 nov → 26 déc 2026). Pages : uro 5e éd., néphro 11e éd.
+// Planning repris de ses fiches (11 nov → 26 déc 2026), refait le 18 déc pour rattraper le retard (→ 3 janv.). Pages : uro 5e éd., néphro 11e éd.
 
 const SUBJ = {
   uro:  { n: 'Urologie',          c: 'var(--uro)',  tours: 5 },
@@ -95,8 +95,51 @@ const PLAN = {
   '2026-12-23': [['trans',4,'',24],['tumpel',5,'',18],['mrc',4,'',63],['ira',4,'',54],['natr',4,'',51],['oed',4,'',42],['prot',4,'',45],['pkd',5,'',12]],
   '2026-12-24': [['gs',4,'',39],['erec',4,'',42],['hbp',5,'',20],['tpro',5,'',28],['rau',5,'',14],['glom',4,'',54],['vasc',4,'',36],['ab',5,'',14],['kal',5,'',22],['transp',5,'',18],['classif',5,'',2],['oed',5,'',18]],
   '2026-12-26': [['trans',5,'',6],['gs',5,'',16],['erec',5,'',18],['mrc',5,'',32],['ira',5,'',26],['natr',5,'',24],['prot',5,'',20],['glom',5,'',26],['vasc',5,'',14]],
+  // Révision finale uro-néphro (ajoutée avec le rattrapage du 18 déc)
+  '2027-01-02': [['ufin','F','Annales Hippocampus sur tes items les plus faibles + relecture de leurs fiches',120],['nfin','F','Annales Hippocampus sur tes items les plus faibles + relecture de leurs fiches',120]],
+  '2027-01-03': [['ufin','F','Veille : relecture flash de toutes les fiches',90],['nfin','F','Veille : relecture flash de toutes les fiches',90]],
 };
 CHAP.dfin1 = CHAP.dfin2 = CHAP.dfin3 = { s: 'derm', n: 'Révision finale', fin: true };
+CHAP.ufin = { s: 'uro', n: 'Révision finale', fin: true };
+CHAP.nfin = { s: 'neph', n: 'Révision finale', fin: true };
+
+// Rattrapage du 18 déc : les 33 séances en retard (27h45) et la suite du planning sont
+// réparties jusqu'au 1er janvier, dimanches compris (Noël reste libre).
+// Jour -> séances d'origine « date|n° » (l'identifiant d'origine garde ce qui est déjà coché).
+const MOVE = {
+  '2026-12-18': ['2026-12-04|0', '2026-12-05|1'],
+    // trans T1, glom T1 · 4h14
+  '2026-12-19': ['2026-12-07|1', '2026-12-07|2', '2026-12-07|3', '2026-12-03|2', '2026-12-07|4'],
+    // glom T1, vasc T1, classif T1, ab T2, kal T2 · 4h40
+  '2026-12-20': ['2026-12-08|3', '2026-12-09|4', '2026-12-10|0', '2026-12-10|3', '2026-12-11|0'],
+    // transp T2, mrc T2, rau T2, ira T2, trans T2 · 4h27
+  '2026-12-21': ['2026-12-10|4', '2026-12-11|4', '2026-12-11|5', '2026-12-12|1', '2026-12-12|2'],
+    // natr T2, oed T2, prot T2, glom T2, vasc T2 · 4h39
+  '2026-12-22': ['2026-12-12|3', '2026-12-18|0', '2026-12-18|1', '2026-11-30|0', '2026-12-03|3', '2026-12-04|4', '2026-12-11|6', '2026-12-12|4'],
+    // classif T2, gs T2, erec T2, histo T3, physio T3, creat T3, ab T3, pkd T3 · 4h38
+  '2026-12-23': ['2026-12-10|2', '2026-12-18|2', '2026-12-18|7', '2026-12-18|8', '2026-12-19|3', '2026-12-21|0', '2026-12-18|4'],
+    // tpro T3, rau T3, kal T3, transp T3, mrc T3, trans T3, hema T5 · 4h33
+  '2026-12-24': ['2026-12-18|9', '2026-12-19|4', '2026-12-19|5', '2026-12-21|4', '2026-12-21|5', '2026-12-21|6', '2026-12-21|7'],
+    // classif T3, ira T3, natr T3, oed T3, prot T3, glom T3, vasc T3 · 4h20
+  '2026-12-26': ['2026-12-22|0', '2026-12-22|1', '2026-12-05|0', '2026-12-09|2', '2026-12-09|3', '2026-12-11|1', '2026-12-11|7', '2026-12-12|0'],
+    // gs T3, erec T3, iu T4, tves T4, trein T4, histo T4, physio T4, ttest T4 · 4h35
+  '2026-12-27': ['2026-12-11|2', '2026-12-12|5', '2026-12-18|3', '2026-12-19|0', '2026-12-21|1', '2026-12-22|2'],
+    // lith T4, creat T4, mict T4, tumpel T4, hbp T4, rau T4 · 4h39
+  '2026-12-28': ['2026-12-21|2', '2026-12-22|4', '2026-12-22|5', '2026-12-22|6', '2026-12-22|7', '2026-12-22|8', '2026-12-23|0', '2026-12-11|3'],
+    // tpro T4, ab T4, pkd T4, kal T4, transp T4, classif T4, trans T4, iu T5 · 4h40
+  '2026-12-29': ['2026-12-23|2', '2026-12-23|3', '2026-12-23|4', '2026-12-23|5', '2026-12-23|6', '2026-12-18|5'],
+    // mrc T4, ira T4, natr T4, oed T4, prot T4, tves T5 · 4h25
+  '2026-12-30': ['2026-12-24|0', '2026-12-24|1', '2026-12-24|5', '2026-12-24|6', '2026-12-18|6', '2026-12-19|1', '2026-12-19|2', '2026-12-21|3', '2026-12-21|8', '2026-12-21|9'],
+    // gs T4, erec T4, glom T4, vasc T4, trein T5, histo T5, lith T5, ttest T5, physio T5, creat T5 · 4h27
+  '2026-12-31': ['2026-12-22|3', '2026-12-23|1', '2026-12-23|7', '2026-12-24|2', '2026-12-24|3', '2026-12-24|4', '2026-12-24|7', '2026-12-24|8', '2026-12-24|9', '2026-12-24|10', '2026-12-24|11', '2026-12-26|0', '2026-12-26|3', '2026-12-26|4', '2026-12-26|5'],
+    // mict T5, tumpel T5, pkd T5, hbp T5, tpro T5, rau T5, ab T5, kal T5, transp T5, classif T5, oed T5, trans T5, mrc T5, ira T5, natr T5 · 4h38
+  '2027-01-01': ['2026-12-26|1', '2026-12-26|2', '2026-12-26|6', '2026-12-26|7', '2026-12-26|8'],
+    // gs T5, erec T5, prot T5, glom T5, vasc T5 · 1h34
+};
+
+// Tour 4 (uro, néphro) = annales Hippocampus à la place d'une relecture.
+// Ancrages : environ 40 chaque jour, comptés 40 min.
+const ANCRAGES = { from: '2026-12-18', to: '2027-01-03', n: 40, m: 40 };
 
 const EVENTS = {
   '2026-12-17': 'Partiel de revêtement cutané',
