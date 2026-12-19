@@ -416,11 +416,6 @@ button.back:only-child{align-self:flex-start}
 
 <script src="data.js"></script>
 <script>var DERM={}</script>
-<script src="annales/annales.js"></script>
-<script src="annales/2025.js"></script>
-<script src="annales/tags.js"></script>
-<script src="annales/blancs.js"></script>
-<script>ANNALES.push(ANNALES_2025,...ANNALES_BLANCS);</script>
 <script src="derm/dpeau.js"></script>
 <script src="derm/dhinf.js"></script>
 <script src="derm/dtumc.js"></script>
@@ -844,6 +839,30 @@ document.addEventListener('click',e=>{
 });
 
 /* ---------- Annales (QROC, sans ancrage) ---------- */
+// Les annales ne sont pas dans le dépôt (public) : Selma importe une fois un fichier privé,
+// gardé seulement sur son téléphone (IndexedDB « selma-annales »).
+var ANNALES=[], ANN_TAGS={};
+let annReady=false, annErr='';
+function annIDB(mode,fn){return new Promise((ok,ko)=>{let r;try{r=indexedDB.open('selma-annales',1)}catch(e){return ko(e)}
+  r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onerror=()=>ko(r.error);
+  r.onsuccess=()=>{const db=r.result,tx=db.transaction('kv',mode),q=fn(tx.objectStore('kv'));tx.oncomplete=()=>{db.close();ok(q&&q.result)};tx.onerror=tx.onabort=()=>{db.close();ko(tx.error)}}})}
+function annUse(d){ANNALES=d&&Array.isArray(d.annales)?d.annales:[];ANN_TAGS=d&&d.tags||{}}
+annIDB('readonly',s=>s.get('data')).then(annUse).catch(()=>{}).finally(()=>{annReady=true;if(qTab==='ann'&&!qs)renderQcm()});
+const annInput='<input type="file" accept=".json,application/json,text/plain" data-annfile style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden">';
+function annImportCard(){
+  if(!annReady)return '<p class="hint">Chargement des annales…</p>';
+  return `<div class="ancbig" style="margin-top:8px"><div class="n" style="font-size:30px">🔒</div><p><b>Tes annales sont maintenant privées.</b><br>Elles ne sont plus en ligne avec l'appli : elles restent seulement sur ton téléphone. Importe une fois le fichier « annales-dermato-selma.json » qu'Ilyes t'a envoyé.</p>
+    <label class="btn" style="position:relative;display:inline-block;cursor:pointer">Importer le fichier${annInput}</label></div>
+    ${annErr?`<p class="hint" style="margin:0;color:#b4473f"><b>${esc(annErr)}</b></p>`:''}
+    <p class="hint" style="margin:0">Reçu sur WhatsApp ou Messages ? Ouvre-le, Partager → « Enregistrer dans Fichiers », puis choisis-le ici. Ta progression sur les annales est conservée.</p>`;
+}
+document.addEventListener('change',e=>{
+  const f=e.target.closest&&e.target.closest('[data-annfile]');if(!f||!f.files||!f.files[0])return;
+  f.files[0].text().then(t=>{let d;try{d=JSON.parse(t)}catch(_){throw new Error('Ce fichier n\'est pas lisible.')}
+    if(!d||d.kind!=='selma-annales'||!Array.isArray(d.annales)||!d.annales.length)throw new Error('Ce n\'est pas le fichier des annales de dermato.');
+    return annIDB('readwrite',s=>s.put(d,'data')).then(()=>{annErr=''},()=>{annErr='Annales chargées pour cette fois, mais pas enregistrées sur le téléphone (navigation privée ?).'}).then(()=>{annUse(d);annSel=null;annQ=null;annChapSel=null;annFrom=null;if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});buzz()})})
+  .catch(err=>{annErr=err.message||'Import impossible.'}).finally(()=>{f.value='';renderQcm()});
+});
 st.annal=st.annal||{};
 st.annans=st.annans||{};
 let annSel=null, annQ=null, annRev=false;
@@ -852,6 +871,7 @@ function annItemsOf(c){const out=[];let flat=0;ANNALES.forEach(se=>{let k=0;se.p
 function annDone(id){return !!st.annal[id]}
 function annSessionCount(se){const n=se.parts.reduce((a,p)=>a+p.items.length,0),ids=Array.from({length:n},(_,i)=>se.id+'|'+i);return {d:ids.filter(annDone).length,n}}
 function renderAnnales(){
+  if(!ANNALES.length)return annImportCard();
   if(annSel){
     const se=ANNALES.find(x=>x.id===annSel);
     if(annQ!==null){return annQView(se)}
@@ -888,7 +908,7 @@ function renderAnnales(){
     if(!/^\d/.test(y))h+=`<p class="hint" style="margin:0">Sujets non officiels, rédigés par Claude au format 2025 (DP1, DP2, SQI) à partir des thèmes qui reviennent dans les annales et des corrections de la Ronéo.</p>`;
     ANNALES.filter(x=>x.an===y).forEach(se=>{const c=annSessionCount(se);
       h+=`<button class="qc" data-annsess="${se.id}" style="text-align:left;width:100%"><div class="tt"><b>${se.n}</b><small>${se.date} · ${c.n} QROC${c.d?` · ${c.d} fait${c.d>1?'s':''}`:''}</small>${c.n?`<div class="bar"><i style="width:${Math.round(c.d/c.n*100)}%"></i></div>`:''}</div></button>`})});
-  return h+'</div>';
+  return h+`</div><p class="hint" style="margin:10px 0 0">🔒 Annales gardées seulement sur ce téléphone · <label style="position:relative;text-decoration:underline;cursor:pointer">remplacer le fichier${annInput}</label></p>${annErr?`<p class="hint" style="margin:0;color:#b4473f"><b>${esc(annErr)}</b></p>`:''}`;
 }
 document.addEventListener('input',e=>{const ta=e.target.closest&&e.target.closest('[data-annans]');if(ta){st.annans[ta.dataset.annans]=ta.value;save()}});
 function annFmtQ(x){const parts=x.split(/\s{2}(?=[a-e]\. )/);if(parts.length<3)return fmt(x);
