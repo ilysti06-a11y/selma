@@ -1,0 +1,283 @@
+// QCM d'urologie (fin) : HBP, rétention, transidentités, bourses, érection.
+var QCM = window.QCM || {}; window.QCM = QCM;
+
+QCM.hbp = [
+{q:"Physiopathologie de l'hypertrophie bénigne de la prostate (HBP) :", p:[
+["Elle se développe aux dépens de la zone de transition.",true,"Autour de l'urètre, d'où les symptômes obstructifs."],
+["Elle dépend des androgènes (dihydrotestostérone).",true,"D'où l'effet des inhibiteurs de la 5-alpha-réductase."],
+["Elle peut se transformer en cancer de la prostate.",false,"L'HBP n'évolue pas vers le cancer ; les deux peuvent coexister."],
+["Sa fréquence augmente avec l'âge.",true,"Elle est très fréquente après 60 ans."],
+["Le volume de la prostate est bien corrélé à l'intensité des symptômes.",false,"La corrélation est faible : une petite prostate peut être très gênante."],
+]},
+{q:"Symptômes du bas appareil urinaire (SBAU) liés à l'HBP :", p:[
+["Phase de remplissage : pollakiurie, nycturie, urgenturies.",true,"Symptômes irritatifs."],
+["Phase mictionnelle : dysurie, jet faible, retard au démarrage.",true,"Symptômes obstructifs."],
+["Phase post-mictionnelle : gouttes retardataires, sensation de vidange incomplète.",true,"Symptômes post-mictionnels."],
+["Le score IPSS évalue l'intensité des symptômes et la gêne.",true,"Questionnaire de référence, utile au suivi."],
+["Une hématurie est un symptôme habituel de l'HBP non compliquée.",false,"Une hématurie impose un bilan ; elle n'est pas un symptôme habituel."],
+]},
+{q:"Toucher rectal dans l'HBP :", p:[
+["Prostate augmentée de volume, lisse, régulière, souple et indolore.",true,"Aspect typique."],
+["Le sillon médian peut être effacé.",true,"Par l'augmentation de volume."],
+["Un nodule dur et irrégulier est typique de l'HBP.",false,"Il évoque un cancer : biopsies."],
+["Une prostate très douloureuse évoque une prostatite.",true,"Le TR doit alors être doux, sans massage."],
+["Le toucher rectal mesure le volume prostatique de façon précise.",false,"Il donne une estimation ; l'échographie mesure le volume."],
+]},
+{q:"Indications de la chirurgie dans l'HBP :", p:[
+["Rétention aiguë d'urine récidivante ou échec du sevrage de la sonde.",true,"Complication classique."],
+["Insuffisance rénale obstructive.",true,"Retentissement sur le haut appareil."],
+["Lithiase vésicale.",true,"Due à la stase."],
+["PSA élevé isolé.",false,"Un PSA élevé fait discuter la recherche d'un cancer, pas une chirurgie de l'HBP."],
+["Symptômes peu gênants avec un score IPSS faible.",false,"Abstention-surveillance ou traitement médical."],
+]},
+{q:"Traitement médical de l'HBP :", p:[
+["Les alpha-bloquants (tamsulosine, alfuzosine, silodosine) relâchent le col vésical et la prostate.",true,"Effet rapide sur les symptômes."],
+["Les alpha-bloquants peuvent donner une hypotension orthostatique et des troubles de l'éjaculation.",true,"Éjaculation rétrograde ou anéjaculation."],
+["Les inhibiteurs de la 5-alpha-réductase (finastéride, dutastéride) réduisent le volume prostatique.",true,"D'environ 20 à 30 %."],
+["Les inhibiteurs de la 5-alpha-réductase augmentent le PSA.",false,"Ils divisent le PSA par 2 environ : il faut en tenir compte pour l'interpréter."],
+["Les inhibiteurs de la 5-alpha-réductase agissent en quelques jours.",false,"Leur effet demande plusieurs mois (environ 6)."],
+]},
+{q:"Chirurgie de l'HBP :", p:[
+["La résection transurétrale de prostate (RTUP) est une technique de référence pour les prostates de volume modéré.",true,"Par voie endoscopique."],
+["L'adénomectomie par voie haute est réservée aux gros volumes.",true,"Ou l'énucléation au laser."],
+["L'éjaculation est habituellement inchangée après une RTUP.",false,"L'éjaculation rétrograde est une séquelle fréquente : à expliquer avant l'intervention."],
+["La chirurgie de l'HBP retire toute la prostate.",false,"On retire l'adénome (zone de transition) ; la zone périphérique reste, le suivi du risque de cancer aussi."],
+["Une incontinence définitive survient chez plus d'un tiers des patients.",false,"Elle est rare après chirurgie de l'HBP."],
+]},
+{q:"HBP : abstention, conseils et médicaments à éviter :", p:[
+["Une abstention-surveillance est possible si les symptômes sont peu gênants et sans complication.",true,"Avec réévaluation régulière."],
+["Limiter les boissons le soir et éviter l'excès de café et d'alcool aide à réduire les symptômes.",true,"Règles hygiéno-diététiques."],
+["Les anticholinergiques et les décongestionnants alpha-mimétiques peuvent décompenser une HBP.",true,"Risque de rétention aiguë."],
+["Une HBP non compliquée impose toujours une chirurgie.",false,"La chirurgie est réservée aux complications ou à l'échec du traitement médical."],
+["Le tadalafil peut être utilisé dans les SBAU liés à l'HBP.",true,"Inhibiteur de la PDE5 à faible dose quotidienne."],
+]},
+{q:"Complications de l'HBP :", p:[
+["Rétention aiguë d'urine.",true,"Complication la plus fréquente."],
+["Infections urinaires, prostatite.",true,"Favorisées par le résidu."],
+["Diverticules vésicaux.",true,"Liés aux efforts de poussée contre l'obstacle."],
+["Cancer de la prostate.",false,"L'HBP n'est pas une lésion précancéreuse."],
+["Hématurie, par rupture de varices prostatiques.",true,"Possible, mais il faut toujours éliminer une autre cause."],
+]},
+];
+
+QCM.rau = [
+{q:"Rétention aiguë d'urine (RAU) : diagnostic :", p:[
+["C'est l'impossibilité totale d'uriner malgré un besoin.",true,"Définition."],
+["Elle donne une douleur hypogastrique intense et une agitation.",true,"Tableau bruyant."],
+["Le globe vésical est une matité hypogastrique convexe vers le haut.",true,"Signe clinique clé."],
+["Une anurie est une rétention aiguë d'urine.",false,"Dans l'anurie, les reins ne produisent pas d'urine : la vessie est vide."],
+["Une échographie (ou un bladder scan) confirme la rétention en cas de doute.",true,"Utile chez l'obèse ou si l'examen est difficile."],
+]},
+{q:"Causes de rétention aiguë d'urine :", p:[
+["L'HBP est la cause la plus fréquente chez l'homme âgé.",true,"Première cause."],
+["Les anticholinergiques et les morphiniques peuvent la provoquer.",true,"Causes iatrogènes à rechercher."],
+["Un fécalome peut la provoquer, surtout chez le sujet âgé.",true,"Toujours faire un toucher rectal."],
+["Une prostatite aiguë peut la provoquer.",true,"Œdème prostatique."],
+["Les alpha-bloquants en sont une cause fréquente.",false,"Ils facilitent la miction ; on les utilise pour aider au sevrage de la sonde."],
+]},
+{q:"Drainage d'une rétention aiguë d'urine :", p:[
+["C'est une urgence : on draine la vessie sans attendre.",true,"Pour soulager et protéger le haut appareil."],
+["On peut drainer par sondage urétral ou par cathéter sus-pubien (KTSP).",true,"Deux méthodes, avec des contre-indications différentes."],
+["Le sondage urétral est contre-indiqué chez la femme.",false,"Il est possible chez la femme ; la RAU y est rare et doit faire chercher une cause."],
+["Le cathéter sus-pubien est contre-indiqué en cas de prostatite aiguë.",false,"C'est le sondage urétral qui est contre-indiqué ; on pose alors un cathéter sus-pubien."],
+["On attend l'avis urologique du lendemain avant de drainer.",false,"Le drainage se fait en urgence."],
+]},
+{q:"Contre-indications du cathéter sus-pubien (KTSP) :", p:[
+["Troubles de l'hémostase ou traitement anticoagulant (contre-indication relative).",true,"Risque d'hématome de la paroi ou d'hématurie."],
+["Absence de globe vésical palpable ou visible à l'échographie.",true,"Risque de blesser le tube digestif."],
+["Tumeur de vessie connue ou hématurie.",true,"Risque d'essaimage tumoral ; caillots qui bouchent le cathéter."],
+["Prostatite aiguë.",false,"C'est au contraire une indication du KTSP (le sondage urétral est contre-indiqué)."],
+["Rétrécissement de l'urètre.",false,"C'est une contre-indication du sondage urétral, donc une indication du KTSP."],
+]},
+{q:"Après le drainage d'une rétention :", p:[
+["Un syndrome de levée d'obstacle peut donner une polyurie importante.",true,"Surtout si la rétention était ancienne avec insuffisance rénale."],
+["On surveille diurèse, poids et ionogramme, et on compense les pertes.",true,"Risque de déshydratation et de troubles ioniques."],
+["Une hématurie « a vacuo » est possible.",true,"Par décompression brutale de la vessie."],
+["Une polyurie après drainage est toujours sans conséquence.",false,"Elle peut entraîner une déshydratation et des troubles ioniques."],
+["Une insuffisance rénale aiguë obstructive peut être associée.",true,"Doser la créatininémie."],
+]},
+{q:"Contre-indications du sondage urétral :", p:[
+["Traitement anticoagulant.",false,"Il gêne plutôt le cathéter sus-pubien. La prostatite aiguë, elle, contre-indique le sondage urétral."],
+["Traumatisme de l'urètre (urétrorragie, fracture du bassin).",true,"Risque d'aggraver une rupture urétrale."],
+["Diabète.",false,"Ce n'est pas une contre-indication. Une sténose de l'urètre connue en est une (risque de fausse route)."],
+["Hypertrophie bénigne de la prostate.",false,"Ce n'est pas une contre-indication ; c'est la cause la plus fréquente de RAU."],
+["Âge supérieur à 80 ans.",false,"L'âge n'est pas une contre-indication."],
+]},
+{q:"Prise en charge après une première rétention aiguë d'urine :", p:[
+["On traite la cause (par exemple alpha-bloquant si HBP).",true,"Traitement étiologique."],
+["Les alpha-bloquants sont contre-indiqués avant l'ablation de la sonde.",false,"Au contraire, un alpha-bloquant augmente les chances de reprise des mictions après l'ablation."],
+["On recherche et on arrête un médicament favorisant.",true,"Anticholinergiques, morphiniques…"],
+["La sonde doit rester à vie après une première rétention.",false,"On tente une ablation de sonde après quelques jours."],
+["Un ECBU n'a aucun intérêt.",false,"Il est utile : une infection peut être cause ou conséquence."],
+]},
+{q:"Rétention aiguë d'urine chez la femme :", p:[
+["Elle est rare et doit faire chercher une cause neurologique.",true,"Par exemple sclérose en plaques, atteinte de la queue de cheval."],
+["Une masse pelvienne compressive peut la provoquer (fibrome, prolapsus important).",true,"Compression ou coudure de l'urètre."],
+["Une cause médicamenteuse est possible.",true,"Comme chez l'homme."],
+["L'HBP en est la cause habituelle.",false,"L'HBP n'existe que chez l'homme."],
+["Un fécalome est une cause possible chez la femme âgée.",true,"Toujours y penser."],
+]},
+];
+
+QCM.trans = [
+{q:"Vocabulaire de la transidentité :", p:[
+["L'identité de genre est le genre auquel une personne s'identifie.",true,"Elle peut différer du sexe assigné à la naissance."],
+["L'orientation sexuelle et l'identité de genre sont deux notions distinctes.",true,"L'une concerne l'attirance, l'autre le genre ressenti."],
+["Une personne cisgenre a une identité de genre qui correspond au sexe assigné à la naissance.",true,"Définition."],
+["Une personne non binaire ne se reconnaît pas exclusivement dans le genre masculin ou féminin.",true,"Définition."],
+["Mégenrer une personne (employer un genre qui n'est pas le sien) nuit à la relation de soin.",true,"Cela peut éloigner la personne des soins."],
+]},
+{q:"Transidentité et santé :", p:[
+["Dans la CIM-11, on parle d'« incongruence de genre », dans le chapitre de la santé sexuelle.",true,"Elle n'est plus classée comme trouble mental."],
+["La CIM-11 classe la transidentité parmi les troubles mentaux.",false,"Elle en a été retirée."],
+["En France, changer la mention du sexe à l'état civil n'exige plus de traitement médical ni de stérilisation.",true,"Depuis la loi de 2016."],
+["Utiliser le prénom et les pronoms choisis fait partie d'une bonne pratique de soin.",true,"Cela améliore la relation et l'accès aux soins."],
+["Tout parcours de transition comporte obligatoirement une chirurgie.",false,"Les parcours sont individuels : social, hormonal, chirurgical ou non."],
+]},
+{q:"Hormonothérapie masculinisante :", p:[
+["Elle repose sur la testostérone.",true,"Injectable ou en gel."],
+["Elle peut entraîner une polyglobulie : on surveille l'hématocrite.",true,"Effet indésirable classique."],
+["La voix grave revient à son état antérieur à l'arrêt du traitement.",false,"La mue de la voix est irréversible."],
+["Les règles persistent habituellement sous testostérone.",false,"Une aménorrhée est habituelle (effet attendu)."],
+["Elle constitue une contraception fiable.",false,"Une grossesse reste possible en cas de rapports pouvant féconder : la contraception doit être discutée."],
+]},
+{q:"Hormonothérapie féminisante :", p:[
+["Elle associe des œstrogènes (estradiol) et souvent un anti-androgène.",true,"Schéma habituel."],
+["Les œstrogènes exposent à un risque thrombo-embolique veineux.",true,"Facteur de risque à surveiller (tabac, âge)."],
+["L'acétate de cyprotérone expose à un risque de méningiome.",true,"Alerte de l'ANSM : surveillance, dose minimale."],
+["L'éthinylestradiol est l'œstrogène préféré.",false,"On lui préfère l'estradiol, moins thrombogène."],
+["Le développement mammaire est un effet attendu.",true,"Effet recherché."],
+]},
+{q:"Fertilité et dépistages chez les personnes trans :", p:[
+["Une préservation de la fertilité doit être proposée avant un traitement hormonal ou chirurgical.",true,"Conservation de gamètes."],
+["Après une vaginoplastie, la prostate est conservée.",true,"Le dépistage prostatique reste pertinent selon l'âge."],
+["Un homme trans qui a un col de l'utérus relève du dépistage du cancer du col.",true,"Le dépistage suit les organes présents."],
+["Après une transition, plus aucun dépistage n'est nécessaire.",false,"On dépiste selon les organes présents."],
+["Les chirurgies génitales sont réversibles.",false,"Elles sont définitives, d'où l'information préalable."],
+]},
+{q:"Chirurgies de transition :", p:[
+["La vaginoplastie fait partie des chirurgies de transition féminisante.",true,"Souvent réalisée par des urologues ou des chirurgiens plasticiens."],
+["La mastectomie (torsoplastie) fait partie des chirurgies de transition masculinisante.",true,"Chirurgie fréquente."],
+["La phalloplastie et la métoïdioplastie sont des chirurgies de transition masculinisante.",true,"Deux techniques différentes."],
+["Le retrait des gonades (orchidectomie, ovariectomie) entraîne une stérilité définitive.",true,"D'où l'importance de la préservation de la fertilité avant."],
+["La vaginoplastie conserve les testicules.",false,"Elle comporte une orchidectomie."],
+]},
+];
+
+QCM.gs = [
+{q:"Torsion du cordon spermatique : clinique :", p:[
+["Douleur scrotale brutale et intense.",true,"Souvent la nuit ou au réveil, parfois après un effort."],
+["Testicule ascensionné et horizontalisé.",true,"Signes d'examen classiques."],
+["Le soulagement de la douleur quand on soulève le testicule est typique de la torsion.",false,"Ce soulagement (signe de Prehn) oriente plutôt vers une orchi-épididymite ; dans la torsion, le réflexe crémastérien est aboli."],
+["Fièvre élevée et signes urinaires au premier plan.",false,"Ce tableau évoque une orchi-épididymite ; la torsion est en général apyrétique au début."],
+["Pic de fréquence chez l'adolescent (et le nouveau-né).",true,"Deux pics classiques."],
+]},
+{q:"Torsion du cordon spermatique : prise en charge :", p:[
+["C'est une urgence chirurgicale : exploration scrotale sans délai.",true,"Le diagnostic est clinique."],
+["L'échographie-Doppler ne doit pas retarder la chirurgie.",true,"Un Doppler normal n'élimine pas la torsion."],
+["Au-delà de 6 heures, le risque de nécrose du testicule augmente nettement.",true,"La viabilité dépend du délai."],
+["On fixe aussi le testicule controlatéral (orchidopexie bilatérale).",true,"Le risque de torsion de l'autre côté est élevé."],
+["On peut attendre 24 heures sous antalgiques pour voir l'évolution.",false,"Chaque heure compte."],
+]},
+{q:"Orchi-épididymite :", p:[
+["Installation plus progressive, avec fièvre et signes urinaires.",true,"Contexte infectieux."],
+["Chez l'homme jeune (< 35 ans), on pense aux IST : Chlamydia trachomatis, gonocoque.",true,"Dépistage des IST et traitement du ou des partenaires."],
+["Chez l'homme de plus de 35 ans, Chlamydia est la cause la plus fréquente.",false,"Après 35 ans, on pense plutôt aux entérobactéries (E. coli), souvent avec une infection urinaire ou un obstacle."],
+["Elle impose une chirurgie en urgence.",false,"Le traitement est antibiotique ; la chirurgie s'impose seulement en cas de doute avec une torsion ou d'abcès."],
+["Le traitement est uniquement antalgique.",false,"Il faut une antibiothérapie adaptée au germe suspecté."],
+]},
+{q:"Hydrocèle :", p:[
+["C'est un épanchement liquidien dans la vaginale.",true,"Autour du testicule."],
+["La transillumination est positive.",true,"Signe clé."],
+["Chez le nourrisson, elle est souvent communicante (canal péritonéo-vaginal perméable).",true,"Elle varie de volume dans la journée."],
+["Chez l'adulte, une hydrocèle récente peut être secondaire (tumeur, infection) : on fait une échographie.",true,"Pour voir le testicule derrière l'épanchement."],
+["Elle est douloureuse et fébrile.",false,"L'hydrocèle simple est indolore et apyrétique."],
+]},
+{q:"Varicocèle :", p:[
+["C'est une dilatation des veines du plexus pampiniforme.",true,"« Sac de vers » au-dessus du testicule."],
+["Elle est le plus souvent gauche.",true,"Pour des raisons anatomiques."],
+["Elle augmente debout et à la manœuvre de Valsalva.",true,"Elle diminue en position couchée."],
+["Une varicocèle droite isolée ou gauche récente doit faire chercher une tumeur rétropéritonéale ou rénale.",true,"Compression ou thrombus veineux."],
+["Elle n'a aucun lien avec la fertilité.",false,"Elle peut altérer la spermatogenèse."],
+]},
+{q:"Anatomie vasculaire et lymphatique du testicule :", p:[
+["La veine spermatique gauche se jette dans la veine rénale gauche, à angle droit.",true,"D'où la fréquence de la varicocèle gauche."],
+["La veine spermatique droite se jette directement dans la veine cave inférieure.",true,"Abouchement oblique."],
+["La veine spermatique gauche se jette dans la veine cave inférieure.",false,"Elle se jette dans la veine rénale gauche."],
+["L'artère testiculaire naît de l'artère iliaque interne.",false,"Elle naît de l'aorte abdominale, sous les artères rénales."],
+["Le drainage lymphatique du testicule est lombo-aortique.",true,"Comme pour les tumeurs du testicule."],
+]},
+{q:"Grosse bourse aiguë : diagnostics :", p:[
+["Torsion d'hydatide : douleur plus modérée, parfois un « point bleu » visible.",true,"Appendice testiculaire tordu."],
+["Une hernie inguino-scrotale étranglée peut donner une grosse bourse douloureuse.",true,"Urgence chirurgicale digestive."],
+["La gangrène de Fournier est une fasciite nécrosante du périnée : urgence vitale.",true,"Antibiotiques et chirurgie en urgence."],
+["Toute grosse bourse aiguë de l'enfant est une torsion jusqu'à preuve du contraire.",true,"Règle de prudence."],
+["L'orchite ourlienne survient surtout avant la puberté.",false,"Elle touche surtout l'adolescent et l'adulte jeune (après la puberté)."],
+]},
+{q:"Cryptorchidie :", p:[
+["C'est un testicule absent de la bourse et non abaissable.",true,"À distinguer du testicule rétractile (oscillant)."],
+["Elle augmente le risque d'infertilité et de cancer du testicule.",true,"Même après abaissement."],
+["Un abaissement chirurgical (orchidopexie) est recommandé tôt, avant 1 à 2 ans.",true,"Pour préserver la spermatogenèse."],
+["Un testicule oscillant (rétractile) nécessite une chirurgie.",false,"Il descend dans la bourse et y reste : simple surveillance."],
+["Elle est plus fréquente chez le prématuré.",true,"La descente testiculaire se termine en fin de grossesse."],
+]},
+];
+
+QCM.erec = [
+{q:"Dysfonction érectile (DE) : définition et terrain :", p:[
+["C'est l'incapacité persistante (au moins 3 mois) à obtenir ou maintenir une érection suffisante.",true,"Définition."],
+["Elle est un marqueur de risque cardiovasculaire.",true,"Les artères péniennes, de petit calibre, sont touchées tôt par l'athérome."],
+["Elle peut précéder de quelques années une maladie coronarienne.",true,"D'où le bilan cardiovasculaire."],
+["Elle est exceptionnelle après 60 ans.",false,"Sa fréquence augmente avec l'âge."],
+["Le questionnaire IIEF-5 évalue sa sévérité.",true,"Outil simple de consultation."],
+]},
+{q:"Physiologie de l'érection :", p:[
+["L'érection dépend du système parasympathique (nerfs érecteurs, S2–S4).",true,"Nerfs caverneux."],
+["Le monoxyde d'azote (NO) active la guanylate cyclase et augmente le GMPc.",true,"Médiateur clé."],
+["Le GMPc relâche les fibres musculaires lisses des corps caverneux.",true,"Les espaces caverneux se remplissent de sang."],
+["La phosphodiestérase de type 5 (PDE5) dégrade le GMPc.",true,"Cible des inhibiteurs de la PDE5."],
+["L'éjaculation dépend surtout du parasympathique.",false,"L'émission dépend du sympathique (« Point and Shoot » : Parasympathique pour l'érection, Sympathique pour l'éjaculation)."],
+]},
+{q:"Causes de dysfonction érectile :", p:[
+["Les causes vasculaires (athérome) sont les plus fréquentes des causes organiques.",true,"Facteurs de risque cardiovasculaire."],
+["Le diabète est une cause fréquente (vasculaire et neurologique).",true,"Microangiopathie et neuropathie."],
+["Certains médicaments : bêtabloquants, diurétiques thiazidiques, antidépresseurs, anti-androgènes.",true,"Causes iatrogènes à rechercher."],
+["Des érections nocturnes et matinales conservées orientent vers une cause organique.",false,"Elles orientent vers une cause psychogène."],
+["Une prostatectomie totale peut léser les bandelettes neurovasculaires.",true,"Cause neurologique iatrogène."],
+]},
+{q:"Bilan d'une dysfonction érectile :", p:[
+["Glycémie à jeun (ou HbA1c) et bilan lipidique.",true,"Recherche de facteurs de risque cardiovasculaire."],
+["Testostéronémie totale le matin, surtout en cas de baisse de la libido.",true,"Recherche d'un hypogonadisme."],
+["Un examen clinique (organes génitaux, pouls, pression artérielle) fait partie du bilan.",true,"Il cherche une anomalie locale, un hypogonadisme, une artériopathie."],
+["La recherche des facteurs de risque cardiovasculaire fait partie du bilan.",true,"Tabac, HTA, diabète, dyslipidémie, sédentarité."],
+["Une évaluation cardiaque est utile avant la reprise de l'activité sexuelle chez un patient cardiaque.",true,"L'activité sexuelle est un effort physique."],
+]},
+{q:"Inhibiteurs de la PDE5 :", p:[
+["Sildénafil, tadalafil, vardénafil, avanafil.",true,"Molécules disponibles."],
+["Une stimulation sexuelle est nécessaire pour qu'ils agissent.",true,"Ils amplifient la voie NO–GMPc, sans la déclencher."],
+["Contre-indication absolue : les dérivés nitrés (risque d'hypotension sévère).",true,"Y compris les donneurs de NO et les poppers."],
+["Ils déclenchent une érection spontanée sans stimulation.",false,"Ils ne déclenchent rien sans stimulation."],
+["Effets indésirables : céphalées, bouffées vasomotrices, congestion nasale.",true,"Liés à la vasodilatation."],
+]},
+{q:"Traitements de 2e intention de la dysfonction érectile :", p:[
+["Injections intracaverneuses de prostaglandine E1 (alprostadil).",true,"Efficaces même en cas de cause neurologique."],
+["Les injections intracaverneuses exposent au priapisme.",true,"Le patient doit savoir consulter si l'érection dure plus de 4 h."],
+["Le vacuum (érecteur à dépression) est une option.",true,"Méthode mécanique."],
+["Les implants péniens sont le traitement de 1re intention.",false,"Ils sont réservés aux échecs des autres traitements."],
+["Les inhibiteurs de la PDE5 sont inefficaces chez le diabétique.",false,"Ils restent le traitement de 1re intention, avec une efficacité parfois moindre."],
+]},
+{q:"Priapisme :", p:[
+["C'est une érection prolongée et douloureuse, sans désir, de plus de 4 heures.",true,"Définition."],
+["Le priapisme ischémique (à bas débit) est le plus fréquent.",true,"C'est une urgence."],
+["La drépanocytose est une cause classique.",true,"Surtout chez l'enfant et l'adulte jeune."],
+["Le priapisme ischémique peut attendre 48 heures sans risque.",false,"Risque de fibrose des corps caverneux et de dysfonction érectile définitive."],
+["Le traitement comporte une ponction-aspiration des corps caverneux, avec injection d'alpha-agoniste si besoin.",true,"En urgence."],
+]},
+{q:"Autres troubles et mesures générales :", p:[
+["La maladie de La Peyronie associe une plaque fibreuse de l'albuginée et une courbure de la verge.",true,"Parfois douloureuse au début."],
+["Un hypogonadisme peut entraîner une baisse de la libido et une dysfonction érectile.",true,"Testostérone basse."],
+["Une testostérone basse se contrôle par un 2e dosage le matin.",true,"Le taux varie dans la journée."],
+["Une dysfonction érectile psychogène a typiquement un début progressif sur des années.",false,"Début plutôt brutal, situationnel, avec érections nocturnes conservées."],
+["L'arrêt du tabac et l'activité physique peuvent améliorer la fonction érectile.",true,"Mesures hygiéno-diététiques utiles."],
+]},
+];

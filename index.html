@@ -311,6 +311,10 @@ button.back:only-child{align-self:flex-start}
 .qc .go button{font-size:12px;font-weight:800;padding:7px 11px;border-radius:12px;background:var(--deep);color:#fff}
 .qc .go button.alt{background:var(--soft);color:var(--deep)}
 .qc.na{opacity:.55}
+.seg.qmat{margin-top:-2px}
+.seg.qmat button{display:flex;align-items:center;justify-content:center;gap:6px;padding:8px 4px;font-size:12.5px}
+.seg.qmat i{width:8px;height:8px;border-radius:50%;flex:none;box-shadow:0 0 0 1.5px rgba(255,255,255,.7)}
+.qauj{display:inline-block;margin-top:4px;font-size:10.5px;font-weight:800;letter-spacing:.02em;color:var(--deep);background:var(--soft);border-radius:8px;padding:2px 7px}
 .ancbig{background:linear-gradient(135deg,#fff3c9,#ffe1ec);border:1px solid #f6cfa0;border-radius:22px;padding:20px 16px;text-align:center;display:flex;flex-direction:column;gap:6px;align-items:center}
 .ancbig .n{font-family:var(--display);font-size:54px;line-height:1;color:var(--deep)}
 .ancbig p{margin:0;font-weight:700;color:#8a5a6c;font-size:13.5px;line-height:1.45}
@@ -428,6 +432,8 @@ button.back:only-child{align-self:flex-start}
 <script src="derm/dinfl.js"></script>
 <script src="derm/dcica.js"></script>
 <script src="derm/dbrul.js"></script>
+<script src="qcm/uro1.js"></script><script src="qcm/uro2.js"></script><script src="qcm/uro3.js"></script>
+<script src="qcm/neph1.js"></script><script src="qcm/neph2.js"></script><script src="qcm/neph3.js"></script>
 <script>
 /* ---------- État ---------- */
 const KEY='selma.v1';
@@ -649,10 +655,15 @@ function renderFlash(){
     burst(document.querySelector('[data-card]'),'#f4bf3f')}}
 }
 
-/* ---------- Dermato : QCM + ancrages ---------- */
+/* ---------- QCM (uro, néphro, dermato) + ancrages ---------- */
 st.qcm=st.qcm||{}; st.srs=st.srs||{};
-const DCH=()=>Object.keys(CHAP).filter(c=>CHAP[c].s==='derm'&&!CHAP[c].fin);
-const dqs=c=>(window.DERM&&DERM[c]&&DERM[c].qcm)||[];
+// Uro et néphro : qcm/*.js (window.QCM), un QCM par item du planning. Dermato : derm/*.js (window.DERM).
+if(!SUBJ[st.qMat])st.qMat='uro';
+const QCH=m=>Object.keys(CHAP).filter(c=>CHAP[c].s===m&&!CHAP[c].fin);
+const DCH=()=>QCH(st.qMat);
+const dqs=c=>(window.DERM&&DERM[c]&&DERM[c].qcm)||(window.QCM&&QCM[c])||[];
+const qShuffled=c=>CHAP[c]&&CHAP[c].s!=='derm'; // propositions mélangées à chaque affichage (uro, néphro)
+function qPerm(n){const o=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]]}return o}
 const qid=(c,i)=>`q:${c}:${i}`;
 const qScore=e=>e===0?1:e===1?.5:e===2?.2:0;
 const fmtPts=n=>String(n).replace('.',',');
@@ -672,19 +683,23 @@ function qOrder(c,wrongOnly){
 }
 function renderQcm(){
   const due=srsDue().length;
-  let h=`<header class="hd"><div><small>Revêtement cutané</small><h1>${qTab==='anc'?'Ancrages':qTab==='ann'?'Annales':'QCM'}</h1></div><span class="pill">${qTab==='anc'?due+' à revoir':DCH().reduce((a,c)=>a+dqs(c).length,0)+' questions'}</span></header>`;
+  const sub=qTab==='ann'?SUBJ.derm.n:qTab==='anc'?'Toutes les matières':qs&&qs.c?SUBJ[CHAP[qs.c].s].n:SUBJ[st.qMat].n;
+  let h=`<header class="hd"><div><small>${sub}</small><h1>${qTab==='anc'?'Ancrages':qTab==='ann'?'Annales':'QCM'}</h1></div><span class="pill">${qTab==='anc'?due+' à revoir':qTab==='ann'?'dermato':DCH().reduce((a,c)=>a+dqs(c).length,0)+' questions'}</span></header>`;
   if(qs){$('v-qcm').innerHTML=h+qSession();return}
   h+=`<div class="seg"><button class="${qTab==='qcm'?'on':''}" data-qtab="qcm">QCM par chapitre</button><button class="${qTab==='anc'?'on':''}" data-qtab="anc">Ancrages${due?` (${due})`:''}</button><button class="${qTab==='ann'?'on':''}" data-qtab="ann">Annales</button></div>`;
   if(qTab==='ann'){$('v-qcm').innerHTML=h+renderAnnales();return}
   if(qTab==='qcm'){
+    const m=st.qMat,derm=m==='derm',auj=new Set(tasksOf(todayKey()).map(t=>t.c));
+    h+=`<div class="seg qmat">${['uro','neph','derm'].map(k=>`<button class="${m===k?'on':''}" data-qmat="${k}"><i style="background:var(--${k})"></i>${k==='derm'?'Dermato':SUBJ[k].n}</button>`).join('')}</div>`;
     h+=ficheCard();
-    h+=`<p class="hint" style="margin:0">Coche les propositions <b>vraies</b>. Barème : 0 erreur = 1 pt · 1 erreur = 0,5 · 2 erreurs = 0,2 · plus = 0. La correction cite ton cours.</p><div class="qhome">`;
+    h+=`<p class="hint" style="margin:0">Coche les propositions <b>vraies</b>${derm?'':' (de 1 à 5 par question)'}. Barème : 0 erreur = 1 pt · 1 erreur = 0,5 · 2 erreurs = 0,2 · plus = 0. ${derm?'La correction cite ton cours.':`La correction explique chaque proposition. Niveau 3e année, d'après le collège ${m==='uro'?'d\'urologie (5e éd.)':'de néphrologie (11e éd.)'} ; les propositions changent d'ordre à chaque fois.`}</p><div class="qhome">`;
     h+=DCH().map(c=>{const n=dqs(c).length,ids=[...Array(n).keys()].map(i=>qid(c,i)),done=ids.filter(id=>st.qcm[id]).length,pts=ids.reduce((a,id)=>a+(st.qcm[id]?st.qcm[id].s:0),0),wr=ids.filter(id=>st.qcm[id]&&st.qcm[id].s<1).length;
-      return `<div class="qc${n?'':' na'}"><div class="tt"><b>${CHAP[c].n}</b><small>${n?`${done}/${n} faites${done?` · moyenne ${fmtPts(Math.round(pts/done*100)/100)} / 1`:''}`:'Cours pas encore dans le dossier'}</small>${n?`<div class="bar"><i style="width:${Math.round(done/n*100)}%"></i></div>`:''}</div>
+      const info=[derm?'':CHAP[c].p,n?`${done}/${n} faites${done?` · moyenne ${fmtPts(Math.round(pts/done*100)/100)} / 1`:''}`:'Cours pas encore dans le dossier'].filter(Boolean).join(' · ');
+      return `<div class="qc${n?'':' na'}"><div class="tt"><b>${CHAP[c].n}</b>${auj.has(c)?'<span class="qauj">Au programme aujourd\'hui</span>':''}<small>${info}</small>${n?`<div class="bar"><i style="width:${Math.round(done/n*100)}%"></i></div>`:''}</div>
       ${n?`<div class="go"><button data-qstart="${c}">${done?'Continuer':'Commencer'}</button>${wr?`<button class="alt" data-qstart="${c}|w">Ratées (${wr})</button>`:''}</div>`:''}</div>`}).join('')+`</div>`;
   }else{
     const tot=Object.keys(st.srs).filter(srsItem).length,tm=Object.keys(st.srs).filter(id=>st.srs[id].due===addDays(todayKey(),1)&&srsItem(id)).length;
-    h+=`<div class="ancbig"><div class="n">${due}</div><p>${due?`élément${due>1?'s':''} à ancrer aujourd'hui<br>(flashcards et QCM mélangés)`:tot?'Rien à revoir aujourd\'hui, bravo !':'Fais des flashcards ou des QCM de dermato : ils reviendront ici au bon moment.'}</p>${due?'<button class="btn" data-anc>Lancer les ancrages</button>':''}</div>
+    h+=`<div class="ancbig"><div class="n">${due}</div><p>${due?`élément${due>1?'s':''} à ancrer aujourd'hui<br>(flashcards et QCM mélangés)`:tot?'Rien à revoir aujourd\'hui, bravo !':'Fais des flashcards ou des QCM : ils reviendront ici au bon moment.'}</p>${due?'<button class="btn" data-anc>Lancer les ancrages</button>':''}</div>
     <p class="hint" style="margin:0">${tot} élément${tot>1?'s':''} suivi${tot>1?'s':''} · ${tm} demain. Réussi : revient dans 2, 4, 7, 14 puis 30 jours. Raté : revient demain.</p>`;
   }
   $('v-qcm').innerHTML=h;
@@ -699,8 +714,9 @@ function qSession(){
   }
   const q=it.q,corr=qs.phase==='corr';
   const errs=q.p.reduce((a,p,k)=>a+((!!qs.sel[k])!==p[1]?1:0),0),sc=qScore(errs);
+  if(!qs.perm||qs.perm.id!==id||qs.perm.o.length!==q.p.length)qs.perm={id,o:qShuffled(it.c)?qPerm(q.p.length):[...q.p.keys()]};
   let h=top+`<div class="qq"><div class="qm">${CHAP[it.c].n}</div><div class="qt">${fmt(q.q)}</div><div class="qhint">${corr?'Correction':'Coche les propositions vraies'}</div>`;
-  h+=q.p.map((p,k)=>{
+  h+=qs.perm.o.map(k=>{const p=q.p[k];
     const sel=!!qs.sel[k];
     if(!corr)return `<button class="qp${sel?' sel':''}" data-qp="${k}"><span class="bx">✓</span><span class="tx">${fmt(p[0])}</span></button>`;
     const right=sel===p[1];
@@ -721,7 +737,8 @@ document.addEventListener('click',e=>{
   const t=e.target.closest.bind(e.target);
   const qt=t('[data-qtab]');if(qt){qTab=qt.dataset.qtab;renderQcm();return}
   const st0=t('[data-qstart]');
-  if(st0){const [c,w]=st0.dataset.qstart.split('|');const l=qOrder(c,!!w);if(!l.length)return;qs={mode:'chap',list:l,i:0,sel:[],phase:'ask',res:[]};renderQcm();window.scrollTo(0,0);return}
+  if(st0){const [c,w]=st0.dataset.qstart.split('|');const l=qOrder(c,!!w);if(!l.length)return;qs={mode:'chap',c,list:l,i:0,sel:[],phase:'ask',res:[]};renderQcm();window.scrollTo(0,0);return}
+  const qm=t('[data-qmat]');if(qm){st.qMat=qm.dataset.qmat;save();renderQcm();return}
   if(t('[data-anc]')){const l=srsDue().sort(()=>Math.random()-.5).slice(0,25);if(!l.length)return;qTab='anc';qs={mode:'anc',list:l,i:0,sel:[],phase:'ask',res:[]};renderQcm();window.scrollTo(0,0);return}
   if(t('[data-qquit]')){qs=null;renderQcm();badge();return}
   const qp=t('[data-qp]');if(qp&&qs){const k=+qp.dataset.qp;qs.sel[k]=!qs.sel[k];renderQcm();return}
@@ -732,7 +749,7 @@ document.addEventListener('click',e=>{
   if(t('[data-qnext]')&&qs){qs.i++;qs.sel=[];qs.phase='ask';renderQcm();window.scrollTo(0,0);return}
   const ar=t('[data-arate]');
   if(ar&&qs){const id=qs.list[qs.i],v=+ar.dataset.arate;srsSet(id,v===2);save();qs.res.push({id,s:v===2?1:0,errs:v===2?0:1});if(v===2){buzz();burst(ar,'#f4bf3f')}qs.i++;qs.sel=[];qs.phase='ask';renderQcm();window.scrollTo(0,0);return}
-  if(t('[data-qredo]')&&qs){const l=qs.res.filter(x=>x.s<1).map(x=>x.id);qs={mode:'chap',list:l,i:0,sel:[],phase:'ask',res:[]};renderQcm();window.scrollTo(0,0);return}
+  if(t('[data-qredo]')&&qs){const l=qs.res.filter(x=>x.s<1).map(x=>x.id);qs={mode:'chap',c:qs.c,list:l,i:0,sel:[],phase:'ask',res:[]};renderQcm();window.scrollTo(0,0);return}
 });
 
 
@@ -745,7 +762,7 @@ function ficheData(day){
   (st.qlog[day]||[]).forEach(x=>{const it=srsItem(x.id);if(it&&it.t==='q')(by[x.id]=by[x.id]||[]).push(x)});
   // questions faites ce jour-là avant l'arrivée du journal : on connaît le score, pas les cases cochées
   Object.keys(st.qcm).forEach(id=>{const r=st.qcm[id],it=srsItem(id);if(r&&r.t===day&&!by[id]&&it&&it.t==='q')by[id]=[{id,sel:null,e:r.e}]});
-  const ids=Object.keys(by),order=DCH();
+  const ids=Object.keys(by),order=Object.keys(CHAP);
   const errs=ids.filter(id=>by[id].some(x=>x.e>0)).map(id=>{
     const at=by[id],first=at.find(x=>x.e>0),after=at.slice(at.indexOf(first)+1),it=srsItem(id);
     return {id,c:it.c,i:it.i,q:it.q,sel:first.sel,e:first.e,s:qScore(first.e),redo:after.length?after[after.length-1].e:null}});
@@ -795,7 +812,7 @@ async function fiche(day){
     const W=794,H=1123,GAP=12;
     const root=document.createElement('div');root.className='fx-root';document.body.appendChild(root);
     const pat=getComputedStyle(document.body).backgroundImage;
-    const head=`<div class="fx-hd"><div><small>Revêtement cutané · QCM</small><h1>Fiche du jour</h1><p>${fxDate(day)}</p></div><span class="fx-pill">${plur(d.errs.length,'question')} à revoir</span></div>
+    const head=`<div class="fx-hd"><div><small>${[...new Set(d.errs.map(x=>CHAP[x.c].s))].map(k=>SUBJ[k].n).join(' · ')} · QCM</small><h1>Fiche du jour</h1><p>${fxDate(day)}</p></div><span class="fx-pill">${plur(d.errs.length,'question')} à revoir</span></div>
       <div class="fx-in fx-intro"><div class="fx-sum"><div><b>${d.done}</b><span>question${d.done>1?'s':''} faite${d.done>1?'s':''}</span></div><div><b>${d.errs.length}</b><span>avec erreur${d.errs.length>1?'s':''}</span></div><div><b>${fmtPts(Math.round(d.avg*100)/100)}</b><span>moyenne sur 1</span></div></div>
       <p class="fx-leg">Seulement tes erreurs, avec la correction du cours &nbsp;·&nbsp; <span class="fx-box on">✓</span> cochée à tort &nbsp;·&nbsp; <span class="fx-box"></span> oubliée</p></div>`;
     // blocs : titre de chapitre + cartes

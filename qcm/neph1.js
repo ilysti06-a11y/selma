@@ -1,0 +1,298 @@
+// QCM de néphrologie, niveau 3e année (DFGSM3), écrits d'après le programme du collège de néphrologie (11e éd.).
+// Physiologie, créatininémie, acide-base, kaliémie, natrémie.
+var QCM = window.QCM || {}; window.QCM = QCM;
+
+QCM.physio = [
+{q:"Débit de filtration glomérulaire (DFG) :", p:[
+["Le DFG normal est d'environ 120 mL/min/1,73 m².",true,"Valeur de référence chez l'adulte jeune."],
+["Environ 18 L de filtrat sont produits par jour.",false,"Environ 180 L (120 mL/min × 1 440 min) ; plus de 99 % sont réabsorbés."],
+["La créatinine est filtrée librement et n'est pas réabsorbée.",true,"Elle est aussi un peu sécrétée par le tubule, ce qui surestime légèrement le DFG."],
+["La créatininémie ne dépend pas de la masse musculaire.",false,"Elle en dépend directement : un sujet maigre ou âgé a une créatinine basse."],
+["En pratique courante, on mesure le DFG par la clairance de l'inuline.",false,"C'est la méthode de référence, mais on l'estime en routine par des formules (CKD-EPI)."],
+]},
+{q:"Tube contourné proximal (TCP) :", p:[
+["Il réabsorbe environ 60 à 70 % du sodium et de l'eau filtrés.",true,"Réabsorption iso-osmotique."],
+["Il réabsorbe la quasi-totalité du glucose filtré, jusqu'à un seuil de glycémie d'environ 10 mmol/L.",true,"Au-delà, le transport est saturé : glycosurie."],
+["Il réabsorbe la majorité des bicarbonates filtrés.",true,"Environ 80 %."],
+["C'est le site d'action principal des diurétiques thiazidiques.",false,"Les thiazidiques agissent sur le tube contourné distal (cotransporteur NaCl)."],
+["Les gliflozines (iSGLT2) agissent sur le TCP.",true,"Elles bloquent le cotransporteur sodium-glucose SGLT2."],
+]},
+{q:"Anse de Henle :", p:[
+["La branche ascendante large est imperméable à l'eau.",true,"Elle dilue l'urine (« segment diluteur »)."],
+["Elle réabsorbe le NaCl par le cotransporteur Na-K-2Cl (NKCC2).",true,"Transporteur de la branche ascendante large."],
+["Le furosémide bloque NKCC2.",true,"Diurétique de l'anse."],
+["La branche descendante fine est imperméable à l'eau.",false,"Elle est perméable à l'eau, imperméable au sel : c'est l'inverse de la branche ascendante."],
+["L'anse crée le gradient cortico-papillaire (multiplication à contre-courant).",true,"Indispensable à la concentration des urines."],
+]},
+{q:"Tube distal et canal collecteur :", p:[
+["Le tube distal réabsorbe le sodium par le cotransporteur NaCl (NCC), cible des thiazidiques.",true,"Site d'action des thiazidiques."],
+["L'aldostérone stimule ENaC et la sécrétion de potassium dans le canal collecteur.",true,"Cellules principales."],
+["L'amiloride bloque ENaC.",true,"Diurétique épargneur de potassium."],
+["L'ADH diminue la perméabilité à l'eau du canal collecteur.",false,"Elle l'augmente (insertion d'aquaporines 2)."],
+["La spironolactone est un antagoniste des récepteurs de l'aldostérone.",true,"Épargneur de potassium."],
+]},
+{q:"ADH (hormone antidiurétique, vasopressine) :", p:[
+["Elle est synthétisée par l'hypothalamus et libérée par la posthypophyse.",true,"Noyaux supra-optiques et paraventriculaires."],
+["Elle agit sur le récepteur V2 et l'aquaporine 2 du canal collecteur.",true,"Réabsorption d'eau libre."],
+["Son principal stimulus est l'augmentation de l'osmolalité plasmatique.",true,"Détectée par des osmorécepteurs hypothalamiques."],
+["Une hypovolémie freine sa sécrétion.",false,"Une hypovolémie importante la stimule, même si l'osmolalité est basse."],
+["En l'absence d'ADH, les urines sont concentrées.",false,"Elles sont diluées et abondantes (diabète insipide)."],
+]},
+{q:"Système rénine-angiotensine-aldostérone (SRAA) :", p:[
+["La rénine est sécrétée par les cellules juxtaglomérulaires de l'artériole afférente.",true,"Appareil juxtaglomérulaire."],
+["Une baisse de la pression de perfusion rénale stimule la sécrétion de rénine.",true,"Barorécepteur de l'artériole afférente."],
+["L'angiotensine II contracte surtout l'artériole efférente.",true,"Elle maintient la pression de filtration quand la perfusion baisse."],
+["L'angiotensine II stimule la sécrétion d'aldostérone.",true,"Par la zone glomérulée de la surrénale."],
+["Les IEC augmentent la pression de filtration glomérulaire.",false,"Ils dilatent l'artériole efférente et baissent la pression de filtration (effet néphroprotecteur, mais risque d'IRA si hypovolémie)."],
+]},
+{q:"Fonctions endocrines du rein :", p:[
+["L'érythropoïétine est produite par les fibroblastes interstitiels péritubulaires.",true,"Sous l'effet de l'hypoxie."],
+["Le rein réalise la 1-alpha-hydroxylation de la vitamine D (calcitriol).",true,"Dans le tube proximal."],
+["La PTH stimule la 1-alpha-hydroxylase.",true,"Le FGF23 l'inhibe."],
+["Le rein sécrète la rénine.",true,"Par les cellules juxtaglomérulaires de l'artériole afférente."],
+["Le rein participe à la néoglucogenèse.",true,"Surtout en cas de jeûne prolongé."],
+]},
+{q:"Autorégulation du DFG :", p:[
+["Le DFG reste stable pour une large plage de pression artérielle moyenne (environ 80 à 180 mmHg).",true,"Grâce à l'autorégulation."],
+["Elle fait intervenir un réflexe myogénique de l'artériole afférente.",true,"Contraction quand la pression augmente."],
+["Le rétrocontrôle tubulo-glomérulaire passe par la macula densa.",true,"Il ajuste le DFG au NaCl arrivant au tube distal."],
+["Les AINS peuvent faire chuter le DFG en cas d'hypovolémie.",true,"Ils bloquent les prostaglandines qui dilatent l'artériole afférente."],
+["La vasoconstriction de l'artériole afférente augmente le DFG.",false,"Elle le diminue ; c'est la constriction de l'efférente qui l'augmente."],
+]},
+];
+
+QCM.creat = [
+{q:"Interprétation de la créatininémie :", p:[
+["La créatinine provient du muscle.",true,"Métabolisme de la créatine musculaire."],
+["Une faible masse musculaire (sujet âgé, dénutri) peut masquer une baisse du DFG.",true,"La créatinine reste « normale »."],
+["Le triméthoprime peut élever la créatininémie sans baisser le DFG.",true,"Il bloque la sécrétion tubulaire de créatinine."],
+["La créatininémie augmente de façon proportionnelle dès une petite baisse du DFG.",false,"La relation est hyperbolique : au début, une forte baisse du DFG élève peu la créatinine."],
+["Une créatininémie normale élimine toute insuffisance rénale.",false,"Il faut estimer le DFG (âge, sexe) : une créatinine « normale » peut cacher un DFG bas."],
+]},
+{q:"Estimation du DFG :", p:[
+["L'équation CKD-EPI est recommandée chez l'adulte.",true,"Elle remplace le MDRD."],
+["Les équations ne sont pas valables pendant une insuffisance rénale aiguë.",true,"Elles supposent une créatininémie stable."],
+["Elles sont peu fiables aux poids extrêmes, chez l'amputé ou pendant la grossesse.",true,"Masse musculaire atypique."],
+["La formule de Cockcroft-Gault estime la clairance de la créatinine et sert encore à adapter certains médicaments.",true,"Elle intègre le poids."],
+["La clairance de la créatinine sur les urines de 24 h est la méthode de référence en routine.",false,"Elle est peu fiable (erreurs de recueil) ; on utilise les équations."],
+]},
+{q:"Arguments pour une maladie rénale chronique plutôt qu'une insuffisance rénale aiguë :", p:[
+["Une anémie normocytaire arégénérative.",true,"Défaut de production d'EPO."],
+["Des reins de petite taille (< 10 cm).",true,"Atrophie rénale."],
+["Une créatininémie très élevée.",false,"Le chiffre ne dit pas depuis quand elle est élevée. Les arguments de chronicité : anémie arégénérative, hypocalcémie, petits reins, et surtout une créatinine antérieure déjà élevée."],
+["Une hyperkaliémie.",false,"Elle se voit dans l'IRA comme dans la MRC : elle n'oriente pas."],
+["Des reins de grande taille éliminent une maladie rénale chronique.",false,"Certaines MRC ont des reins de taille normale ou grande (polykystose, diabète, amylose)."],
+]},
+{q:"Maladies rénales chroniques avec reins de taille normale ou augmentée :", p:[
+["Polykystose rénale autosomique dominante.",true,"Gros reins kystiques."],
+["Néphropathie diabétique.",true,"Reins longtemps de taille normale, voire augmentée."],
+["Amylose.",true,"Infiltration des reins."],
+["Néphroangiosclérose.",false,"Elle donne de petits reins symétriques."],
+["Pyélonéphrite chronique.",false,"Elle donne des reins petits, asymétriques, avec cicatrices corticales."],
+]},
+{q:"Démarche devant une élévation de la créatininémie :", p:[
+["Éliminer un obstacle par une échographie.",true,"Une IRA obstructive se traite vite."],
+["Rechercher une cause fonctionnelle (déshydratation, hypovolémie).",true,"Cause fréquente et réversible."],
+["Faire une bandelette urinaire (protéinurie, hématurie).",true,"Oriente vers une cause glomérulaire."],
+["Rechercher des médicaments néphrotoxiques.",true,"AINS, IEC/ARA2, aminosides, produits de contraste…"],
+["Faire une biopsie rénale en 1re intention.",false,"Elle vient après le bilan, si une cause parenchymateuse est suspectée."],
+]},
+{q:"Urée plasmatique :", p:[
+["Elle dépend des apports protidiques et du catabolisme.",true,"Ce n'est pas un bon marqueur isolé du DFG."],
+["Elle augmente en cas d'hémorragie digestive.",true,"Digestion des protéines du sang."],
+["Elle est un meilleur marqueur du DFG que la créatinine.",false,"Elle est moins fiable : elle varie avec l'alimentation, l'hydratation et le catabolisme."],
+["Un rapport urée/créatinine élevé oriente vers une IRA fonctionnelle.",true,"L'urée est davantage réabsorbée quand le débit tubulaire baisse."],
+["Une corticothérapie peut augmenter l'urée.",true,"Effet catabolique."],
+]},
+{q:"Femme de 80 ans, 45 kg, créatininémie à 90 µmol/L :", p:[
+["Son DFG peut être nettement abaissé malgré une créatinine « normale ».",true,"Faible masse musculaire."],
+["Il faut estimer le DFG avant de prescrire un médicament éliminé par le rein.",true,"Adaptation des posologies."],
+["Cette créatininémie élimine une insuffisance rénale.",false,"Le DFG estimé est probablement bas."],
+["Sa faible masse musculaire explique une créatinine plutôt basse.",true,"Production de créatinine diminuée."],
+["Une injection de produit de contraste iodé expose à une néphrotoxicité, surtout si elle est déshydratée.",true,"Prévention par hydratation."],
+]},
+{q:"Mesure de l'albuminurie :", p:[
+["Le rapport albuminurie/créatininurie sur un échantillon est utilisé pour le dépistage (diabétique, hypertendu).",true,"Simple et fiable."],
+["Une albuminurie normale est inférieure à 3 mg/mmol de créatinine (< 30 mg/g).",true,"Catégorie A1."],
+["Une albuminurie entre 3 et 30 mg/mmol de créatinine est normale.",false,"C'est la catégorie A2 (albuminurie modérément augmentée) ; au-delà de 30 mg/mmol, c'est la catégorie A3."],
+["La bandelette urinaire détecte bien une albuminurie modérément augmentée (A2).",false,"La BU classique ne la détecte pas : il faut un dosage spécifique."],
+["Une fièvre ou un effort intense peuvent augmenter transitoirement la protéinurie.",true,"À recontrôler à distance."],
+]},
+];
+
+QCM.ab = [
+{q:"Valeurs normales et définitions de l'équilibre acide-base :", p:[
+["Le pH artériel normal est de 7,38 à 7,42.",true,"Valeurs de référence."],
+["Les bicarbonates plasmatiques normaux sont d'environ 24 mmol/L (22–26).",true,"Valeurs de référence."],
+["La PaCO₂ normale est d'environ 40 mmHg.",true,"Valeurs de référence."],
+["Une acidose métabolique associe un pH bas et des bicarbonates bas.",true,"Trouble primitif des bicarbonates."],
+["Une acidose respiratoire associe un pH bas et une PaCO₂ basse.",false,"Elle associe un pH bas et une PaCO₂ élevée (hypoventilation)."],
+]},
+{q:"Compensation des troubles acide-base :", p:[
+["La compensation d'une acidose métabolique est respiratoire (hyperventilation).",true,"Baisse de la PaCO₂."],
+["Dans une acidose métabolique, la PaCO₂ attendue ≈ 1,5 × HCO₃⁻ + 8 (± 2).",true,"Formule de Winter."],
+["Une compensation ramène toujours le pH à la normale.",false,"Elle est en général partielle ; un pH normal doit faire chercher un trouble mixte."],
+["La compensation rénale d'une acidose respiratoire prend quelques jours.",true,"Elle est lente."],
+["Une PaCO₂ plus élevée que la valeur attendue signe une acidose respiratoire associée.",true,"Trouble mixte."],
+]},
+{q:"Trou anionique (TA) plasmatique :", p:[
+["TA = Na⁺ − (Cl⁻ + HCO₃⁻).",true,"Calcul sans le potassium."],
+["Sa valeur normale est d'environ 12 ± 4 mmol/L.",true,"Valeur sans potassium."],
+["Une hypoalbuminémie diminue le TA, qu'il faut corriger.",true,"L'albumine est le principal anion non dosé."],
+["Une diarrhée donne une acidose à TA augmenté.",false,"Elle donne une acidose à TA normal (hyperchlorémique)."],
+["L'acidocétose donne une acidose à TA augmenté.",true,"Accumulation de corps cétoniques."],
+]},
+{q:"Causes d'acidose métabolique à trou anionique augmenté :", p:[
+["Acidose lactique.",true,"Choc, hypoxie, metformine…"],
+["Acidocétose (diabétique, alcoolique, jeûne).",true,"Corps cétoniques."],
+["Traitement par acétazolamide.",false,"L'acétazolamide donne une acidose à TA normal (perte de bicarbonates). Le méthanol et l'éthylène glycol donnent, eux, une acidose à TA augmenté."],
+["Acidose tubulaire rénale.",false,"Elle donne une acidose à TA normal."],
+["Diarrhée abondante.",false,"Acidose à TA normal, par perte de bicarbonates."],
+]},
+{q:"Acidose métabolique à trou anionique normal (hyperchlorémique) :", p:[
+["Elle peut être due à une diarrhée (perte digestive de bicarbonates).",true,"Cause la plus fréquente."],
+["Elle peut être due à une acidose tubulaire rénale.",true,"Défaut rénal d'excrétion d'acide."],
+["Un trou anionique urinaire (Na⁺ + K⁺ − Cl⁻) positif oriente vers une cause digestive.",false,"Négatif, il oriente vers une cause digestive (le rein excrète beaucoup d'NH₄⁺) ; positif, vers une acidose tubulaire."],
+["L'acidocétose diabétique en est une cause.",false,"Elle donne une acidose à TA augmenté."],
+["L'intoxication au méthanol en est une cause.",false,"Elle donne une acidose à TA augmenté."],
+]},
+{q:"Alcalose métabolique :", p:[
+["Les vomissements en sont une cause.",true,"Perte de HCl gastrique."],
+["Les diurétiques de l'anse et thiazidiques en sont une cause.",true,"Contraction volémique, perte de H⁺ et de K⁺."],
+["L'hyperaldostéronisme primaire en est une cause.",true,"Avec hypokaliémie et HTA."],
+["Une chlorurie basse (< 20 mmol/L) oriente vers une cause « chlore-sensible » comme des vomissements.",true,"Elle se corrige par apport de NaCl."],
+["La compensation respiratoire est une hyperventilation.",false,"C'est une hypoventilation (élévation de la PaCO₂)."],
+]},
+{q:"Conséquences d'une acidose métabolique :", p:[
+["Hyperkaliémie par transfert.",true,"Le K⁺ sort des cellules."],
+["Hyperventilation (respiration de Kussmaul).",true,"Compensation respiratoire."],
+["Baisse de la contractilité myocardique si l'acidose est sévère.",true,"Avec vasodilatation et risque de troubles du rythme."],
+["Augmentation du calcium ionisé.",true,"L'acidose diminue la liaison du calcium à l'albumine."],
+["L'acidose chronique de la maladie rénale chronique protège l'os et le muscle.",false,"Elle favorise la fonte musculaire et la déminéralisation osseuse."],
+]},
+{q:"Gaz du sang : pH 7,25 ; PaCO₂ 25 mmHg ; HCO₃⁻ 11 mmol/L ; Na⁺ 140 ; Cl⁻ 118 mmol/L.", p:[
+["Il s'agit d'une acidose métabolique.",true,"pH bas et bicarbonates bas."],
+["Le trou anionique est normal (environ 11 mmol/L).",true,"140 − (118 + 11) = 11."],
+["Il existe une acidose respiratoire associée.",false,"PaCO₂ attendue = 1,5 × 11 + 8 = 24,5 ± 2 : la compensation est adaptée."],
+["Une diarrhée abondante est une cause compatible.",true,"Acidose à TA normal (hyperchlorémique)."],
+["Une acidocétose diabétique est la cause la plus probable.",false,"Elle donnerait un trou anionique augmenté."],
+]},
+];
+
+QCM.kal = [
+{q:"Potassium et hyperkaliémie :", p:[
+["La kaliémie normale est de 3,5 à 5,0 mmol/L.",true,"Valeurs de référence."],
+["Une hémolyse du prélèvement peut donner une fausse hyperkaliémie.",true,"Garrot prolongé, prélèvement difficile : recontrôler."],
+["Le potassium est surtout intracellulaire (environ 98 %).",true,"D'où l'importance des transferts."],
+["L'insuline fait sortir le potassium des cellules.",false,"Elle le fait entrer dans les cellules (utilisé dans le traitement de l'hyperkaliémie)."],
+["Une acidose métabolique peut entraîner une hyperkaliémie de transfert.",true,"Échange H⁺/K⁺."],
+]},
+{q:"ECG de l'hyperkaliémie :", p:[
+["Ondes T amples, pointues et symétriques.",true,"Premier signe."],
+["Troubles de conduction : BAV, élargissement des QRS.",true,"Signes de gravité."],
+["Risque de fibrillation ventriculaire et d'asystolie.",true,"Risque vital."],
+["Une onde U est le signe typique de l'hyperkaliémie.",false,"L'onde U est un signe d'hypokaliémie."],
+["Un ECG normal élimine une hyperkaliémie dangereuse.",false,"L'ECG peut rester normal malgré une hyperkaliémie sévère : on traite selon le chiffre et le contexte."],
+]},
+{q:"Causes d'hyperkaliémie :", p:[
+["Insuffisance rénale aiguë ou chronique avancée.",true,"Défaut d'excrétion."],
+["IEC, ARA2, spironolactone.",true,"Médicaments du SRAA."],
+["Rhabdomyolyse, syndrome de lyse tumorale.",true,"Libération de potassium cellulaire."],
+["Insuffisance surrénale.",true,"Déficit en aldostérone."],
+["Acidose métabolique.",true,"Le potassium sort des cellules en échange d'ions H⁺."],
+]},
+{q:"Traitement d'urgence d'une hyperkaliémie menaçante :", p:[
+["Gluconate (ou chlorure) de calcium IV en cas de signes ECG, pour protéger le myocarde.",true,"Effet immédiat sur la membrane."],
+["Insuline et glucose IV pour faire entrer le potassium dans les cellules.",true,"Baisse en 15 à 30 minutes."],
+["Les bêta-2 mimétiques (salbutamol) font entrer le potassium dans les cellules.",true,"Effet de transfert."],
+["Le calcium IV fait baisser la kaliémie.",false,"Il ne baisse pas la kaliémie : il protège le cœur."],
+["L'épuration extrarénale est indiquée si l'hyperkaliémie est menaçante et réfractaire, surtout avec une insuffisance rénale sévère.",true,"Seul moyen rapide d'éliminer le potassium."],
+]},
+{q:"Hypokaliémie :", p:[
+["Elle se définit par une kaliémie < 3,5 mmol/L.",true,"Définition."],
+["ECG : onde U, sous-décalage du segment ST, aplatissement de T, allongement de QT.",true,"Signes classiques."],
+["Elle peut donner faiblesse musculaire, crampes, iléus.",true,"Atteinte des muscles striés et lisses."],
+["Elle diminue la toxicité des digitaliques.",false,"Elle la majore : risque de troubles du rythme."],
+["Elle donne des ondes T amples et pointues.",false,"C'est un signe d'hyperkaliémie."],
+]},
+{q:"Orientation devant une hypokaliémie :", p:[
+["Une kaliurèse > 20 mmol/L oriente vers une perte rénale.",true,"Le rein n'économise pas le potassium."],
+["Une kaliurèse basse (< 20 mmol/L) oriente vers une perte digestive basse ou un défaut d'apport.",true,"Le rein économise le potassium."],
+["Les diurétiques thiazidiques et de l'anse donnent une perte rénale de potassium.",true,"Cause très fréquente."],
+["Lors de vomissements, l'hypokaliémie vient surtout du potassium perdu dans le liquide gastrique.",false,"Elle vient surtout de la perte rénale (alcalose et hyperaldostéronisme secondaire)."],
+["Une hypomagnésémie peut entretenir une fuite rénale de potassium.",true,"Il faut la corriger."],
+]},
+{q:"Hypokaliémie avec HTA :", p:[
+["Évoquer un hyperaldostéronisme primaire (adénome de Conn).",true,"Cause classique."],
+["Une sténose de l'artère rénale peut donner une HTA avec hypokaliémie.",true,"Hyperaldostéronisme secondaire."],
+["Une consommation importante de réglisse peut donner une HTA avec hypokaliémie.",true,"Pseudo-hyperaldostéronisme."],
+["La rénine est élevée dans l'hyperaldostéronisme primaire.",false,"Elle est basse (freinée) ; elle est élevée dans l'hyperaldostéronisme secondaire."],
+["Le rapport aldostérone/rénine sert au dépistage.",true,"Dans des conditions de prélèvement standardisées."],
+]},
+{q:"Traitement de l'hypokaliémie :", p:[
+["La supplémentation orale (KCl) est privilégiée si l'hypokaliémie est modérée.",true,"Plus sûre."],
+["Le KCl IV ne doit jamais être injecté en bolus.",true,"Risque d'arrêt cardiaque."],
+["Les diurétiques épargneurs de potassium aggravent l'hypokaliémie.",false,"Ils aident au contraire à la corriger quand la cause est rénale."],
+["Il faut corriger une hypomagnésémie associée.",true,"Sinon l'hypokaliémie résiste."],
+["On peut passer 4 g de KCl IV en 5 minutes en urgence.",false,"Le débit est limité (surveillance scopée) : risque de trouble du rythme."],
+]},
+];
+
+QCM.natr = [
+{q:"Hyponatrémie :", p:[
+["Elle se définit par une natrémie < 135 mmol/L.",true,"Définition."],
+["Elle traduit le plus souvent un excès d'eau relatif (hyperhydratation intracellulaire).",true,"C'est un trouble de l'eau, pas du sodium."],
+["Une hyponatrémie avec hyperglycémie majeure peut ne pas être hypotonique.",true,"Le glucose attire l'eau hors des cellules : l'osmolalité reste normale ou haute (hyponatrémie « de transfert »)."],
+["Une hyponatrémie signe toujours un déficit en sodium de l'organisme.",false,"Le stock de sodium peut être bas, normal ou élevé."],
+["L'osmolalité plasmatique calculée ≈ 2 × Na⁺ + glycémie (mmol/L).",true,"± urée ; normale autour de 285–295 mOsm/kg."],
+]},
+{q:"Signes d'une hyponatrémie :", p:[
+["Nausées, vomissements, céphalées.",true,"Signes précoces."],
+["Confusion, convulsions, coma dans les formes sévères.",true,"Œdème cérébral."],
+["La gravité dépend surtout de la rapidité d'installation.",true,"Une hyponatrémie aiguë est plus dangereuse."],
+["Une hyponatrémie chronique est toujours très symptomatique.",false,"Elle peut être pauvre en signes (mais elle favorise chutes et troubles de l'attention)."],
+["Les signes neurologiques viennent d'un œdème cérébral.",true,"Hyperhydratation intracellulaire."],
+]},
+{q:"Syndrome de sécrétion inappropriée d'ADH (SIADH) :", p:[
+["Hyponatrémie hypotonique avec euvolémie (ni déshydratation ni œdèmes).",true,"Critère clé."],
+["Osmolalité urinaire inappropriée (> 100 mOsm/kg).",true,"Les urines ne sont pas diluées au maximum."],
+["Natriurèse effondrée (< 20 mmol/L).",false,"La natriurèse est conservée (> 30 mmol/L) ; une natriurèse basse oriente vers une hypovolémie."],
+["Causes : pneumopathies, cancer bronchique à petites cellules, médicaments (ISRS, carbamazépine), atteintes du SNC.",true,"Causes classiques."],
+["Le traitement d'une forme non sévère est une perfusion de sérum salé isotonique.",false,"Le traitement de base est la restriction hydrique."],
+]},
+{q:"Correction d'une hyponatrémie :", p:[
+["Une correction trop rapide expose à une myélinolyse centropontine.",true,"Syndrome de démyélinisation osmotique."],
+["On ne dépasse pas environ 10 mmol/L dans les 24 premières heures (8 si terrain à risque).",true,"Limites habituelles de correction."],
+["Une hyponatrémie sévère symptomatique se traite par du sérum salé hypertonique.",true,"Bolus pour remonter rapidement de quelques mmol/L."],
+["La myélinolyse apparaît dans les minutes qui suivent la correction.",false,"Elle apparaît après un intervalle de 2 à 6 jours."],
+["Alcoolisme, dénutrition et hypokaliémie augmentent le risque de myélinolyse.",true,"Terrains à risque : correction plus lente."],
+]},
+{q:"Hypernatrémie :", p:[
+["Elle traduit une hyperhydratation intracellulaire.",false,"C'est le cas de l'hyponatrémie ; l'hypernatrémie (> 145 mmol/L) traduit une déshydratation intracellulaire."],
+["Elle traduit un déficit en eau.",true,"Pertes d'eau non compensées."],
+["La soif est un signe majeur.",true,"Si la personne peut la ressentir et boire."],
+["Un diabète insipide ne peut pas en être la cause.",false,"Il en est une cause classique si la personne ne boit pas assez."],
+["Elle s'accompagne d'une hypo-osmolalité plasmatique.",false,"Elle s'accompagne toujours d'une hyperosmolalité."],
+]},
+{q:"Déshydratation extracellulaire :", p:[
+["Pli cutané persistant, hypotension orthostatique, tachycardie.",true,"Signes cliniques."],
+["Perte de poids.",true,"Signe objectif."],
+["Hémoconcentration : protidémie et hématocrite élevés.",true,"Signes biologiques."],
+["Elle traduit un déficit en sodium.",true,"Le volume extracellulaire dépend du stock de sodium."],
+["Une natriurèse basse (< 20 mmol/L) oriente vers une perte extrarénale de sel (digestive, cutanée).",true,"Le rein économise le sel ; une natriurèse élevée oriente vers une perte rénale (diurétiques, insuffisance surrénale…)."],
+]},
+{q:"Polyurie :", p:[
+["Un diabète insipide central est dû à un défaut de sécrétion d'ADH.",true,"Atteinte hypothalamo-hypophysaire."],
+["Le lithium peut causer un diabète insipide central.",false,"Il cause un diabète insipide néphrogénique (résistance du rein à l'ADH)."],
+["Une polyurie osmotique se voit dans un diabète sucré déséquilibré.",true,"Glycosurie."],
+["Dans un diabète insipide, les urines sont hypertoniques.",false,"Elles sont hypotoniques (diluées)."],
+["Le test de restriction hydrique n'a aucun intérêt.",false,"Il aide à distinguer diabète insipide et potomanie, avec le test à la desmopressine."],
+]},
+{q:"Patient de 75 ans sous thiazidique, natrémie à 118 mmol/L, confus :", p:[
+["Le thiazidique est une cause classique d'hyponatrémie.",true,"Surtout chez la femme âgée."],
+["Il faut arrêter le thiazidique.",true,"Arrêt de la cause."],
+["La confusion est un signe de gravité.",true,"Atteinte neurologique."],
+["On corrige la natrémie jusqu'à 140 mmol/L en 6 heures.",false,"Correction trop rapide : risque de myélinolyse."],
+["Une surveillance rapprochée de la natrémie est nécessaire.",true,"Pour éviter une correction trop rapide."],
+]},
+];

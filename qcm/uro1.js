@@ -1,0 +1,298 @@
+// QCM d'urologie, niveau 3e année (DFGSM3), écrits d'après le programme du collège d'urologie (5e éd.).
+// Chaque proposition : [texte, vraie ?, explication]. L'appli mélange l'ordre des propositions à chaque fois.
+var QCM = window.QCM || {}; window.QCM = QCM;
+
+QCM.iu = [
+{q:"Cystite aiguë simple de la femme jeune :", p:[
+["Elle s'accompagne habituellement d'une douleur lombaire.",false,"Une douleur lombaire ou une fièvre font évoquer une pyélonéphrite ; la cystite associe brûlures, pollakiurie et urgenturies, sans fièvre."],
+["Une bandelette urinaire négative (leucocytes et nitrites) chez une femme symptomatique a une excellente valeur prédictive négative.",true,"VPN > 95 % chez la femme : une BU négative doit faire chercher un autre diagnostic."],
+["Un ECBU est indispensable avant de traiter.",false,"Dans la cystite simple, la BU suffit ; l'ECBU est réservé aux cystites à risque de complication, récidivantes ou en échec."],
+["La fosfomycine-trométamol en dose unique est un traitement de 1re intention.",true,"C'est le traitement de 1re intention de la cystite simple."],
+["Une fièvre à 38,5 °C reste compatible avec une cystite simple.",false,"La fièvre signe une atteinte parenchymateuse (pyélonéphrite, prostatite) : ce n'est plus une cystite."],
+]},
+{q:"Bandelette urinaire (BU) :", p:[
+["Les nitrites traduisent la présence d'entérobactéries possédant une nitrate réductase.",true,"E. coli, Proteus, Klebsiella transforment les nitrates en nitrites."],
+["Staphylococcus saprophyticus et les entérocoques donnent habituellement des nitrites positifs.",false,"Ils n'ont pas de nitrate réductase : nitrites négatifs (faux négatif possible)."],
+["Chez l'homme, une BU négative n'élimine pas une infection urinaire.",true,"Chez l'homme, c'est une BU positive qui est utile (bonne VPP) ; une BU négative n'élimine rien : on fait un ECBU."],
+["La leucocyte-estérase détecte une leucocyturie.",true,"La plage « leucocytes » repose sur l'activité estérasique des polynucléaires."],
+["Une urine restée longtemps dans la vessie favorise les faux négatifs des nitrites.",false,"C'est l'inverse : il faut un temps de stase suffisant (idéalement ≥ 4 h) pour que les nitrites apparaissent ; une urine trop diluée ou trop récente donne des faux négatifs."],
+]},
+{q:"Examen cytobactériologique des urines (ECBU) :", p:[
+["Une leucocyturie ≥ 10⁴/mL est significative.",true,"Seuil de leucocyturie : ≥ 10⁴/mL (≥ 10/mm³)."],
+["Chez la femme, une bactériurie à E. coli ≥ 10³ UFC/mL est significative en cas de cystite.",true,"Seuil 10³ UFC/mL pour E. coli et S. saprophyticus ; 10⁴ pour les autres germes chez la femme."],
+["Chez l'homme, le seuil de bactériurie significative est de 10³ UFC/mL.",true,"Chez l'homme, quel que soit le germe : ≥ 10³ UFC/mL."],
+["Une bactériurie sans leucocyturie chez un patient asymptomatique définit une infection à traiter.",false,"C'est une colonisation (bactériurie asymptomatique) : pas de traitement en dehors de situations précises."],
+["Le recueil se fait sur le premier jet, après toilette.",false,"On recueille le milieu de jet (2e jet) après toilette, pour éliminer la flore de l'urètre."],
+]},
+{q:"Colonisation urinaire (bactériurie asymptomatique) :", p:[
+["Chez la personne âgée, on la traite pour éviter les chutes et la confusion.",false,"Non : chez la personne âgée comme chez le diabétique, une colonisation ne se traite pas (sauf grossesse ou geste urologique)."],
+["On la recherche et on la traite chez la femme enceinte.",true,"Risque de pyélonéphrite gravidique : dépistage mensuel par BU à partir du 4e mois."],
+["On la traite avant un geste urologique invasif.",true,"Pour éviter une infection grave après le geste (ECBU préalable)."],
+["On la traite chez le patient porteur d'une sonde à demeure pour prévenir les complications.",false,"La colonisation est quasi constante sous sonde ; on ne la traite pas."],
+["On la recherche systématiquement chez tous les diabétiques.",false,"Pas de dépistage ni de traitement systématique chez le diabétique."],
+]},
+{q:"Pyélonéphrite aiguë (PNA) :", p:[
+["Elle associe fièvre, douleur lombaire souvent unilatérale et signes de cystite (inconstants).",true,"Tableau classique ; les signes de cystite sont inconstants."],
+["La douleur est typiquement bilatérale et symétrique.",false,"La douleur est le plus souvent unilatérale, du côté du rein infecté."],
+["Un ECBU avec antibiogramme est indispensable.",true,"Toujours un ECBU dans une PNA, avant l'antibiothérapie."],
+["Une PNA sur obstacle est une urgence de drainage des urines.",true,"Pyélonéphrite obstructive : antibiotiques ET drainage en urgence (sonde JJ ou néphrostomie)."],
+["Le traitement d'une PNA simple dure 3 jours.",false,"7 jours (fluoroquinolone ou bêta-lactamine parentérale) à 10 jours selon la molécule."],
+]},
+{q:"Infection urinaire de l'homme :", p:[
+["Il n'y a pas de « cystite simple » chez l'homme : la prostate peut être atteinte.",true,"Toute IU masculine est prise en charge comme une IU masculine, avec atteinte prostatique possible."],
+["Un ECBU est indispensable.",true,"Toujours un ECBU chez l'homme."],
+["Le toucher rectal est contre-indiqué.",false,"Il est utile, fait doucement, sans massage : il peut trouver une prostate augmentée de volume et très douloureuse."],
+["Un massage prostatique est recommandé pour recueillir les sécrétions.",false,"Contre-indiqué en phase aiguë : risque de bactériémie."],
+["Le traitement antibiotique dure en général 3 à 5 jours.",false,"Traitement long (habituellement 14 jours, voire plus), avec des molécules qui diffusent dans la prostate."],
+]},
+{q:"Physiopathologie et germes des infections urinaires :", p:[
+["Proteus mirabilis est le germe le plus fréquent des infections communautaires.",false,"C'est E. coli (environ 70 à 80 %) ; Proteus est un germe uréasique (calculs de struvite)."],
+["La contamination se fait surtout par voie ascendante (urétrale).",true,"Les germes de la flore digestive colonisent la région périnéale puis remontent l'urètre."],
+["La voie hématogène est la voie la plus fréquente.",false,"Elle est rare (staphylocoque doré, candida) ; la voie ascendante domine."],
+["Les adhésines (fimbriae) d'E. coli favorisent son adhérence à l'urothélium.",true,"Facteur de virulence majeur des E. coli uropathogènes."],
+["Une diurèse abondante favorise les infections urinaires.",false,"Elle protège (effet de « chasse ») ; boire peu et retenir les mictions favorisent les IU."],
+]},
+{q:"Facteurs de risque de complication d'une infection urinaire (recommandations SPILF) :", p:[
+["La grossesse.",true,"Toute IU de la femme enceinte est à risque de complication."],
+["Une anomalie organique ou fonctionnelle de l'arbre urinaire.",true,"Obstacle, reflux, résidu, geste récent… : facteurs de risque de complication."],
+["Le diabète de type 2 équilibré.",false,"Le diabète, même insulino-requérant, ne fait plus partie des facteurs de risque de complication dans les recommandations actuelles."],
+["Une contraception orale chez une femme de 30 ans.",false,"Ce n'est pas un facteur de risque de complication."],
+["Un âge de 70 ans chez une femme autonome.",false,"Le critère d'âge est plus de 75 ans, ou plus de 65 ans avec au moins 3 critères de fragilité. Le sexe masculin, lui, est un facteur de risque de complication."],
+]},
+];
+
+QCM.lith = [
+{q:"Colique néphrétique (CN) simple :", p:[
+["Douleur lombaire brutale, unilatérale, irradiant vers la fosse iliaque et les organes génitaux externes.",true,"Irradiation descendante typique, le long de l'uretère."],
+["Le patient est agité et ne trouve pas de position antalgique.",true,"Colique « frénétique » : signe classique."],
+["Une fièvre est habituelle dans la CN simple.",false,"Une fièvre définit une CN compliquée (pyélonéphrite obstructive) : urgence de drainage."],
+["Le patient reste immobile, car le moindre mouvement aggrave la douleur.",false,"Cette immobilité évoque une péritonite ; dans la colique néphrétique le patient est agité. Nausées et vomissements sont fréquents."],
+["Une douleur soulagée par l'antéflexion du tronc est typique.",false,"C'est évocateur d'une pancréatite, pas d'une colique néphrétique."],
+]},
+{q:"Physiopathologie et traitement de la douleur de la colique néphrétique :", p:[
+["La douleur vient de la mise en tension brutale de la voie excrétrice en amont de l'obstacle.",true,"C'est la distension aiguë des cavités qui fait mal, pas le calcul lui-même."],
+["Les AINS diminuent la pression dans les cavités en réduisant la filtration glomérulaire.",true,"Ils bloquent les prostaglandines vasodilatatrices : moins de filtration, moins de pression."],
+["L'intensité de la douleur est proportionnelle à la taille du calcul.",false,"Un petit calcul peut être très douloureux : c'est l'obstruction aiguë qui compte."],
+["Une hyperhydratation abondante est conseillée pendant la crise pour « pousser » le calcul.",false,"Au contraire, on limite les boissons pendant la crise pour ne pas augmenter la pression en amont."],
+["Les AINS sont l'antalgique de 1re intention en l'absence de contre-indication.",true,"Kétoprofène IV le plus souvent ; morphine si échec ou contre-indication."],
+]},
+{q:"Composition des calculs :", p:[
+["Les calculs de cystine sont les plus fréquents.",false,"Ils sont rares ; les calculs d'oxalate de calcium sont les plus fréquents."],
+["Les calculs d'oxalate de calcium sont radiotransparents.",false,"Ils sont radio-opaques ; ce sont les calculs d'acide urique qui sont radiotransparents."],
+["Les calculs de phosphate ammoniaco-magnésien (struvite) sont liés à des germes uréasiques comme Proteus.",true,"Calculs d'infection, souvent coralliformes."],
+["Les calculs d'acide urique se dissolvent par acidification des urines.",false,"Ils se dissolvent par alcalinisation des urines (pH 6,5–7) et diurèse abondante."],
+["La cystinurie est une maladie autosomique dominante.",false,"Elle est autosomique récessive."],
+]},
+{q:"Imagerie de la colique néphrétique :", p:[
+["Le scanner abdomino-pelvien sans injection est l'examen de référence.",true,"Il voit presque tous les calculs et la dilatation, avec faible dose d'irradiation."],
+["Chez la femme enceinte, le scanner sans injection est l'examen de 1re intention.",false,"On fait une échographie en 1re intention (non irradiante)."],
+["L'ASP voit tous les calculs, y compris ceux d'acide urique.",false,"L'acide urique est radiotransparent."],
+["L'échographie peut être normale tout au début de la crise.",true,"La dilatation des cavités peut manquer dans les premières heures."],
+["L'injection de produit de contraste est nécessaire pour voir un calcul au scanner.",false,"Le calcul se voit sans injection ; l'injection peut même le masquer dans les cavités."],
+]},
+{q:"Coliques néphrétiques compliquées :", p:[
+["Une CN fébrile évoque une pyélonéphrite obstructive : urgence de drainage.",true,"Antibiothérapie + drainage des urines en urgence."],
+["Une anurie (obstacle bilatéral ou sur rein unique) impose un drainage en urgence.",true,"Risque d'insuffisance rénale aiguë et d'hyperkaliémie."],
+["Le drainage peut se faire par sonde urétérale double J ou par néphrostomie percutanée.",true,"Les deux techniques sont possibles."],
+["Dans une CN fébrile, on traite le calcul (urétéroscopie) en urgence avant tout.",false,"En urgence on draine seulement ; le calcul est traité à distance, sur urines stériles."],
+["Une colique hyperalgique résistante aux antalgiques est une forme compliquée.",true,"C'est une forme compliquée qui fait discuter un drainage."],
+]},
+{q:"Traitement des calculs :", p:[
+["Un calcul urétéral de moins de 5 mm s'élimine le plus souvent spontanément.",true,"La grande majorité des petits calculs passent seuls."],
+["La lithotritie extracorporelle (LEC) fragmente le calcul par ondes de choc.",true,"Les fragments sont ensuite éliminés dans les urines."],
+["La néphrolithotomie percutanée (NLPC) est réservée aux calculs de moins de 5 mm.",false,"La NLPC est indiquée pour les gros calculs rénaux (> 2 cm)."],
+["La LEC est le traitement de choix des calculs de cystine.",false,"Les calculs de cystine sont durs et résistent à la LEC."],
+["L'urétéroscopie ne peut traiter que les calculs du bas uretère.",false,"L'urétéroscopie souple remonte jusqu'aux cavités rénales."],
+]},
+{q:"Prévention des récidives et bilan métabolique :", p:[
+["Une diurèse d'au moins 2 L par jour est recommandée.",true,"Mesure la plus efficace, quel que soit le type de calcul."],
+["Des apports calciques normaux sont conseillés, même en cas de calcul calcique.",true,"Un régime pauvre en calcium augmente l'absorption et l'excrétion urinaire d'oxalate."],
+["Il faut limiter le sel et les protéines animales.",true,"Ils augmentent la calciurie (et l'uricurie pour les protéines)."],
+["L'analyse du calcul (spectrophotométrie infrarouge) est essentielle.",true,"Elle oriente la cause et la prévention."],
+["Un bilan simple comporte calcémie, uricémie, créatininémie et une analyse des urines de 24 h.",true,"Bilan métabolique de 1re intention, à distance de la crise."],
+]},
+{q:"Diagnostics à évoquer devant une douleur lombaire aiguë :", p:[
+["Chez un homme de 70 ans, une « colique néphrétique » doit faire évoquer une fissuration d'anévrysme de l'aorte abdominale.",true,"Diagnostic différentiel grave chez le sujet âgé, surtout s'il est vasculaire."],
+["Une hématurie microscopique à la BU est indispensable au diagnostic de CN.",false,"Elle est fréquente mais inconstante ; son absence n'élimine pas une CN."],
+["Une grossesse extra-utérine fait partie des diagnostics différentiels chez la femme jeune.",true,"Douleur abdomino-pelvienne latéralisée : toujours y penser."],
+["Le dosage de βhCG est inutile chez une femme en âge de procréer.",false,"Il est systématique : il change le diagnostic et l'imagerie (pas de scanner si grossesse)."],
+["Un infarctus rénal peut simuler une colique néphrétique.",true,"Douleur lombaire brutale ; LDH élevées, angioscanner."],
+]},
+];
+
+QCM.hema = [
+{q:"Définitions de l'hématurie :", p:[
+["L'hématurie microscopique se définit par plus de 10 hématies/mm³ (10⁴/mL).",true,"Seuil retenu à l'examen cytologique quantitatif."],
+["L'hématurie macroscopique est visible à l'œil nu.",true,"Elle apparaît à partir d'environ 5 × 10⁵ hématies/mL."],
+["Une bandelette positive pour le sang suffit à affirmer une hématurie.",false,"La BU réagit aussi à l'hémoglobine et à la myoglobine : il faut confirmer par un examen cytologique (ECBU)."],
+["Des urines rouges après des betteraves ou sous rifampicine sont de fausses hématuries.",true,"Colorations alimentaires ou médicamenteuses, sans hématies."],
+["Une myoglobinurie donne une BU positive sans hématies à l'examen microscopique.",true,"Exemple : rhabdomyolyse."],
+]},
+{q:"Épreuve des 3 verres (moment de l'hématurie pendant la miction) :", p:[
+["Hématurie initiale : origine urétro-prostatique.",true,"Le sang est « lavé » en début de miction."],
+["Hématurie terminale : origine vésicale.",true,"Elle vient de la vessie (col, trigone) en fin de miction."],
+["Hématurie totale : origine forcément rénale.",false,"Une hématurie totale n'est pas localisatrice : elle peut venir de la vessie comme du haut appareil."],
+["Des caillots orientent vers une origine urologique.",true,"Une hématurie glomérulaire ne donne pas de caillots."],
+["Des caillots allongés (vermiformes) évoquent un saignement du haut appareil.",true,"Ils ont moulé l'uretère."],
+]},
+{q:"Arguments pour une hématurie d'origine néphrologique (glomérulaire) :", p:[
+["Hématies déformées et cylindres hématiques.",true,"Le passage à travers la membrane basale déforme les hématies ; les cylindres se forment dans les tubules."],
+["Protéinurie associée et HTA.",true,"Ils orientent vers une néphropathie glomérulaire."],
+["Présence de caillots.",false,"Les caillots orientent vers une cause urologique."],
+["Hématurie macroscopique récidivante au cours d'une infection ORL.",true,"Évocateur de néphropathie à IgA (hématurie synpharyngitique)."],
+["Hématurie douloureuse avec colique.",false,"L'hématurie glomérulaire est indolore ; une colique oriente vers une lithiase ou un caillot."],
+]},
+{q:"Bilan d'une hématurie macroscopique d'origine urologique :", p:[
+["Un uroscanner (scanner avec temps excrétoire).",true,"Il explore le haut appareil (rein, voie excrétrice)."],
+["Une cystoscopie.",true,"Seul examen fiable pour voir une tumeur de vessie."],
+["Une urographie intraveineuse (UIV) en 1re intention.",false,"L'UIV a été remplacée par l'uroscanner. On fait aussi une cytologie urinaire, surtout chez le fumeur."],
+["Un traitement anticoagulant explique à lui seul l'hématurie et dispense de bilan.",false,"Le bilan est le même : les anticoagulants révèlent souvent une lésion sous-jacente."],
+["Une échographie normale suffit à éliminer une tumeur de vessie.",false,"L'échographie peut manquer une petite tumeur plane : la cystoscopie reste nécessaire."],
+]},
+{q:"Causes urologiques d'hématurie :", p:[
+["Tumeur de vessie, surtout chez le fumeur de plus de 50 ans.",true,"Cause à éliminer en priorité dans ce contexte."],
+["Lithiase urinaire.",true,"Souvent hématurie microscopique avec colique."],
+["Infection urinaire (cystite hémorragique).",true,"Fréquente chez la femme jeune ; contrôler l'ECBU après traitement."],
+["Le cancer du rein se révèle toujours par une hématurie.",false,"Il est le plus souvent découvert fortuitement à l'imagerie."],
+["La tuberculose urogénitale est une cause possible.",true,"Leucocyturie sans germe, hématurie : rechercher des BK dans les urines."],
+]},
+{q:"Facteurs de risque des tumeurs urothéliales (vessie, voie excrétrice) :", p:[
+["Le tabac.",true,"Principal facteur de risque."],
+["L'exposition professionnelle aux amines aromatiques (colorants, caoutchouc).",true,"Peut être reconnue en maladie professionnelle."],
+["Le sexe féminin.",false,"Les tumeurs de vessie sont environ 3 à 4 fois plus fréquentes chez l'homme."],
+["La bilharziose urinaire, pour le carcinome épidermoïde.",true,"Schistosoma haematobium, inflammation chronique de la vessie."],
+["Le café.",false,"Ce n'est pas un facteur de risque reconnu."],
+]},
+{q:"Hématurie abondante : prise en charge initiale :", p:[
+["Une rétention sur caillots se traite par sonde vésicale double courant et lavages.",true,"Sonde urétrale à double courant, gros calibre, avec lavage continu."],
+["En cas de caillotage vésical, on pose un cathéter sus-pubien.",false,"Contre-indiqué : il se bouche et risque d'essaimer une tumeur de vessie ; on met une sonde urétrale double courant."],
+["Une NFS est inutile si le patient est stable.",false,"On contrôle l'hémoglobine : une hématurie abondante peut entraîner une anémie."],
+["On recherche un retentissement hémodynamique (pouls, pression artérielle).",true,"C'est le premier critère de gravité."],
+["Une hématurie macroscopique peu abondante peut être négligée si elle cède seule.",false,"Toute hématurie macroscopique, même unique et brève, doit être explorée."],
+]},
+{q:"Causes néphrologiques d'hématurie :", p:[
+["Néphropathie à IgA (maladie de Berger).",true,"1re cause de glomérulonéphrite primitive dans le monde."],
+["Syndrome d'Alport (avec surdité).",true,"Anomalie génétique du collagène IV de la membrane basale."],
+["Glomérulonéphrite aiguë post-infectieuse.",true,"Syndrome néphritique avec hématurie, souvent macroscopique."],
+["Néphropathie lupique.",true,"Atteinte glomérulaire du lupus."],
+["Membrane basale fine.",true,"Hématurie microscopique isolée, souvent familiale et bénigne."],
+]},
+];
+
+QCM.trein = [
+{q:"Histologie des tumeurs du rein :", p:[
+["Le carcinome à cellules claires est le type le plus fréquent (environ 3/4).",true,"75 à 80 % des cancers du rein."],
+["Le carcinome à cellules claires naît des cellules du canal collecteur.",false,"Il naît du tube contourné proximal ; le carcinome des tubes collecteurs est un type rare."],
+["Le carcinome papillaire est le 2e type le plus fréquent.",true,"Environ 10 à 15 %."],
+["L'angiomyolipome est un cancer agressif.",false,"C'est une tumeur bénigne (graisse, muscle lisse, vaisseaux) ; le risque est hémorragique."],
+["Le carcinome chromophobe est le plus fréquent.",false,"Il représente environ 5 % des cas."],
+]},
+{q:"Circonstances de découverte d'un cancer du rein :", p:[
+["La découverte est le plus souvent fortuite, sur une imagerie faite pour autre chose.",true,"Plus de la moitié des cas aujourd'hui."],
+["La triade hématurie – douleur lombaire – masse palpable est fréquente au diagnostic.",false,"Elle est rare (moins de 10 %) et traduit une forme évoluée."],
+["Une varicocèle gauche récente peut révéler un thrombus de la veine rénale gauche.",true,"La veine spermatique gauche se jette dans la veine rénale gauche."],
+["Une polyglobulie peut être un syndrome paranéoplasique.",true,"Par sécrétion d'EPO par la tumeur."],
+["Une hypercalcémie paranéoplasique est possible.",true,"Par sécrétion de PTHrp, ou par métastases osseuses."],
+]},
+{q:"Facteurs de risque du cancer du rein :", p:[
+["Le tabac.",true,"Facteur de risque établi."],
+["L'obésité.",true,"Facteur de risque établi, comme l'HTA."],
+["La maladie de von Hippel-Lindau.",true,"Forme héréditaire : carcinomes à cellules claires multiples et bilatéraux."],
+["L'hypertension artérielle.",true,"Facteur de risque reconnu, avec le tabac et l'obésité."],
+["La dialyse au long cours.",true,"Par la maladie kystique acquise des reins du dialysé."],
+]},
+{q:"Imagerie d'une masse rénale :", p:[
+["Le scanner thoraco-abdomino-pelvien avec injection est l'examen clé du diagnostic et du bilan d'extension.",true,"Il caractérise la masse et recherche ganglions, thrombus veineux, métastases."],
+["La présence de graisse dans la masse évoque un angiomyolipome.",true,"Densité graisseuse négative au scanner : signe quasi spécifique."],
+["La biopsie est systématique avant toute chirurgie.",false,"Elle n'est pas systématique ; on la discute si elle change la conduite (petite masse, doute, avant un traitement médical)."],
+["La classification de Bosniak sert à évaluer les kystes rénaux.",true,"Elle classe les kystes de I (simple) à IV (malin probable)."],
+["L'échographie suffit pour le bilan d'extension.",false,"Le bilan d'extension se fait au scanner thoraco-abdomino-pelvien."],
+]},
+{q:"Extension du cancer du rein :", p:[
+["Il peut envahir la veine rénale et la veine cave inférieure (thrombus tumoral).",true,"Particularité du cancer du rein."],
+["Les métastases pulmonaires sont les plus fréquentes.",true,"Poumon, puis os, foie, cerveau."],
+["Les métastases osseuses sont typiquement ostéocondensantes.",false,"Elles sont plutôt ostéolytiques ; les métastases ostéocondensantes évoquent la prostate."],
+["Le cancer du rein est très chimiosensible.",false,"Il est peu sensible à la chimiothérapie classique."],
+["Les métastases sont présentes au diagnostic chez la plupart des patients.",false,"Une minorité de patients est métastatique d'emblée."],
+]},
+{q:"Traitement d'un cancer du rein localisé :", p:[
+["La chirurgie est le traitement de référence.",true,"Néphrectomie partielle ou totale (élargie)."],
+["La néphrectomie partielle est privilégiée quand elle est possible, pour préserver la fonction rénale.",true,"Surtout pour les petites tumeurs (T1)."],
+["Une radiothérapie première est le traitement standard.",false,"Le cancer du rein est peu radiosensible ; ce n'est pas le traitement standard."],
+["Une surveillance active peut se discuter pour une petite tumeur chez un patient âgé ou fragile.",true,"Option pour les petites masses à croissance lente."],
+["Les techniques ablatives (radiofréquence, cryothérapie) sont des alternatives pour les petites tumeurs.",true,"Chez les patients non opérables."],
+]},
+{q:"Cancer du rein métastatique :", p:[
+["Les traitements reposent sur les thérapies ciblées anti-angiogéniques et l'immunothérapie.",true,"Inhibiteurs de tyrosine kinase anti-VEGFR, anticorps anti-PD-1…"],
+["Le carcinome à cellules claires est une tumeur très vascularisée.",true,"D'où l'intérêt des anti-angiogéniques (voie VHL–HIF–VEGF)."],
+["La chimiothérapie classique est le traitement de référence.",false,"Peu efficace dans le cancer du rein."],
+["L'hormonothérapie est efficace.",false,"Le cancer du rein n'est pas hormonodépendant."],
+["Le pronostic dépend notamment du stade TNM et du grade nucléaire.",true,"Grade de Fuhrman / ISUP."],
+]},
+{q:"Formes héréditaires des tumeurs du rein :", p:[
+["La maladie de von Hippel-Lindau est autosomique dominante.",true,"Mutation du gène suppresseur de tumeur VHL (chromosome 3)."],
+["Elle expose à des carcinomes à cellules claires souvent multiples et bilatéraux.",true,"D'où l'intérêt de la chirurgie conservatrice."],
+["Elle associe hémangioblastomes du système nerveux central et de la rétine, et phéochromocytomes.",true,"Atteinte multi-organes."],
+["La sclérose tubéreuse de Bourneville est associée aux angiomyolipomes.",true,"Souvent multiples et bilatéraux."],
+["Les formes héréditaires surviennent plus tard que les formes sporadiques.",false,"Elles surviennent plus tôt (sujet jeune)."],
+]},
+];
+
+QCM.tves = [
+{q:"Épidémiologie des tumeurs de vessie :", p:[
+["Le carcinome urothélial représente plus de 90 % des tumeurs de vessie.",true,"Type histologique très majoritaire."],
+["Le tabac est le principal facteur de risque.",true,"Il multiplie le risque par 3 à 4 environ."],
+["L'exposition aux amines aromatiques peut être reconnue comme maladie professionnelle.",true,"Industries des colorants, du caoutchouc, de la métallurgie…"],
+["Le carcinome épidermoïde est le type le plus fréquent en France.",false,"Il est rare en France ; il est lié à la bilharziose en zone d'endémie."],
+["La tumeur de vessie est plus fréquente chez la femme.",false,"Elle est nettement plus fréquente chez l'homme."],
+]},
+{q:"Signes révélateurs d'une tumeur de vessie :", p:[
+["L'hématurie macroscopique est le signe révélateur le plus fréquent.",true,"Environ 80 % des cas."],
+["L'hématurie est typiquement indolore.",true,"Hématurie indolore, souvent capricieuse."],
+["Des signes irritatifs (pollakiurie, urgenturies) sans infection peuvent révéler un carcinome in situ.",true,"Le CIS donne volontiers des signes irritatifs."],
+["Une hématurie sous anticoagulant ne nécessite pas de cystoscopie.",false,"Le bilan est le même qu'en l'absence d'anticoagulant."],
+["Une tumeur de vessie ne peut pas se révéler par une insuffisance rénale.",false,"Une tumeur du trigone peut obstruer les méats urétéraux et donner une IR obstructive."],
+]},
+{q:"Diagnostic d'une tumeur de vessie :", p:[
+["La cystoscopie permet de voir la tumeur.",true,"Examen clé, sous anesthésie locale."],
+["Le diagnostic de certitude est histologique, sur les copeaux de résection transurétrale (RTUV).",true,"La RTUV est diagnostique et thérapeutique."],
+["La résection doit emporter du muscle (détrusor) pour juger de l'infiltration.",true,"Sans muscle, on ne peut pas classer TVNIM ou TVIM."],
+["La cytologie urinaire est très sensible pour les tumeurs de bas grade.",false,"Elle est surtout sensible pour le haut grade et le carcinome in situ."],
+["Un uroscanner recherche une tumeur associée du haut appareil.",true,"Les tumeurs urothéliales peuvent être multifocales."],
+]},
+{q:"Tumeurs de vessie non infiltrant le muscle (TVNIM) et infiltrant le muscle (TVIM) :", p:[
+["Une tumeur pTa ou pT1 est une TVNIM.",true,"pTa : muqueuse ; pT1 : chorion, sans le muscle."],
+["Le carcinome in situ (CIS) est une tumeur de bas grade, peu agressive.",false,"Le CIS est une TVNIM plane de haut grade, à haut risque de progression."],
+["Une tumeur pT2 envahit le muscle vésical.",true,"pT2 = TVIM."],
+["Les TVNIM récidivent rarement.",false,"Elles récidivent souvent : surveillance cystoscopique prolongée."],
+["Les TVIM représentent la majorité des tumeurs au diagnostic.",false,"Environ 75 % des tumeurs sont des TVNIM au diagnostic."],
+]},
+{q:"Traitement des TVNIM :", p:[
+["La RTUV est à la fois diagnostique et thérapeutique.",true,"Elle enlève la tumeur et donne l'histologie."],
+["Des instillations endovésicales de BCG sont utilisées pour les tumeurs à haut risque (haut grade, CIS).",true,"Immunothérapie locale."],
+["Une instillation de mitomycine C peut être faite après la résection pour réduire les récidives.",true,"Chimiothérapie endovésicale."],
+["La cystectomie totale est le traitement de 1re intention de toute TVNIM.",false,"Elle est réservée aux TVNIM à très haut risque ou en échec du BCG."],
+["Une surveillance n'est plus nécessaire après une résection complète.",false,"Cystoscopies régulières : le risque de récidive est élevé."],
+]},
+{q:"Traitement des TVIM :", p:[
+["Le traitement de référence est la cystectomie totale avec curage ganglionnaire.",true,"Cystoprostatectomie chez l'homme."],
+["Une chimiothérapie néo-adjuvante à base de cisplatine peut être proposée.",true,"Avant la cystectomie, si la fonction rénale le permet."],
+["Après cystectomie, une dérivation urinaire est nécessaire (Bricker ou néovessie).",true,"Urétérostomie cutanée transiléale (Bricker) ou remplacement vésical."],
+["Une RTUV seule suffit le plus souvent.",false,"Insuffisante pour une tumeur infiltrante (sauf protocoles de préservation vésicale)."],
+["Les instillations de BCG suffisent.",false,"Le BCG traite les TVNIM, pas les TVIM."],
+]},
+{q:"Autres facteurs de risque et particularités des tumeurs urothéliales :", p:[
+["Schistosoma haematobium est associé au carcinome épidermoïde de vessie.",true,"Bilharziose urinaire."],
+["Le cyclophosphamide est un facteur de risque.",true,"Par son métabolite toxique pour la vessie, l'acroléine."],
+["Une radiothérapie pelvienne antérieure est un facteur de risque.",true,"Risque de tumeur radio-induite."],
+["L'arrêt du tabac n'a plus d'intérêt après le diagnostic.",false,"Il réduit le risque de récidive : il faut toujours l'aider."],
+["Une tumeur urothéliale peut toucher toute la voie excrétrice (bassinet, uretère, vessie, urètre).",true,"Même épithélium, d'où le bilan du haut appareil."],
+]},
+{q:"Homme de 62 ans, fumeur, hématurie macroscopique totale indolore avec caillots. Que faites-vous ?", p:[
+["Une cystoscopie, à la recherche d'une tumeur de vessie.",true,"Examen indispensable dans ce contexte."],
+["Une échographie normale dispense de la cystoscopie.",false,"L'échographie peut manquer une petite tumeur : cystoscopie et uroscanner restent indispensables."],
+["Une sonde double courant en cas de rétention sur caillots.",true,"Avec lavages vésicaux."],
+["Pas de bilan si l'ECBU est positif : l'infection explique l'hématurie.",false,"Chez un fumeur de plus de 50 ans, on traite l'infection puis on fait le bilan."],
+["Un cathéter sus-pubien en cas de rétention.",false,"Contre-indiqué en cas d'hématurie (caillots, risque d'essaimage tumoral)."],
+]},
+];
